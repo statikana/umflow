@@ -325,8 +325,12 @@ tracks:
       TCHNCLCM 496: "Senior Design Technical Communication companion (concurrent with MDE + EECS 400)"
   quantum:
     label: "Quantum Computing & Engineering Track"
-    courses: [EECS 320, EECS 428, EECS 479, ECE 549, EECS 470, EECS 400, TCHNCLCM 496]
+    courses: [EECS 281, EECS 312, EECS 351, EECS 373, EECS 320, EECS 428, EECS 479, ECE 549, EECS 470, EECS 400, TCHNCLCM 496]
     course_notes:
+      EECS 281: "CE Core Elective option (Choose 2 of 4 / 8 cr) — Algorithms & data structures for quantum algorithms, compilers & simulation"
+      EECS 312: "CE Core Elective option (Choose 2 of 4 / 8 cr) — Digital IC design relevant to cryogenic CMOS & quantum control chips"
+      EECS 351: "CE Core Elective option (Choose 2 of 4 / 8 cr) — Digital Signal Processing for microwave qubit control pulses & readout"
+      EECS 373: "CE Core Elective option (Choose 2 of 4 / 8 cr) — Embedded & FPGA systems for real-time quantum hardware control"
       EECS 320: "Semiconductor Devices — solid-state quantum & device physics foundation (counts toward EECS / Flex Tech Elective)"
       EECS 428: "Quantum Nanotechnology — solid-state qubits & nanoscale quantum devices (Upper-Level CE Elective)"
       EECS 479: "Quantum Computing — quantum circuits, algorithms & error correction (Upper-Level CE Elective)"
