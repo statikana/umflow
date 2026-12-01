@@ -269,14 +269,15 @@ def test_parse_atlas_html_course_and_major():
     assert parsed["EECS 281"]["yearly_enrollment"] == 1702
 
     sample_major_html = """
-    <html><head><title>Computer Engineering BSE</title></head><body>
-      <script id="major-data" type="application/json">
-      {"common_courses": [{"name": "EECS 281", "value": 0.91, "url": "/courses/EECS281/"}]}
-      </script>
+    <html><head><title>Bachelor of Science in Engineering in Computer Engineering</title></head><body>
+      <div class="completion-rate">
+        <span class="bookmark-container"><a class="course-card-code" href="/courses/EECS281/">EECS 281</a></span>
+        <span class="course-card-percentage-students">94%</span>
+      </div>
     </body></html>
     """
     m_parsed = parse_atlas_html(sample_major_html, major_key="ce")
-    assert m_parsed["EECS 281"]["major_take_pct"]["ce"] == 91
+    assert m_parsed["EECS 281"]["major_take_pct"]["ce"] == 94
 
 
 

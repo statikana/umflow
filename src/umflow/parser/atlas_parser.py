@@ -96,6 +96,26 @@ def parse_atlas_html(html: str, major_key: str | None = None) -> dict[str, dict[
                 break
 
     if inferred_major:
+        # 2a. Rendered DOM cards (`div.completion-rate` from saved major profile HTML)
+        for div in soup.select("div.completion-rate"):
+            link = div.select_one("a.course-card-code")
+            if not link:
+                continue
+            code_txt = " ".join(link.get_text(" ", strip=True).split())
+            m_code = _COURSE_CODE_RE.search(code_txt.upper())
+            if not m_code:
+                continue
+            pct_el = div.select_one(".course-card-percentage-students")
+            pct_txt = pct_el.get_text(" ", strip=True) if pct_el else div.get_text(" ", strip=True)
+            m_pct = re.search(r"(\d+(?:\.\d+)?)\s*%", pct_txt)
+            if not m_pct:
+                continue
+            code = normalize_course_code(f"{m_code.group(1)} {m_code.group(2)}")
+            entry = results.setdefault(code, {"source": "UMich Atlas"})
+            mp = entry.setdefault("major_take_pct", {})
+            mp[inferred_major] = int(round(float(m_pct.group(1))))
+
+        # 2b. Embedded JSON blobs fallback
         for script in soup.find_all("script", attrs={"type": "application/json"}):
             if not script.string:
                 continue
