@@ -1,0 +1,308 @@
+# University of Michigan B.S.E. in Computer Engineering (CE)
+# Degree Requirements, Specialization Tracks & Supplemental Prerequisites
+# Edit this file to match your catalog year, add electives, or customize tracks.
+
+program:
+  name: "B.S.E. Computer Engineering"
+  institution: "University of Michigan"
+  total_credits: 128
+
+# Official CoE Bulletin course pages to scrape for enforced & advisory prerequisites
+bulletin_subjects:
+  eecs: "EECS"
+  engr: "ENGR"
+  techcomm: "TCHNCLCM"
+  robotics-courses: "ROB"
+
+# Mapping from subject code to UMScheduleOfClasses SchoolCode for live term lookups
+soc_schools:
+  EECS: "ENG"
+  ECE: "ENG"
+  ENGR: "ENG"
+  TCHNCLCM: "ENG"
+  ROB: "ENG"
+  IOE: "ENG"
+  MECHENG: "ENG"
+  MATH: "LSA"
+  PHYSICS: "LSA"
+  CHEM: "LSA"
+  STATS: "LSA"
+
+# Degree requirement categories (rendered as subgraphs in `umflow render full`)
+categories:
+  coe_core:
+    label: "College of Engineering Core (Math, Science, Intro Engr)"
+    style_class: "coeCore"
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+
+  ce_core:
+    label: "CE Program Core (32 cr)"
+    style_class: "ceCore"
+    courses:
+      - EECS 203
+      - EECS 215
+      - EECS 216
+      - EECS 270
+      - EECS 280
+      - EECS 370
+      - EECS 301
+      - MATH 425
+      - STATS 412
+      - TCHNCLCM 300
+
+  core_electives:
+    label: "CE Core Electives (Choose 2 / 8 cr)"
+    style_class: "coreElective"
+    courses:
+      - EECS 281
+      - EECS 312
+      - EECS 351
+      - EECS 373
+
+  upper_ce:
+    label: "Upper-Level CE Electives (10 cr total incl. MDE)"
+    style_class: "upperCe"
+    courses:
+      - EECS 320
+      - EECS 428
+      - EECS 442
+      - EECS 461
+      - EECS 471
+      - EECS 475
+      - EECS 476
+      - EECS 478
+      - EECS 479
+      - EECS 482
+      - EECS 483
+      - EECS 484
+      - EECS 485
+      - EECS 489
+      - EECS 492
+      - ECE 549
+
+  senior_design:
+    label: "Senior Design / Major Design Experience (MDE + EECS 400 + TC 496)"
+    style_class: "mde"
+    courses:
+      - EECS 400
+      - EECS 401
+      - EECS 427
+      - EECS 452
+      - EECS 467
+      - EECS 470
+      - EECS 472
+      - EECS 473
+      - EECS 496
+      - TCHNCLCM 496
+
+# Approved Major Design Experience (MDE) capstones for CE
+# (Taken concurrently with EECS 400 & TCHNCLCM 496)
+mde_courses:
+  - EECS 401
+  - EECS 427
+  - EECS 452
+  - EECS 467
+  - EECS 470
+  - EECS 472
+  - EECS 473
+
+# Focused CE tracks for `umflow render track <name>`
+# Transitive prerequisites are automatically included when rendering a track.
+tracks:
+  embedded:
+    label: "Embedded Systems Track"
+    courses:
+      - EECS 373
+      - EECS 461
+      - EECS 473
+      - EECS 482
+      - EECS 400
+      - TCHNCLCM 496
+
+  architecture:
+    label: "Computer Architecture Track"
+    courses:
+      - EECS 281
+      - EECS 373
+      - EECS 470
+      - EECS 471
+      - EECS 472
+      - EECS 482
+      - EECS 483
+      - EECS 400
+      - TCHNCLCM 496
+
+  vlsi:
+    label: "VLSI & Chip Design Track"
+    courses:
+      - EECS 312
+      - EECS 427
+      - EECS 470
+      - EECS 478
+      - EECS 400
+      - TCHNCLCM 496
+
+  robotics:
+    label: "Robotics & Vision Track"
+    courses:
+      - EECS 281
+      - EECS 351
+      - EECS 373
+      - EECS 442
+      - EECS 452
+      - EECS 461
+      - EECS 467
+      - EECS 492
+      - EECS 400
+      - TCHNCLCM 496
+
+  systems:
+    label: "Systems & Software Track"
+    courses:
+      - EECS 281
+      - EECS 482
+      - EECS 483
+      - EECS 484
+      - EECS 485
+      - EECS 489
+      - EECS 401
+      - EECS 400
+      - TCHNCLCM 496
+
+  quantum:
+    label: "Quantum Computing & Engineering Track"
+    courses:
+      - EECS 320
+      - EECS 428
+      - EECS 479
+      - ECE 549
+      - EECS 470
+      - EECS 400
+      - TCHNCLCM 496
+
+  senior_design:
+    label: "Senior Design / Major Design Experience (MDE)"
+    courses:
+      - EECS 400
+      - TCHNCLCM 496
+      - EECS 401
+      - EECS 427
+      - EECS 452
+      - EECS 467
+      - EECS 470
+      - EECS 472
+      - EECS 473
+
+# Supplemental prerequisites & titles for LSA courses (not on bulletin.engin.umich.edu)
+# or explicit overrides for any course.
+supplemental_courses:
+  MATH 115:
+    title: "Calculus I"
+    credits: "4"
+    description: "Differential and integral calculus of functions of one variable, including limits, derivatives, and applications."
+    enforced: ""
+    advisory: ""
+  MATH 116:
+    title: "Calculus II"
+    credits: "4"
+    description: "Techniques of integration, sequences and series, Taylor polynomials, polar coordinates, and introductory differential equations."
+    enforced: "MATH 115"
+    advisory: ""
+  MATH 215:
+    title: "Calculus III"
+    credits: "4"
+    description: "Multivariable and vector calculus: partial derivatives, multiple integrals, line and surface integrals, and theorems of Green, Gauss, and Stokes."
+    enforced: "MATH 116"
+    advisory: ""
+  MATH 216:
+    title: "Intro to Differential Equations"
+    credits: "4"
+    description: "First-order equations, linear systems, eigenvalues, phase portraits, Laplace transforms, and engineering modeling applications."
+    enforced: "MATH 116"
+    advisory: ""
+  MATH 214:
+    title: "Applied Linear Algebra"
+    credits: "4"
+    description: "Matrices, systems of linear equations, vector spaces, orthogonality, eigenvalues/eigenvectors, SVD, and computational applications."
+    enforced: "MATH 116"
+    advisory: ""
+  MATH 217:
+    title: "Linear Algebra"
+    credits: "4"
+    description: "Proof-based linear algebra covering vector spaces, linear transformations, inner products, spectral theory, and canonical forms."
+    enforced: "MATH 215"
+    advisory: ""
+  MATH 425:
+    title: "Introduction to Probability"
+    credits: "3"
+    description: "Probability spaces, combinatorics, discrete and continuous random variables, expectation, conditional probability, and limit theorems."
+    enforced: "MATH 215"
+    advisory: ""
+  STATS 412:
+    title: "Intro to Probability & Statistics"
+    credits: "3"
+    description: "Probability models, sampling distributions, estimation, hypothesis testing, and regression for engineering students."
+    enforced: "MATH 215"
+    advisory: ""
+  CHEM 130:
+    title: "General Chemistry"
+    credits: "3"
+    description: "Fundamental principles of chemistry: atomic/molecular structure, bonding, stoichiometry, thermodynamics, kinetics, and equilibrium."
+    enforced: ""
+    advisory: ""
+  CHEM 125:
+    title: "General Chemistry Lab I"
+    credits: "1"
+    description: "Foundational experimental chemistry laboratory accompanying CHEM 130."
+    enforced: ""
+    advisory: "Preceded or accompanied by CHEM 130"
+  CHEM 126:
+    title: "General Chemistry Lab II"
+    credits: "1"
+    description: "Continuation of general chemistry laboratory techniques accompanying CHEM 130."
+    enforced: ""
+    advisory: "Preceded or accompanied by CHEM 130"
+  PHYSICS 140:
+    title: "General Physics I"
+    credits: "4"
+    description: "Calculus-based classical mechanics: kinematics, Newton's laws, energy, momentum, rotation, oscillations, and gravitation."
+    enforced: ""
+    advisory: "Preceded or accompanied by MATH 116"
+  PHYSICS 141:
+    title: "Elementary Laboratory I"
+    credits: "1"
+    description: "Experimental mechanics laboratory accompanying PHYSICS 140."
+    enforced: ""
+    advisory: "Preceded or accompanied by PHYSICS 140"
+  PHYSICS 240:
+    title: "General Physics II"
+    credits: "4"
+    description: "Calculus-based electricity and magnetism: electrostatics, circuits, magnetic fields, induction, and Maxwell's equations."
+    enforced: "PHYSICS 140"
+    advisory: "Preceded or accompanied by MATH 215"
+  PHYSICS 241:
+    title: "Elementary Laboratory II"
+    credits: "1"
+    description: "Experimental electricity and magnetism laboratory accompanying PHYSICS 240."
+    enforced: ""
+    advisory: "Preceded or accompanied by PHYSICS 240"
+  EECS 400:
+    title: "ECE Major Design Experience"
+    credits: "2"
+    description: "Design and project management principles for multidisciplinary team projects, team strategies, entrepreneurial skills, ethics, social and environmental awareness, and lifelong learning."
+    override_prereqs: true
+    enforced: ""
+    advisory: "(preceded or accompanied by TCHNCLCM 496) and (preceded or accompanied by: EECS 401 or EECS 427 or EECS 452 or EECS 467 or EECS 470 or EECS 472 or EECS 473)"

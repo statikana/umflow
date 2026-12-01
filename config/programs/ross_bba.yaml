@@ -1,0 +1,65 @@
+program:
+  key: "ross_bba"
+  name: "B.B.A. Business Administration (Ross)"
+  school: "Ross School of Business"
+  institution: "University of Michigan"
+  total_credits: 120
+  capstone_badge: "★ Capstone"
+
+categories:
+  prereqs:
+    label: "BBA First-Year Foundations"
+    style_class: "coeCore"
+    courses:
+      - MATH 115
+      - ECON 101
+      - ECON 102
+      - BA 100
+      - BA 200
+      - BCOM 250
+
+  ross_core:
+    label: "Ross Business Core"
+    style_class: "ceCore"
+    courses:
+      - ACC 300
+      - ACC 301
+      - TO 300
+      - TO 301
+      - TO 313
+      - FIN 300
+      - MKT 300
+      - MO 300
+      - BL 300
+      - STRATEGY 290
+      - STRATEGY 390
+
+  electives:
+    label: "Upper-Level Business Electives"
+    style_class: "upperCe"
+    required_credits: 12
+    courses:
+      - FIN 302
+      - FIN 317
+      - FIN 320
+
+  capstone:
+    label: "Senior Business Capstone"
+    style_class: "mde"
+    required_courses: 1
+    courses:
+      - BA 453
+
+mde_courses:
+  - BA 453
+
+tracks:
+  finance:
+    label: "Finance Track"
+    courses: [ACC 300, TO 301, FIN 300, FIN 302, FIN 317, FIN 320, BA 453]
+  strategy_consulting:
+    label: "Strategy & Consulting Track"
+    courses: [ACC 300, FIN 300, MKT 300, STRATEGY 290, STRATEGY 390, TO 313, BA 453]
+  analytics_ops:
+    label: "Business Analytics & Operations Track"
+    courses: [TO 300, TO 301, TO 313, FIN 300, STRATEGY 390, BA 453]

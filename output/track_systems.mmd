@@ -1,0 +1,89 @@
+%% B.S.E. Computer Engineering — Systems & Software Track
+flowchart TD
+    subgraph coe_core["College of Engineering Core (Math, Science, Intro Engr)"]
+        ENGR_101["<b>ENGR 101</b><br/>Introduction to Computers and Pro…<br/>4 cr · FA26 · WN27"]:::coeCore
+        MATH_115["<b>MATH 115</b><br/>Calculus I<br/>4 cr · FA26 · WN27"]:::coeCore
+    end
+    subgraph ce_core["CE Program Core (32 cr)"]
+        EECS_203["<b>EECS 203</b><br/>Discrete Mathematics<br/>4 cr · FA26 · WN27"]:::ceCore
+        EECS_270["<b>EECS 270</b><br/>Introduction to Logic Design<br/>4 cr · FA26 · WN27"]:::ceCore
+        EECS_280["<b>EECS 280</b><br/>Programming and Introductory Data…<br/>4 cr · FA26 · WN27"]:::ceCore
+        EECS_370["<b>EECS 370</b><br/>Introduction to Computer Organiza…<br/>4 cr · FA26 · WN27"]:::ceCore
+        TCHNCLCM_300["<b>TCHNCLCM 300</b><br/>Technical Communication for Elect…<br/>1 cr · FA26 · WN27"]:::ceCore
+    end
+    subgraph core_electives["CE Core Electives (Choose 2 / 8 cr)"]
+        EECS_281["<b>EECS 281</b><br/>Data Structures and Algorithms<br/>4 cr · FA26 · WN27"]:::coreElective
+    end
+    subgraph upper_ce["Upper-Level CE Electives (10 cr total incl. MDE)"]
+        EECS_482["<b>EECS 482</b><br/>Introduction to Operating Systems<br/>4 cr · FA26 · WN27"]:::upperCe
+        EECS_483["<b>EECS 483</b><br/>Compiler Construction<br/>4 cr · WN27"]:::upperCe
+        EECS_484["<b>EECS 484</b><br/>Database Management Systems<br/>4 cr · FA26 · WN27"]:::upperCe
+        EECS_485["<b>EECS 485</b><br/>Web Systems<br/>4 cr · FA26 · WN27"]:::upperCe
+        EECS_489["<b>EECS 489</b><br/>Computer Networks<br/>4 cr · FA26 · WN27"]:::upperCe
+    end
+    subgraph senior_design["Senior Design / Major Design Experience (MDE + EECS 400 + TC 496)"]
+        EECS_400["<b>EECS 400</b><br/>ECE Major Design Experience<br/>2 cr · FA26 · WN27"]:::mde
+        EECS_401["<b>EECS 401</b> ★ MDE<br/>Special Topics Capstone Project<br/>4 cr"]:::mde
+        TCHNCLCM_496["<b>TCHNCLCM 496</b><br/>Advanced Technical Communication…<br/>2 cr · FA26 · WN27"]:::mde
+    end
+    subgraph external["Additional / External Prerequisites"]
+        EECS_201["<b>EECS 201</b><br/>Computer Science Pragmatics<br/>2 cr · FA26 · WN27"]:::otherCourse
+    end
+
+    %% OR / AND choice junctions
+    OR_03ee6c0f{{"OR"}}:::orNode
+    OR_f1bc5a78{{"OR"}}:::orNode
+    OR_f5dfced6{{"OR"}}:::orNode
+
+    %% Prerequisite edges (solid = enforced, dashed = advisory)
+    ENGR_101 --> OR_f1bc5a78
+    EECS_280 -->|co-req| OR_f1bc5a78
+    EECS_281 -->|co-req| OR_f1bc5a78
+    OR_f1bc5a78 --> EECS_201
+    MATH_115 --> EECS_203
+    ENGR_101 --> OR_f5dfced6
+    EECS_280 -->|co-req| OR_f5dfced6
+    OR_f5dfced6 --> EECS_270
+    ENGR_101 --> EECS_280
+    EECS_203 --> EECS_281
+    EECS_280 --> EECS_281
+    EECS_201 -.-> EECS_281
+    EECS_203 --> OR_03ee6c0f
+    EECS_270 --> OR_03ee6c0f
+    OR_03ee6c0f --> EECS_370
+    EECS_280 --> EECS_370
+    TCHNCLCM_496 -.->|adv co-req| EECS_400
+    EECS_401 -.->|adv co-req| EECS_400
+    EECS_281 --> EECS_482
+    EECS_370 --> EECS_482
+    EECS_281 --> EECS_483
+    EECS_370 --> EECS_483
+    EECS_281 --> EECS_484
+    EECS_281 --> EECS_485
+    EECS_281 --> EECS_489
+    EECS_370 --> EECS_489
+    MATH_115 -.->|adv co-req| ENGR_101
+    TCHNCLCM_300 --> TCHNCLCM_496
+
+    subgraph legend["Legend"]
+        LEG_A["CoE Core"]:::coeCore
+        LEG_B["CE Program Core"]:::ceCore
+        LEG_C["Core Elective"]:::coreElective
+        LEG_D["Upper-Level CE"]:::upperCe
+        LEG_E["★ MDE Capstone"]:::mde
+        LEG_OR{{"OR"}}:::orNode
+        LEG_A -->|Enforced| LEG_B
+        LEG_B -.->|Advisory| LEG_C
+        LEG_C -->|co-req| LEG_D
+        LEG_D --> LEG_OR --> LEG_E
+    end
+
+    classDef coeCore fill:#e8f1fa,stroke:#2b6cb0,color:#1a365d,stroke-width:1.5px
+    classDef ceCore fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:1.5px
+    classDef coreElective fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:1.5px
+    classDef upperCe fill:#ede9fe,stroke:#7c3aed,color:#4c1d95,stroke-width:1.5px
+    classDef mde fill:#fce7f3,stroke:#db2777,color:#831843,stroke-width:2.5px
+    classDef otherCourse fill:#f8fafc,stroke:#64748b,color:#334155,stroke-width:1.5px
+    classDef targetCourse fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:3px
+    classDef orNode fill:#f3f4f6,stroke:#6b7280,color:#111827,stroke-width:1.5px
+    classDef andNode fill:#e5e7eb,stroke:#4b5563,color:#111827,stroke-width:1.5px

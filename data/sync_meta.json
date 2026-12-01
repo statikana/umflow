@@ -1,0 +1,41 @@
+{
+  "bulletin_slugs": {
+    "eecs": {
+      "count": 252,
+      "fetched_at": "2026-12-01T14:59:13+00:00"
+    },
+    "engr": {
+      "count": 44,
+      "fetched_at": "2026-12-01T14:59:14+00:00"
+    },
+    "ioe": {
+      "count": 107,
+      "fetched_at": "2026-12-01T16:00:04+00:00"
+    },
+    "me": {
+      "count": 198,
+      "fetched_at": "2026-12-01T16:00:05+00:00"
+    },
+    "robotics-courses": {
+      "count": 54,
+      "fetched_at": "2026-12-01T14:59:15+00:00"
+    },
+    "techcomm": {
+      "count": 25,
+      "fetched_at": "2026-12-01T14:59:14+00:00"
+    }
+  },
+  "bulletin_total_courses": 680,
+  "soc_catalogs": {
+    "count": 62,
+    "fetched_at": "2026-12-01T16:00:19+00:00"
+  },
+  "soc_sections": {
+    "count": 96,
+    "fetched_at": "2026-12-01T15:07:29+00:00"
+  },
+  "soc_terms": {
+    "count": 2,
+    "fetched_at": "2026-12-01T14:59:15+00:00"
+  }
+}

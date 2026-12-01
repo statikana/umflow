@@ -1,0 +1,578 @@
+{
+  "2610:CHEM 125": {
+    "credits": "1",
+    "offered": true,
+    "open_sections": 0,
+    "sections": 88
+  },
+  "2610:CHEM 126": {
+    "credits": "1",
+    "offered": true,
+    "open_sections": 4,
+    "sections": 4
+  },
+  "2610:CHEM 130": {
+    "credits": "3",
+    "offered": true,
+    "open_sections": 0,
+    "sections": 93
+  },
+  "2610:EECS 203": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 14,
+    "sections": 17
+  },
+  "2610:EECS 215": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 10,
+    "sections": 30
+  },
+  "2610:EECS 216": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 6,
+    "sections": 21
+  },
+  "2610:EECS 270": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 7,
+    "sections": 10
+  },
+  "2610:EECS 280": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 12,
+    "sections": 37
+  },
+  "2610:EECS 281": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 18,
+    "sections": 26
+  },
+  "2610:EECS 301": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 4,
+    "sections": 4
+  },
+  "2610:EECS 312": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2
+  },
+  "2610:EECS 320": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2
+  },
+  "2610:EECS 351": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2
+  },
+  "2610:EECS 370": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 20,
+    "sections": 28
+  },
+  "2610:EECS 373": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 8,
+    "sections": 8
+  },
+  "2610:EECS 400": {
+    "credits": "2",
+    "offered": true,
+    "open_sections": 1,
+    "sections": 1
+  },
+  "2610:EECS 427": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 0,
+    "sections": 3
+  },
+  "2610:EECS 428": {
+    "credits": "3",
+    "offered": true,
+    "open_sections": 1,
+    "sections": 1
+  },
+  "2610:EECS 442": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 6,
+    "sections": 6
+  },
+  "2610:EECS 452": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 2,
+    "sections": 3
+  },
+  "2610:EECS 461": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 0,
+    "sections": 9
+  },
+  "2610:EECS 470": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2
+  },
+  "2610:EECS 471": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2
+  },
+  "2610:EECS 472": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 0,
+    "sections": 3
+  },
+  "2610:EECS 473": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 0,
+    "sections": 8
+  },
+  "2610:EECS 475": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2
+  },
+  "2610:EECS 479": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2
+  },
+  "2610:EECS 482": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 7,
+    "sections": 7
+  },
+  "2610:EECS 484": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 7,
+    "sections": 8
+  },
+  "2610:EECS 485": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 9,
+    "sections": 9
+  },
+  "2610:EECS 489": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 0,
+    "sections": 6
+  },
+  "2610:EECS 492": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 3,
+    "sections": 4
+  },
+  "2610:ENGR 100": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 35,
+    "sections": 120
+  },
+  "2610:ENGR 101": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 2,
+    "sections": 66
+  },
+  "2610:MATH 115": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 7,
+    "sections": 83
+  },
+  "2610:MATH 116": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 1,
+    "sections": 33
+  },
+  "2610:MATH 214": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 4,
+    "sections": 6
+  },
+  "2610:MATH 215": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 29,
+    "sections": 40
+  },
+  "2610:MATH 216": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 15,
+    "sections": 35
+  },
+  "2610:MATH 217": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 5,
+    "sections": 9
+  },
+  "2610:MATH 425": {
+    "credits": "3",
+    "offered": true,
+    "open_sections": 6,
+    "sections": 10
+  },
+  "2610:PHYSICS 140": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 12,
+    "sections": 14
+  },
+  "2610:PHYSICS 141": {
+    "credits": "1",
+    "offered": true,
+    "open_sections": 9,
+    "sections": 45
+  },
+  "2610:PHYSICS 240": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 4,
+    "sections": 7
+  },
+  "2610:PHYSICS 241": {
+    "credits": "1",
+    "offered": true,
+    "open_sections": 6,
+    "sections": 34
+  },
+  "2610:STATS 412": {
+    "credits": "3",
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2
+  },
+  "2610:TCHNCLCM 300": {
+    "credits": "1",
+    "offered": true,
+    "open_sections": 6,
+    "sections": 20
+  },
+  "2610:TCHNCLCM 496": {
+    "credits": "2",
+    "offered": true,
+    "open_sections": 6,
+    "sections": 12
+  },
+  "2620:CHEM 125": {
+    "credits": "1",
+    "offered": true,
+    "open_sections": 75,
+    "sections": 75
+  },
+  "2620:CHEM 126": {
+    "credits": "1",
+    "offered": true,
+    "open_sections": 3,
+    "sections": 3
+  },
+  "2620:CHEM 130": {
+    "credits": "3",
+    "offered": true,
+    "open_sections": 42,
+    "sections": 42
+  },
+  "2620:EECS 203": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 20,
+    "sections": 21
+  },
+  "2620:EECS 215": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 24,
+    "sections": 28
+  },
+  "2620:EECS 216": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 19,
+    "sections": 23
+  },
+  "2620:EECS 270": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 9,
+    "sections": 9
+  },
+  "2620:EECS 280": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 42,
+    "sections": 42
+  },
+  "2620:EECS 281": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 24,
+    "sections": 25
+  },
+  "2620:EECS 301": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 3,
+    "sections": 3
+  },
+  "2620:EECS 312": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2
+  },
+  "2620:EECS 320": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 0,
+    "sections": 2
+  },
+  "2620:EECS 351": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2
+  },
+  "2620:EECS 370": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 24,
+    "sections": 24
+  },
+  "2620:EECS 373": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 6,
+    "sections": 10
+  },
+  "2620:EECS 400": {
+    "credits": "2",
+    "offered": true,
+    "open_sections": 1,
+    "sections": 1
+  },
+  "2620:EECS 427": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 3,
+    "sections": 3
+  },
+  "2620:EECS 442": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 6,
+    "sections": 7
+  },
+  "2620:EECS 452": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 2,
+    "sections": 4
+  },
+  "2620:EECS 461": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 1,
+    "sections": 9
+  },
+  "2620:EECS 470": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2
+  },
+  "2620:EECS 471": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 0,
+    "sections": 2
+  },
+  "2620:EECS 472": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 2,
+    "sections": 3
+  },
+  "2620:EECS 473": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 1,
+    "sections": 6
+  },
+  "2620:EECS 478": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2
+  },
+  "2620:EECS 479": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2
+  },
+  "2620:EECS 482": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 8,
+    "sections": 8
+  },
+  "2620:EECS 483": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 0,
+    "sections": 1
+  },
+  "2620:EECS 484": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 8,
+    "sections": 9
+  },
+  "2620:EECS 485": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 8,
+    "sections": 8
+  },
+  "2620:EECS 489": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 0,
+    "sections": 4
+  },
+  "2620:EECS 492": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 4,
+    "sections": 4
+  },
+  "2620:ENGR 100": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 125,
+    "sections": 125
+  },
+  "2620:ENGR 101": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 30,
+    "sections": 33
+  },
+  "2620:MATH 115": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 27,
+    "sections": 38
+  },
+  "2620:MATH 116": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 31,
+    "sections": 33
+  },
+  "2620:MATH 214": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 6,
+    "sections": 7
+  },
+  "2620:MATH 215": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 25,
+    "sections": 25
+  },
+  "2620:MATH 216": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 35,
+    "sections": 35
+  },
+  "2620:MATH 217": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 8,
+    "sections": 8
+  },
+  "2620:MATH 425": {
+    "credits": "3",
+    "offered": true,
+    "open_sections": 6,
+    "sections": 11
+  },
+  "2620:PHYSICS 140": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 14,
+    "sections": 14
+  },
+  "2620:PHYSICS 141": {
+    "credits": "1",
+    "offered": true,
+    "open_sections": 39,
+    "sections": 39
+  },
+  "2620:PHYSICS 240": {
+    "credits": "4",
+    "offered": true,
+    "open_sections": 7,
+    "sections": 7
+  },
+  "2620:PHYSICS 241": {
+    "credits": "1",
+    "offered": true,
+    "open_sections": 31,
+    "sections": 32
+  },
+  "2620:STATS 412": {
+    "credits": "3",
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2
+  },
+  "2620:TCHNCLCM 300": {
+    "credits": "1",
+    "offered": true,
+    "open_sections": 15,
+    "sections": 16
+  },
+  "2620:TCHNCLCM 496": {
+    "credits": "2",
+    "offered": true,
+    "open_sections": 8,
+    "sections": 15
+  }
+}

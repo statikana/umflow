@@ -1,0 +1,58 @@
+program:
+  key: "si"
+  name: "B.S.I. Information (School of Information)"
+  school: "School of Information"
+  institution: "University of Michigan"
+  total_credits: 120
+  capstone_badge: "★ Capstone"
+
+categories:
+  prereqs:
+    label: "BSI Prerequisites"
+    style_class: "coeCore"
+    courses:
+      - SI 106
+      - SI 110
+      - STATS 250
+
+  si_core:
+    label: "BSI Core Curriculum"
+    style_class: "ceCore"
+    courses:
+      - SI 206
+      - SI 300
+      - SI 301
+      - SI 310
+
+  pathway:
+    label: "Information Analysis & UX Design Pathway Courses"
+    style_class: "upperCe"
+    required_credits: 18
+    courses:
+      - SI 320
+      - SI 330
+      - SI 339
+      - SI 364
+      - SI 370
+      - SI 388
+      - SI 422
+
+  capstone:
+    label: "BSI Senior Capstone"
+    style_class: "mde"
+    required_courses: 1
+    courses:
+      - SI 405
+      - SI 487
+
+mde_courses:
+  - SI 405
+  - SI 487
+
+tracks:
+  info_analysis:
+    label: "Information Analysis Track"
+    courses: [SI 206, SI 301, SI 330, SI 364, SI 370, SI 405]
+  ux_design:
+    label: "User Experience (UX) Design Track"
+    courses: [SI 206, SI 310, SI 320, SI 339, SI 388, SI 422, SI 487]

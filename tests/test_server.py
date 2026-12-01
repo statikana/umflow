@@ -1,0 +1,195 @@
+"""Unit & integration tests for progress evaluation, JSON export, and FastAPI BFF."""
+
+from pathlib import Path
+from fastapi.testclient import TestClient
+
+from umflow.config import load_degree_config
+from umflow.export.json_export import export_catalog_bundle, export_graph_json
+from umflow.graph.builder import CourseCatalog
+from umflow.graph.progress import evaluate_degree_progress
+from umflow.models import RawBulletinCourse, TermInfo
+from umflow.server import create_app
+from umflow.storage.store import DataStore
+
+
+def _seed_store(data_dir: Path) -> DataStore:
+    store = DataStore(data_dir)
+    store.save_terms([TermInfo("2610", "Fall 2026", "FA 2026")])
+    store.save_subject_catalog(
+        "2610",
+        "ENG",
+        "EECS",
+        [
+            {"catalog_number": "203", "short_title": "Discrete Math"},
+            {"catalog_number": "215", "short_title": "Intro Circuits"},
+            {"catalog_number": "270", "short_title": "Intro Logic Design"},
+            {"catalog_number": "280", "short_title": "Prog & Data Struct"},
+            {"catalog_number": "281", "short_title": "Data Struct & Alg"},
+            {"catalog_number": "370", "short_title": "Intro Computer Org"},
+            {"catalog_number": "373", "short_title": "Embedded Systems"},
+            {"catalog_number": "473", "short_title": "Adv Embedded Systems"},
+            {"catalog_number": "479", "short_title": "Quantum Computing"},
+        ],
+    )
+    store.save_bulletin_slug_courses(
+        "eecs",
+        [
+            RawBulletinCourse("EECS 203", "Discrete Math", "4", "None", "MATH 115"),
+            RawBulletinCourse(
+                "EECS 215",
+                "Intro Electronic Circuits",
+                "4",
+                "None",
+                "MATH 116 and ENGR 101 and (preceded or accompanied by: PHYSICS 240)",
+            ),
+            RawBulletinCourse(
+                "EECS 270",
+                "Intro Logic Design",
+                "4",
+                "None",
+                "ENGR 101 or (preceded or accompanied by EECS 280)",
+            ),
+            RawBulletinCourse("EECS 280", "Programming & Intro Data Struct", "4", "None", "ENGR 101"),
+            RawBulletinCourse(
+                "EECS 281", "Data Structures & Algorithms", "4", "None", "EECS 203 and EECS 280"
+            ),
+            RawBulletinCourse(
+                "EECS 370",
+                "Intro Computer Organization",
+                "4",
+                "None",
+                "(EECS 203 or EECS 270) and EECS 280",
+            ),
+            RawBulletinCourse("EECS 373", "Embedded Systems", "4", "None", "EECS 270 and EECS 370"),
+            RawBulletinCourse(
+                "EECS 473", "Advanced Embedded Systems", "4", "None", "EECS 373 and (EECS 215 or EECS 281)"
+            ),
+            RawBulletinCourse(
+                "EECS 479", "Introduction to Quantum Computing", "4", "MATH 214", "EECS 280 and EECS 370"
+            ),
+        ],
+    )
+    return store
+
+
+def test_progress_evaluation_and_coreq(tmp_path: Path):
+    store = _seed_store(tmp_path / "data")
+    cfg = load_degree_config("config/ce_program.yaml")
+    catalog = CourseCatalog(cfg, store)
+
+    report = evaluate_degree_progress(
+        catalog,
+        completed_codes=["MATH 115", "MATH 116", "ENGR 101", "EECS 280", "EECS 270"],
+        in_progress_codes=["EECS 370"],
+    )
+    assert report.courses["EECS 280"].status == "completed"
+    assert report.courses["EECS 370"].status == "in_progress"
+    # EECS 215 needs PHYSICS 240 as co-req -> eligible_with_coreq!
+    assert report.courses["EECS 215"].status == "eligible_with_coreq"
+    assert report.courses["EECS 215"].needed_coreqs == ("PHYSICS 240",)
+    # EECS 203 needs MATH 115 (completed) -> eligible!
+    assert report.courses["EECS 203"].status == "eligible"
+    # EECS 373 needs EECS 370 completed (currently only in_progress) -> locked
+    assert report.courses["EECS 373"].status == "locked"
+
+
+def test_custom_graph_and_json_bundle(tmp_path: Path):
+    store = _seed_store(tmp_path / "data")
+    cfg = load_degree_config("config/ce_program.yaml")
+    catalog = CourseCatalog(cfg, store)
+
+    graph = catalog.build_custom_graph(["EECS 473", "EECS 479"], include_advisory=False)
+    assert graph.target_courses == {"EECS 473", "EECS 479"}
+    assert {"EECS 473", "EECS 479", "EECS 373", "EECS 370", "EECS 280"}.issubset(
+        graph.courses.keys()
+    )
+
+    gjson = export_graph_json(graph)
+    node_codes = {n["code"] for n in gjson["nodes"] if n["kind"] == "course"}
+    assert "EECS 473" in node_codes and "EECS 479" in node_codes
+    assert any(n["kind"] == "or" for n in gjson["nodes"])
+
+    bundle = export_catalog_bundle(catalog)
+    assert bundle["schema_version"] == 1
+    assert "EECS 479" in bundle["courses"]
+    assert "MATH 215" in bundle["courses"]
+    assert bundle["courses"]["MATH 215"]["description"] != ""
+
+
+def test_fastapi_server_endpoints(tmp_path: Path):
+    data_dir = tmp_path / "data"
+    _seed_store(data_dir)
+    app = create_app(config_path="config/ce_program.yaml", data_dir=data_dir)
+    client = TestClient(app)
+
+    r_health = client.get("/api/health")
+    assert r_health.status_code == 200
+    assert r_health.json()["status"] == "ok"
+
+    r_boot = client.get("/api/bootstrap")
+    assert r_boot.status_code == 200
+    boot = r_boot.json()
+    assert any(t["key"] == "quantum" for t in boot["tracks"])
+    assert any(t["key"] == "senior_design" for t in boot["tracks"])
+
+    r_search = client.get("/api/courses", params={"q": "quantum"})
+    assert r_search.status_code == 200
+    assert any(c["code"] == "EECS 479" for c in r_search.json()["courses"])
+
+    r_detail = client.get("/api/courses/EECS%20370")
+    assert r_detail.status_code == 200
+    assert "EECS 373" in r_detail.json()["unlocks"]
+
+    r_flow = client.post(
+        "/api/flowchart",
+        json={
+            "mode": "custom",
+            "courses": ["EECS 479", "EECS 473"],
+            "completed": ["MATH 115", "ENGR 101", "EECS 280", "EECS 270"],
+            "direction": "LR",
+        },
+    )
+    assert r_flow.status_code == 200
+    payload = r_flow.json()
+    assert "flowchart LR" in payload["mermaid"]
+    assert "completedCourse" in payload["mermaid"]
+    assert payload["progress"]["courses"]["EECS 370"]["status"] == "eligible"
+
+
+def test_multi_major_programs_and_non_eng_flowcharts(tmp_path: Path):
+    data_dir = tmp_path / "data"
+    _seed_store(data_dir)
+    app = create_app(data_dir=data_dir)
+    client = TestClient(app)
+
+    r_progs = client.get("/api/programs")
+    assert r_progs.status_code == 200
+    keys = {p["key"] for p in r_progs.json()["programs"]}
+    assert {"ce", "cs_lsa", "ds_lsa", "econ", "si", "ross_bba", "math"}.issubset(keys)
+
+    # Non-engineering major: Economics (LSA)
+    r_econ = client.post(
+        "/api/flowchart",
+        json={"program": "econ", "mode": "track", "track": "econometrics"},
+    )
+    assert r_econ.status_code == 200
+    econ_data = r_econ.json()
+    assert "ECON_401" in econ_data["mermaid"]
+    assert "ECON_452" in econ_data["mermaid"]
+
+    # Non-engineering major: Ross BBA
+    r_ross = client.post(
+        "/api/flowchart",
+        json={"program": "ross_bba", "mode": "track", "track": "finance"},
+    )
+    assert r_ross.status_code == 200
+    assert "FIN_300" in r_ross.json()["mermaid"]
+    assert "ACC_300" in r_ross.json()["mermaid"]
+
+    # Non-engineering major: School of Information (BSI)
+    r_si = client.post(
+        "/api/flowchart",
+        json={"program": "si", "mode": "track", "track": "ux_design"},
+    )
+    assert r_si.status_code == 200
+    assert "SI_487" in r_si.json()["mermaid"]

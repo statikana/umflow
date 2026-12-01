@@ -1,0 +1,261 @@
+"""UMich UMScheduleOfClasses API client with OAuth2, rate limiting, and fetch-once storage."""
+
+from __future__ import annotations
+
+import base64
+from collections import deque
+import os
+import time
+from typing import Any
+
+from dotenv import load_dotenv
+import httpx
+
+from umflow.models import TermInfo, normalize_course_code, split_course_code
+from umflow.storage.store import DataStore
+
+TOKEN_URL = "https://gw.api.it.umich.edu/um/oauth2/token"
+SOC_BASE_URL = "https://gw.api.it.umich.edu/um/Curriculum/SOC"
+SOC_SCOPE = "umscheduleofclasses"
+
+
+def _ensure_list(value: Any) -> list[Any]:
+    """Normalize PeopleSoft XML-to-JSON fields that collapse 1-item arrays into dicts."""
+    if value is None or value == "":
+        return []
+    if isinstance(value, list):
+        return value
+    return [value]
+
+
+class SlidingWindowRateLimiter:
+    """Thread-safe-ish sliding-window rate limiter staying safely under API quota."""
+
+    def __init__(self, max_requests: int = 400, window_seconds: float = 60.0) -> None:
+        self.max_requests = max_requests
+        self.window_seconds = window_seconds
+        self._timestamps: deque[float] = deque()
+
+    def acquire(self) -> None:
+        now = time.monotonic()
+        cutoff = now - self.window_seconds
+        while self._timestamps and self._timestamps[0] <= cutoff:
+            self._timestamps.popleft()
+
+        if len(self._timestamps) >= self.max_requests:
+            sleep_for = (self._timestamps[0] + self.window_seconds) - now + 0.05
+            if sleep_for > 0:
+                time.sleep(sleep_for)
+            now = time.monotonic()
+            cutoff = now - self.window_seconds
+            while self._timestamps and self._timestamps[0] <= cutoff:
+                self._timestamps.popleft()
+
+        self._timestamps.append(now)
+
+
+class SOCClient:
+    """OAuth 2.0 client for UMich UMScheduleOfClasses backed by persistent DataStore."""
+
+    def __init__(
+        self,
+        store: DataStore,
+        api_key: str | None = None,
+        api_secret: str | None = None,
+        max_requests_per_min: int = 400,
+        http_client: httpx.Client | None = None,
+    ) -> None:
+        load_dotenv()
+        self.store = store
+        self.api_key = api_key if api_key is not None else os.getenv("UMICH_API_KEY", "")
+        self.api_secret = (
+            api_secret if api_secret is not None else os.getenv("UMICH_API_SECRET", "")
+        )
+        self.rate_limiter = SlidingWindowRateLimiter(
+            max_requests=max_requests_per_min, window_seconds=60.0
+        )
+        self._client = http_client or httpx.Client(timeout=20.0)
+        self._owns_client = http_client is None
+        self._access_token: str | None = None
+        self._token_expires_at: float = 0.0
+        self.api_calls_made: int = 0
+
+    def close(self) -> None:
+        if self._owns_client:
+            self._client.close()
+
+    def __enter__(self) -> SOCClient:
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        self.close()
+
+    # --- OAuth 2.0 ---
+
+    def _get_access_token(self) -> str:
+        now = time.monotonic()
+        if self._access_token and now < self._token_expires_at - 60:
+            return self._access_token
+
+        if not self.api_key or not self.api_secret:
+            raise RuntimeError(
+                "Missing UMICH_API_KEY or UMICH_API_SECRET in environment / .env"
+            )
+
+        basic = base64.b64encode(f"{self.api_key}:{self.api_secret}".encode()).decode()
+        resp = self._client.post(
+            TOKEN_URL,
+            data={"grant_type": "client_credentials", "scope": SOC_SCOPE},
+            headers={
+                "Authorization": f"Basic {basic}",
+                "Content-Type": "application/x-www-form-urlencoded",
+                "Accept": "application/json",
+            },
+        )
+        resp.raise_for_status()
+        payload = resp.json()
+        self._access_token = payload["access_token"]
+        expires_in = float(payload.get("expires_in", 3600))
+        self._token_expires_at = now + expires_in
+        return self._access_token
+
+    def _get_json(self, path: str, max_retries: int = 3) -> dict[str, Any] | None:
+        """Perform a rate-limited GET against SOC API, returning None on 404."""
+        url = f"{SOC_BASE_URL}{path}"
+        backoff = 1.0
+        for attempt in range(max_retries):
+            self.rate_limiter.acquire()
+            token = self._get_access_token()
+            self.api_calls_made += 1
+            resp = self._client.get(
+                url,
+                headers={
+                    "Authorization": f"Bearer {token}",
+                    "Accept": "application/json",
+                },
+            )
+            if resp.status_code == 404:
+                return None
+            if resp.status_code == 401 and attempt < max_retries - 1:
+                self._access_token = None
+                continue
+            if resp.status_code in (429, 500, 502, 503, 504) and attempt < max_retries - 1:
+                retry_after = resp.headers.get("Retry-After")
+                wait = float(retry_after) if retry_after and retry_after.isdigit() else backoff
+                time.sleep(wait)
+                backoff *= 2
+                continue
+            resp.raise_for_status()
+            return resp.json()
+        return None
+
+    # --- Fetch-once public API methods ---
+
+    def get_terms(self, refresh: bool = False) -> list[TermInfo]:
+        """Fetch active UMich terms (cached persistently unless refresh=True)."""
+        if not refresh and self.store.has_terms():
+            return self.store.get_terms()
+
+        payload = self._get_json("/Terms") or {}
+        raw_terms = _ensure_list(payload.get("getSOCTermsResponse", {}).get("Term"))
+        terms = [
+            TermInfo(
+                term_code=str(item["TermCode"]),
+                descr=str(item.get("TermDescr", "")),
+                short_descr=str(item.get("TermShortDescr", "")),
+                begin_date=str(item.get("TermBeginDt", "")),
+                end_date=str(item.get("TermEndDt", "")),
+            )
+            for item in raw_terms
+        ]
+        # Sort chronologically by term_code ascending (e.g., 2610 FA26 before 2620 WN27)
+        terms.sort(key=lambda t: t.term_code)
+        self.store.save_terms(terms)
+        return terms
+
+    def get_subject_catalog(
+        self,
+        term_code: str,
+        school_code: str,
+        subject_code: str,
+        refresh: bool = False,
+    ) -> list[dict[str, Any]]:
+        """Fetch all catalog numbers offered for a subject in a term (1 API call)."""
+        if not refresh and self.store.has_subject_catalog(term_code, school_code, subject_code):
+            cached = self.store.get_subject_catalog(term_code, school_code, subject_code)
+            return cached if cached is not None else []
+
+        path = (
+            f"/Terms/{term_code}/Schools/{school_code.upper()}"
+            f"/Subjects/{subject_code.upper()}/CatalogNbrs"
+        )
+        payload = self._get_json(path) or {}
+        raw_classes = _ensure_list(
+            payload.get("getSOCCtlgNbrsResponse", {}).get("ClassOffered")
+        )
+        normalized = [
+            {
+                "catalog_number": str(item.get("CatalogNumber", "")).strip(),
+                "short_title": str(item.get("CourseDescr", "")).strip(),
+            }
+            for item in raw_classes
+            if item.get("CatalogNumber") is not None
+        ]
+        self.store.save_subject_catalog(term_code, school_code, subject_code, normalized)
+        return normalized
+
+    def get_course_section_summary(
+        self,
+        term_code: str,
+        school_code: str,
+        course_code: str,
+        refresh: bool = False,
+    ) -> dict[str, Any]:
+        """Fetch and persist credit hours & offering summary for a specific course/term."""
+        norm = normalize_course_code(course_code)
+        if not refresh and self.store.has_course_section_summary(term_code, norm):
+            cached = self.store.get_course_section_summary(term_code, norm)
+            return cached if cached is not None else {}
+
+        subject, catalog_nbr = split_course_code(norm)
+        path = (
+            f"/Terms/{term_code}/Schools/{school_code.upper()}"
+            f"/Subjects/{subject}/CatalogNbrs/{catalog_nbr}/Sections"
+        )
+        payload = self._get_json(path)
+        if not payload:
+            summary = {"offered": False, "credits": "", "sections": 0, "open_sections": 0}
+            self.store.save_course_section_summary(term_code, norm, summary)
+            return summary
+
+        sections = _ensure_list(payload.get("getSOCSectionsResponse", {}).get("Section"))
+        credit_values: list[str] = []
+        open_count = 0
+        for sec in sections:
+            ch = sec.get("CreditHours")
+            if ch not in (None, "", 0, "0"):
+                ch_str = str(ch).strip()
+                if ch_str not in credit_values:
+                    credit_values.append(ch_str)
+            if str(sec.get("EnrollmentStatus", "")).lower() == "open":
+                open_count += 1
+
+        # Prefer non-zero lecture credits; if range, format cleanly
+        credits = ""
+        if len(credit_values) == 1:
+            credits = credit_values[0]
+        elif len(credit_values) > 1:
+            try:
+                nums = sorted(set(credit_values), key=lambda x: float(x.split("-")[0]))
+                credits = f"{nums[0]}-{nums[-1]}" if len(nums) > 1 else nums[0]
+            except ValueError:
+                credits = credit_values[0]
+
+        summary = {
+            "offered": len(sections) > 0,
+            "credits": credits,
+            "sections": len(sections),
+            "open_sections": open_count,
+        }
+        self.store.save_course_section_summary(term_code, norm, summary)
+        return summary

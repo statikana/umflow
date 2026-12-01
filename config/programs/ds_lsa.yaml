@@ -1,0 +1,69 @@
+program:
+  key: "ds_lsa"
+  name: "B.S. Data Science (LSA)"
+  school: "College of LSA"
+  institution: "University of Michigan"
+  total_credits: 120
+  capstone_badge: "★ Capstone"
+
+categories:
+  foundations:
+    label: "Math, Stats & Programming Prerequisites"
+    style_class: "coeCore"
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 214
+      - MATH 217
+      - EECS 183
+      - DATASCI 101
+      - STATS 250
+
+  ds_core:
+    label: "Data Science Core"
+    style_class: "ceCore"
+    courses:
+      - EECS 203
+      - EECS 280
+      - EECS 281
+      - DATASCI 306
+      - STATS 412
+      - DATASCI 413
+      - STATS 413
+
+  advanced:
+    label: "Machine Learning, Data Systems & Statistics Electives"
+    style_class: "upperCe"
+    required_credits: 12
+    courses:
+      - DATASCI 315
+      - DATASCI 406
+      - DATASCI 415
+      - STATS 415
+      - STATS 426
+      - EECS 445
+      - EECS 476
+      - EECS 484
+      - EECS 485
+
+  capstone:
+    label: "Data Science Capstone"
+    style_class: "mde"
+    required_courses: 1
+    courses:
+      - DATASCI 485
+
+mde_courses:
+  - DATASCI 485
+
+tracks:
+  ml_ai:
+    label: "Machine Learning & AI Track"
+    courses: [EECS 281, DATASCI 315, EECS 445, DATASCI 415, DATASCI 485]
+  data_systems:
+    label: "Data Engineering & Systems Track"
+    courses: [EECS 281, DATASCI 306, EECS 476, EECS 484, EECS 485, DATASCI 485]
+  statistical_modeling:
+    label: "Statistical Modeling Track"
+    courses: [STATS 412, STATS 413, STATS 415, STATS 426, DATASCI 406, DATASCI 485]

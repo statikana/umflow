@@ -1,0 +1,89 @@
+program:
+  key: "cs_lsa"
+  name: "B.S. / B.A. Computer Science (LSA)"
+  school: "College of LSA"
+  institution: "University of Michigan"
+  total_credits: 120
+  capstone_badge: "★ Capstone"
+
+categories:
+  prereqs:
+    label: "CS-LSA Pre-Declaration Prerequisites"
+    style_class: "coeCore"
+    courses:
+      - MATH 115
+      - MATH 116
+      - EECS 183
+      - EECS 203
+      - EECS 280
+
+  cs_core:
+    label: "CS Program Core"
+    style_class: "ceCore"
+    courses:
+      - EECS 281
+      - EECS 370
+      - EECS 376
+      - STATS 250
+      - MATH 214
+      - MATH 217
+
+  ulcs:
+    label: "Upper-Level CS Electives (16 cr)"
+    style_class: "upperCe"
+    required_credits: 16
+    courses:
+      - EECS 388
+      - EECS 442
+      - EECS 445
+      - EECS 475
+      - EECS 476
+      - EECS 479
+      - EECS 481
+      - EECS 482
+      - EECS 483
+      - EECS 484
+      - EECS 485
+      - EECS 489
+      - EECS 490
+      - EECS 491
+      - EECS 492
+
+  capstone:
+    label: "CS Capstone / Major Design Experience (4 cr)"
+    style_class: "mde"
+    required_courses: 1
+    courses:
+      - EECS 441
+      - EECS 467
+      - EECS 470
+      - EECS 480
+      - EECS 494
+      - EECS 495
+      - EECS 497
+
+mde_courses:
+  - EECS 441
+  - EECS 467
+  - EECS 470
+  - EECS 480
+  - EECS 494
+  - EECS 495
+  - EECS 497
+
+tracks:
+  ai_ml:
+    label: "AI & Machine Learning Track"
+    courses: [EECS 281, EECS 442, EECS 445, EECS 476, EECS 492, EECS 495]
+  systems:
+    label: "Systems & Infrastructure Track"
+    courses: [EECS 281, EECS 370, EECS 482, EECS 483, EECS 484, EECS 485, EECS 489, EECS 491]
+  security:
+    label: "Security & Privacy Track"
+    courses: [EECS 281, EECS 370, EECS 376, EECS 388, EECS 475, EECS 482, EECS 489]
+  quantum:
+    label: "Quantum Computing Track"
+    courses: [EECS 281, EECS 370, EECS 376, EECS 479, ECE 549]
+  capstone:
+    label: "CS Capstone Options"
+    courses: [EECS 441, EECS 467, EECS 470, EECS 480, EECS 494, EECS 495, EECS 497]

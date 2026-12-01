@@ -1,0 +1,16 @@
+[
+  {
+    "begin_date": "08/31/2026",
+    "descr": "Fall 2026",
+    "end_date": "12/11/2026",
+    "short_descr": "FA 2026",
+    "term_code": "2610"
+  },
+  {
+    "begin_date": "01/13/2027",
+    "descr": "Winter 2027",
+    "end_date": "04/27/2027",
+    "short_descr": "WN 2027",
+    "term_code": "2620"
+  }
+]

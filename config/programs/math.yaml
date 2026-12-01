@@ -1,0 +1,65 @@
+program:
+  key: "math"
+  name: "B.S. Mathematics (LSA)"
+  school: "College of LSA"
+  institution: "University of Michigan"
+  total_credits: 120
+  capstone_badge: "★ Core"
+
+categories:
+  calculus:
+    label: "Calculus Sequence"
+    style_class: "coeCore"
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+
+  linear_proof:
+    label: "Linear Algebra & Proofs"
+    style_class: "ceCore"
+    courses:
+      - MATH 214
+      - MATH 217
+
+  math_core:
+    label: "Core Analysis, Algebra & Differential Equations"
+    style_class: "coreElective"
+    required_courses: 3
+    courses:
+      - MATH 312
+      - MATH 316
+      - MATH 351
+      - MATH 412
+      - MATH 451
+
+  upper_math:
+    label: "Upper-Level Mathematics Electives"
+    style_class: "upperCe"
+    required_credits: 12
+    courses:
+      - MATH 371
+      - MATH 404
+      - MATH 420
+      - MATH 423
+      - MATH 425
+      - MATH 452
+      - MATH 465
+      - MATH 471
+
+mde_courses: []
+
+tracks:
+  pure_math:
+    label: "Pure Mathematics Track"
+    courses: [MATH 217, MATH 351, MATH 412, MATH 420, MATH 451, MATH 452]
+  applied_math:
+    label: "Applied & Numerical Math Track"
+    courses: [MATH 216, MATH 217, MATH 316, MATH 371, MATH 404, MATH 425, MATH 471]
+  quant_finance:
+    label: "Mathematical Finance & Probability Track"
+    courses: [MATH 217, MATH 423, MATH 425, MATH 451, STATS 426]
+  discrete_cs:
+    label: "Discrete Math & Combinatorics Track"
+    courses: [MATH 217, MATH 312, MATH 412, MATH 425, MATH 465]

@@ -1,0 +1,62 @@
+program:
+  key: "econ"
+  name: "B.A. / B.S. Economics (LSA)"
+  school: "College of LSA"
+  institution: "University of Michigan"
+  total_credits: 120
+  capstone_badge: "★ Seminar"
+
+categories:
+  prereqs:
+    label: "Economics Pre-Declaration Prerequisites"
+    style_class: "coeCore"
+    courses:
+      - MATH 115
+      - MATH 116
+      - STATS 250
+      - ECON 101
+      - ECON 102
+
+  econ_core:
+    label: "Core Micro, Macro & Econometrics"
+    style_class: "ceCore"
+    courses:
+      - ECON 251
+      - ECON 401
+      - ECON 402
+      - ECON 451
+      - ECON 452
+
+  upper_econ:
+    label: "Upper-Level Economics Electives (15 cr)"
+    style_class: "upperCe"
+    required_credits: 15
+    courses:
+      - ECON 309
+      - ECON 409
+      - ECON 431
+      - ECON 432
+      - ECON 435
+      - ECON 441
+      - ECON 481
+
+  capstone:
+    label: "Senior Seminar / Research"
+    style_class: "mde"
+    required_courses: 1
+    courses:
+      - ECON 490
+
+mde_courses:
+  - ECON 490
+
+tracks:
+  econometrics:
+    label: "Econometrics & Quantitative Track"
+    courses: [ECON 401, ECON 402, ECON 451, ECON 452, ECON 490]
+  finance_markets:
+    label: "Financial Economics & Markets Track"
+    courses: [ECON 251, ECON 401, ECON 402, ECON 409, ECON 435, ECON 490]
+  policy_io:
+    label: "Public Policy & Industrial Organization Track"
+    courses: [ECON 309, ECON 401, ECON 431, ECON 432, ECON 441, ECON 481, ECON 490]

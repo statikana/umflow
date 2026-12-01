@@ -1,0 +1,105 @@
+program:
+  key: "ee"
+  name: "B.S.E. Electrical Engineering"
+  school: "College of Engineering"
+  institution: "University of Michigan"
+  total_credits: 128
+  capstone_badge: "★ MDE"
+
+categories:
+  coe_core:
+    label: "College of Engineering Core"
+    style_class: "coeCore"
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+
+  ee_core:
+    label: "EE Program Core"
+    style_class: "ceCore"
+    courses:
+      - EECS 200
+      - EECS 215
+      - EECS 216
+      - EECS 230
+      - EECS 280
+      - EECS 300
+      - EECS 301
+      - TCHNCLCM 300
+
+  ee_depth:
+    label: "EE Core Breadth / Depth Electives"
+    style_class: "coreElective"
+    required_courses: 3
+    courses:
+      - EECS 270
+      - EECS 311
+      - EECS 312
+      - EECS 320
+      - EECS 330
+      - EECS 334
+      - EECS 351
+      - EECS 370
+      - EECS 373
+
+  upper_ee:
+    label: "Upper-Level EE Electives"
+    style_class: "upperCe"
+    required_credits: 12
+    courses:
+      - EECS 411
+      - EECS 413
+      - EECS 421
+      - EECS 423
+      - EECS 428
+      - EECS 434
+      - EECS 461
+      - EECS 479
+      - ECE 549
+
+  senior_design:
+    label: "Senior Design / MDE (EECS 400 + TC 496 + Capstone)"
+    style_class: "mde"
+    required_courses: 1
+    courses:
+      - EECS 400
+      - EECS 425
+      - EECS 427
+      - EECS 430
+      - EECS 438
+      - EECS 452
+      - EECS 473
+      - TCHNCLCM 496
+
+mde_courses:
+  - EECS 425
+  - EECS 427
+  - EECS 430
+  - EECS 438
+  - EECS 452
+  - EECS 473
+
+tracks:
+  circuits_vlsi:
+    label: "Circuits & VLSI Track"
+    courses: [EECS 311, EECS 312, EECS 320, EECS 413, EECS 425, EECS 427, EECS 400, TCHNCLCM 496]
+  photonics_quantum:
+    label: "Photonics & Quantum Engineering Track"
+    courses: [EECS 230, EECS 320, EECS 330, EECS 334, EECS 428, EECS 434, EECS 438, EECS 479, ECE 549, EECS 400, TCHNCLCM 496]
+  signals_controls:
+    label: "Signals, DSP & Controls Track"
+    courses: [EECS 216, EECS 301, EECS 351, EECS 452, EECS 461, EECS 400, TCHNCLCM 496]
+  senior_design:
+    label: "EE Senior Design / MDE Options"
+    courses: [EECS 400, TCHNCLCM 496, EECS 425, EECS 427, EECS 430, EECS 438, EECS 452, EECS 473]

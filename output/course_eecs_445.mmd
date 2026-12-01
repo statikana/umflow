@@ -1,0 +1,63 @@
+%% EECS 445 — Prerequisite Path
+flowchart TD
+    EECS_201["<b>EECS 201</b><br/>Computer Science Pragmatics<br/>2 cr · FA26 · WN27"]:::otherCourse
+    EECS_203["<b>EECS 203</b><br/>Discrete Mathematics<br/>4 cr · FA26 · WN27"]:::ceCore
+    EECS_280["<b>EECS 280</b><br/>Programming and Introductory Data…<br/>4 cr · FA26 · WN27"]:::ceCore
+    EECS_281["<b>EECS 281</b><br/>Data Structures and Algorithms<br/>4 cr · FA26 · WN27"]:::coreElective
+    EECS_445["<b>EECS 445</b><br/>Introduction to Machine Learning<br/>4 cr · FA26 · WN27"]:::targetCourse
+    ENGR_101["<b>ENGR 101</b><br/>Introduction to Computers and Pro…<br/>4 cr · FA26 · WN27"]:::coeCore
+    MATH_115["<b>MATH 115</b><br/>Calculus I<br/>4 cr · FA26 · WN27"]:::coeCore
+    MATH_116["<b>MATH 116</b><br/>Calculus II<br/>4 cr · FA26 · WN27"]:::coeCore
+    MATH_214["<b>MATH 214</b><br/>Applied Linear Algebra<br/>4 cr · FA26 · WN27"]:::otherCourse
+    MATH_215["<b>MATH 215</b><br/>Calculus III<br/>4 cr · FA26 · WN27"]:::coeCore
+    MATH_217["<b>MATH 217</b><br/>Linear Algebra<br/>4 cr · FA26 · WN27"]:::otherCourse
+    STATS_250["<b>STATS 250</b><br/>Intr Stat&Data Anlys<br/>FA26 · WN27"]:::otherCourse
+
+    %% OR / AND choice junctions
+    OR_a10cd0d3{{"OR"}}:::orNode
+    OR_f1bc5a78{{"OR"}}:::orNode
+
+    %% Prerequisite edges (solid = enforced, dashed = advisory)
+    ENGR_101 --> OR_f1bc5a78
+    EECS_280 -->|co-req| OR_f1bc5a78
+    EECS_281 -->|co-req| OR_f1bc5a78
+    OR_f1bc5a78 --> EECS_201
+    MATH_115 --> EECS_203
+    ENGR_101 --> EECS_280
+    EECS_203 --> EECS_281
+    EECS_280 --> EECS_281
+    EECS_201 -.-> EECS_281
+    EECS_281 --> EECS_445
+    MATH_214 --> OR_a10cd0d3
+    MATH_217 --> OR_a10cd0d3
+    OR_a10cd0d3 --> EECS_445
+    STATS_250 -.-> EECS_445
+    MATH_115 -.->|adv co-req| ENGR_101
+    MATH_115 --> MATH_116
+    MATH_116 --> MATH_214
+    MATH_116 --> MATH_215
+    MATH_215 --> MATH_217
+
+    subgraph legend["Legend"]
+        LEG_A["CoE Core"]:::coeCore
+        LEG_B["CE Program Core"]:::ceCore
+        LEG_C["Core Elective"]:::coreElective
+        LEG_D["Upper-Level CE"]:::upperCe
+        LEG_E["★ MDE Capstone"]:::mde
+        LEG_OR{{"OR"}}:::orNode
+        LEG_A -->|Enforced| LEG_B
+        LEG_B -.->|Advisory| LEG_C
+        LEG_C -->|co-req| LEG_D
+        LEG_D --> LEG_OR --> LEG_E
+        LEG_T["Selected Course"]:::targetCourse
+    end
+
+    classDef coeCore fill:#e8f1fa,stroke:#2b6cb0,color:#1a365d,stroke-width:1.5px
+    classDef ceCore fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:1.5px
+    classDef coreElective fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:1.5px
+    classDef upperCe fill:#ede9fe,stroke:#7c3aed,color:#4c1d95,stroke-width:1.5px
+    classDef mde fill:#fce7f3,stroke:#db2777,color:#831843,stroke-width:2.5px
+    classDef otherCourse fill:#f8fafc,stroke:#64748b,color:#334155,stroke-width:1.5px
+    classDef targetCourse fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:3px
+    classDef orNode fill:#f3f4f6,stroke:#6b7280,color:#111827,stroke-width:1.5px
+    classDef andNode fill:#e5e7eb,stroke:#4b5563,color:#111827,stroke-width:1.5px
