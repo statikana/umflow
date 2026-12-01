@@ -8,6 +8,7 @@ import yaml
 from umflow.models import (
     CategoryConfig,
     DegreeConfig,
+    RequirementRule,
     SupplementalCourseConfig,
     TrackConfig,
     normalize_course_code,
@@ -76,16 +77,63 @@ def load_degree_config(
 
     tracks: dict[str, TrackConfig] = {}
     for key, tdata in (raw.get("tracks") or {}).items():
+        cnotes = {
+            normalize_course_code(c): str(n)
+            for c, n in (tdata.get("course_notes") or {}).items()
+        }
         tracks[key] = TrackConfig(
             key=key,
             label=str(tdata.get("label", key)),
             courses=[normalize_course_code(c) for c in (tdata.get("courses") or [])],
+            course_notes=cnotes,
         )
 
     mde_courses = {
         normalize_course_code(c)
         for c in (raw.get("mde_courses") or raw.get("capstone_courses") or [])
     }
+
+    requirement_rules: list[RequirementRule] = []
+    for rdata in raw.get("requirement_rules") or []:
+        req_cnt = rdata.get("required_count")
+        req_cr = rdata.get("required_credits")
+        requirement_rules.append(
+            RequirementRule(
+                id=str(rdata["id"]),
+                label=str(rdata.get("label", rdata["id"])),
+                kind=str(rdata.get("kind", "required_all")),
+                courses=[normalize_course_code(c) for c in (rdata.get("courses") or [])],
+                required_count=int(req_cnt) if req_cnt is not None else None,
+                required_credits=int(req_cr) if req_cr is not None else None,
+                min_grade=str(rdata.get("min_grade", "")),
+                note=str(rdata.get("note", "")),
+                rollover_note=str(rdata.get("rollover_note", "")),
+                concurrent_with=[
+                    normalize_course_code(c) for c in (rdata.get("concurrent_with") or [])
+                ],
+            )
+        )
+
+    # Synthesize fallback rules from categories when a YAML omits explicit requirement_rules
+    if not requirement_rules:
+        for ckey, cat in categories.items():
+            if cat.required_courses is not None:
+                kind = "choose_n"
+            elif cat.required_credits is not None:
+                kind = "min_credits"
+            else:
+                kind = "required_all"
+            requirement_rules.append(
+                RequirementRule(
+                    id=f"cat_{ckey}",
+                    label=cat.label,
+                    kind=kind,
+                    courses=list(cat.courses),
+                    required_count=cat.required_courses,
+                    required_credits=cat.required_credits,
+                    note=cat.label,
+                )
+            )
 
     supplemental: dict[str, SupplementalCourseConfig] = dict(common_courses)
     for code, sdata in (raw.get("supplemental_courses") or {}).items():
@@ -122,6 +170,7 @@ def load_degree_config(
         mde_courses=mde_courses,
         tracks=tracks,
         supplemental_courses=supplemental,
+        requirement_rules=requirement_rules,
     )
 
 

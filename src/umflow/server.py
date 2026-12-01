@@ -137,8 +137,28 @@ def create_app(
                     "total_credits": cfg.total_credits,
                     "capstone_badge": cfg.capstone_badge,
                     "tracks": [
-                        {"key": tk, "label": trk.label, "courses": trk.courses}
+                        {
+                            "key": tk,
+                            "label": trk.label,
+                            "courses": trk.courses,
+                            "course_notes": trk.course_notes,
+                        }
                         for tk, trk in cfg.tracks.items()
+                    ],
+                    "requirement_rules": [
+                        {
+                            "id": r.id,
+                            "label": r.label,
+                            "kind": r.kind,
+                            "courses": r.courses,
+                            "required_count": r.required_count,
+                            "required_credits": r.required_credits,
+                            "min_grade": r.min_grade,
+                            "note": r.note,
+                            "rollover_note": r.rollover_note,
+                            "concurrent_with": r.concurrent_with,
+                        }
+                        for r in cfg.requirement_rules
                     ],
                 }
                 for cfg in programs.values()
@@ -186,8 +206,28 @@ def create_app(
                     ],
                     "mde_courses": sorted(cfg.mde_courses),
                     "tracks": [
-                        {"key": tk, "label": trk.label, "courses": trk.courses}
+                        {
+                            "key": tk,
+                            "label": trk.label,
+                            "courses": trk.courses,
+                            "course_notes": trk.course_notes,
+                        }
                         for tk, trk in cfg.tracks.items()
+                    ],
+                    "requirement_rules": [
+                        {
+                            "id": r.id,
+                            "label": r.label,
+                            "kind": r.kind,
+                            "courses": r.courses,
+                            "required_count": r.required_count,
+                            "required_credits": r.required_credits,
+                            "min_grade": r.min_grade,
+                            "note": r.note,
+                            "rollover_note": r.rollover_note,
+                            "concurrent_with": r.concurrent_with,
+                        }
+                        for r in cfg.requirement_rules
                     ],
                 }
                 for cfg in programs.values()

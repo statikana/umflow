@@ -47,6 +47,62 @@ categories:
     courses:
       - ECON 490
 
+requirement_rules:
+  - id: "econ_prereqs"
+    label: "Economics Pre-Declaration Prerequisites"
+    kind: "required_all"
+    min_grade: "C"
+    note: "Strictly required to declare Economics (MATH 115, ECON 101, ECON 102 with C or better; STATS 250 required for Econometrics)."
+    courses:
+      - MATH 115
+      - ECON 101
+      - ECON 102
+      - STATS 250
+
+  - id: "econ_core_theory"
+    label: "Core Microeconomics & Macroeconomics"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Strictly required intermediate economic theory sequence (ECON 401 + ECON 402)."
+    courses:
+      - ECON 401
+      - ECON 402
+
+  - id: "econ_econometrics"
+    label: "Econometrics Core Sequence"
+    kind: "choose_n"
+    required_count: 1
+    min_grade: "C-"
+    note: "Choose the standard sequence (ECON 251) OR the advanced quantitative sequence (ECON 451 + ECON 452). Once satisfied, the other path is optional."
+    rollover_note: "ECON 452 counts toward Upper-Level Economics Electives when taking the 451+452 sequence."
+    courses:
+      - ECON 251
+      - ECON 451
+
+  - id: "econ_upper"
+    label: "Upper-Level Economics Electives"
+    kind: "min_credits"
+    required_credits: 15
+    min_grade: "C-"
+    note: "Requires 15 credits of 300/400-level Economics electives (at least 9 credits at the 400-level with ECON 401/402 prerequisite)."
+    courses:
+      - ECON 309
+      - ECON 409
+      - ECON 431
+      - ECON 432
+      - ECON 435
+      - ECON 441
+      - ECON 452
+      - ECON 481
+
+  - id: "econ_seminar"
+    label: "Senior Economics Seminar / Capstone"
+    kind: "capstone"
+    required_count: 1
+    note: "Recommended senior research seminar (ECON 490) for capstone / honors writing."
+    courses:
+      - ECON 490
+
 mde_courses:
   - ECON 490
 
@@ -54,9 +110,20 @@ tracks:
   econometrics:
     label: "Econometrics & Quantitative Track"
     courses: [ECON 401, ECON 402, ECON 451, ECON 452, ECON 490]
+    course_notes:
+      ECON 451: "Intermediate Introduction to Statistics & Econometrics I (Quantitative Core)"
+      ECON 452: "Intermediate Introduction to Statistics & Econometrics II (Upper Elective)"
+      ECON 490: "Topics in Microeconomics / Senior Research Seminar"
   finance_markets:
     label: "Financial Economics & Markets Track"
     courses: [ECON 251, ECON 401, ECON 402, ECON 409, ECON 435, ECON 490]
+    course_notes:
+      ECON 409: "Game Theory (400-level Elective)"
+      ECON 435: "Financial Economics (400-level Elective)"
   policy_io:
     label: "Public Policy & Industrial Organization Track"
     courses: [ECON 309, ECON 401, ECON 431, ECON 432, ECON 441, ECON 481, ECON 490]
+    course_notes:
+      ECON 431: "Industrial Organization & Performance"
+      ECON 432: "Government Regulation of Industry"
+      ECON 481: "Government Expenditures"

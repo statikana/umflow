@@ -386,8 +386,24 @@ def export_multi_program_bundle(
                     "key": tkey,
                     "label": trk.label,
                     "courses": trk.courses,
+                    "course_notes": trk.course_notes,
                 }
                 for tkey, trk in cfg.tracks.items()
+            ],
+            "requirement_rules": [
+                {
+                    "id": r.id,
+                    "label": r.label,
+                    "kind": r.kind,
+                    "courses": r.courses,
+                    "required_count": r.required_count,
+                    "required_credits": r.required_credits,
+                    "min_grade": r.min_grade,
+                    "note": r.note,
+                    "rollover_note": r.rollover_note,
+                    "concurrent_with": r.concurrent_with,
+                }
+                for r in cfg.requirement_rules
             ],
         }
         for cfg in programs.values()
@@ -420,5 +436,6 @@ def export_multi_program_bundle(
         "categories": primary_prog_dict["categories"],
         "mde_courses": primary_prog_dict["mde_courses"],
         "tracks": primary_prog_dict["tracks"],
+        "requirement_rules": primary_prog_dict["requirement_rules"],
         "courses": serialized_courses,
     }

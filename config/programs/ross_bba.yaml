@@ -50,6 +50,58 @@ categories:
     courses:
       - BA 453
 
+requirement_rules:
+  - id: "ross_foundations"
+    label: "BBA First-Year Foundations"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Required Ross BBA foundational sequence (Calculus, Intro Econ, BA 100/200, Business Communications)."
+    courses:
+      - MATH 115
+      - ECON 101
+      - ECON 102
+      - BA 100
+      - BA 200
+      - BCOM 250
+
+  - id: "ross_core_req"
+    label: "Ross BBA Core Curriculum"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Strictly required Ross Business Core spanning Accounting, Tech/Ops, Finance, Marketing, Management, Business Law & Strategy."
+    courses:
+      - ACC 300
+      - ACC 301
+      - TO 300
+      - TO 301
+      - TO 313
+      - FIN 300
+      - MKT 300
+      - MO 300
+      - BL 300
+      - STRATEGY 290
+      - STRATEGY 390
+
+  - id: "ross_electives"
+    label: "Upper-Level Business Electives"
+    kind: "min_credits"
+    required_credits: 12
+    min_grade: "C-"
+    note: "Requires at least 12 credits of 300/400-level Ross Business electives."
+    courses:
+      - FIN 302
+      - FIN 317
+      - FIN 320
+
+  - id: "ross_capstone"
+    label: "Ross Senior Capstone (MAP / BA 453)"
+    kind: "capstone"
+    required_count: 1
+    min_grade: "C-"
+    note: "Strictly required senior capstone course for all Ross BBA students."
+    courses:
+      - BA 453
+
 mde_courses:
   - BA 453
 
@@ -57,9 +109,24 @@ tracks:
   finance:
     label: "Finance Track"
     courses: [ACC 300, TO 301, FIN 300, FIN 302, FIN 317, FIN 320, BA 453]
+    course_notes:
+      FIN 300: "Financial Management (Required Ross Core)"
+      FIN 302: "Making Financial Decisions (Finance Elective)"
+      FIN 317: "Corporate Financing Decisions (Finance Elective)"
+      FIN 320: "Investments (Finance Elective)"
+      BA 453: "Required Ross Senior Capstone"
   strategy_consulting:
     label: "Strategy & Consulting Track"
     courses: [ACC 300, FIN 300, MKT 300, STRATEGY 290, STRATEGY 390, TO 313, BA 453]
+    course_notes:
+      STRATEGY 290: "Business Strategy (Required Ross Core)"
+      STRATEGY 390: "Corporate Strategy (Required Ross Core)"
+      BA 453: "Required Ross Senior Capstone"
   analytics_ops:
     label: "Business Analytics & Operations Track"
     courses: [TO 300, TO 301, TO 313, FIN 300, STRATEGY 390, BA 453]
+    course_notes:
+      TO 300: "Business Information Systems (Required Ross Core)"
+      TO 301: "Business Analytics & Statistics (Required Ross Core)"
+      TO 313: "Operations Management (Required Ross Core)"
+      BA 453: "Required Ross Senior Capstone"

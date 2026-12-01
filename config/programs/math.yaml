@@ -48,18 +48,94 @@ categories:
       - MATH 465
       - MATH 471
 
+requirement_rules:
+  - id: "math_calc"
+    label: "Calculus Prerequisites"
+    kind: "required_all"
+    min_grade: "C"
+    note: "Foundational calculus sequence required prior to declaring Mathematics (Honors 295/296 or 285/286 sequences also accepted)."
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+
+  - id: "math_diff_eq"
+    label: "Differential Equations (Applied/Track Prereq)"
+    kind: "choose_n"
+    required_count: 1
+    min_grade: "C"
+    note: "Choose 1 of MATH 216 or MATH 316 for Applied Math & Differential Equations paths."
+    courses:
+      - MATH 216
+      - MATH 316
+
+  - id: "math_linear_proof"
+    label: "Linear Algebra & Proof Writing"
+    kind: "choose_n"
+    required_count: 1
+    min_grade: "C"
+    note: "MATH 217 (Linear Algebra with Proofs) is strongly recommended & required for Pure/Honors tracks; MATH 214 satisfies applied tracks."
+    courses:
+      - MATH 217
+      - MATH 214
+
+  - id: "math_core_req"
+    label: "Core Analysis, Algebra & Differential Equations"
+    kind: "choose_n"
+    required_count: 3
+    min_grade: "C"
+    note: "Complete at least 3 foundational upper-level core courses spanning Analysis (351/451), Modern Algebra (312/412), and Diff Eq (316)."
+    rollover_note: "Additional core courses beyond 3 count toward Upper-Level Mathematics Electives."
+    courses:
+      - MATH 312
+      - MATH 316
+      - MATH 351
+      - MATH 412
+      - MATH 451
+
+  - id: "math_upper"
+    label: "Upper-Level Mathematics Electives"
+    kind: "min_credits"
+    required_credits: 12
+    min_grade: "C"
+    note: "Requires at least 12 credits of 300/400-level Math electives aligned with your chosen subplan."
+    courses:
+      - MATH 371
+      - MATH 404
+      - MATH 420
+      - MATH 423
+      - MATH 425
+      - MATH 452
+      - MATH 465
+      - MATH 471
+
 mde_courses: []
 
 tracks:
   pure_math:
     label: "Pure Mathematics Track"
     courses: [MATH 217, MATH 351, MATH 412, MATH 420, MATH 451, MATH 452]
+    course_notes:
+      MATH 217: "Gateway proof-based Linear Algebra (required for Pure Math)"
+      MATH 412: "Introduction to Modern Algebra (Core)"
+      MATH 451: "Advanced Calculus I — Real Analysis (Core)"
+      MATH 452: "Advanced Calculus II (Upper Elective)"
   applied_math:
     label: "Applied & Numerical Math Track"
     courses: [MATH 216, MATH 217, MATH 316, MATH 371, MATH 404, MATH 425, MATH 471]
+    course_notes:
+      MATH 371: "Numerical Methods for Engineers & Scientists"
+      MATH 404: "Intermediate Differential Equations & Dynamical Systems"
+      MATH 471: "Introduction to Numerical Methods"
   quant_finance:
     label: "Mathematical Finance & Probability Track"
     courses: [MATH 217, MATH 423, MATH 425, MATH 451, STATS 426]
+    course_notes:
+      MATH 423: "Mathematics of Finance"
+      MATH 425: "Introduction to Probability"
+      STATS 426: "Introduction to Theoretical Statistics"
   discrete_cs:
     label: "Discrete Math & Combinatorics Track"
     courses: [MATH 217, MATH 312, MATH 412, MATH 425, MATH 465]
+    course_notes:
+      MATH 465: "Introduction to Combinatorics"

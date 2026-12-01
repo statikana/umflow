@@ -45,6 +45,53 @@ categories:
       - SI 405
       - SI 487
 
+requirement_rules:
+  - id: "si_prereqs"
+    label: "BSI Admission Prerequisites"
+    kind: "required_all"
+    min_grade: "C"
+    note: "Required foundational courses for BSI admission (SI 106 may be substituted by EECS 183/ENGR 101)."
+    courses:
+      - SI 106
+      - SI 110
+      - STATS 250
+
+  - id: "si_core_req"
+    label: "BSI Core Curriculum"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Strictly required BSI Core courses across programming, career/ethics, networks, and entrepreneurship."
+    courses:
+      - SI 206
+      - SI 300
+      - SI 301
+      - SI 310
+
+  - id: "si_pathway"
+    label: "BSI Pathway Electives (Information Analysis or UX Design)"
+    kind: "min_credits"
+    required_credits: 18
+    min_grade: "C-"
+    note: "Requires 18 credits of upper-level SI courses in your chosen pathway (Information Analysis or UX Design)."
+    courses:
+      - SI 320
+      - SI 330
+      - SI 339
+      - SI 364
+      - SI 370
+      - SI 388
+      - SI 422
+
+  - id: "si_capstone"
+    label: "BSI Senior Capstone"
+    kind: "capstone"
+    required_count: 1
+    min_grade: "C-"
+    note: "Choose 1 pathway capstone: SI 405 (Information Analysis Capstone) OR SI 487 (UX Design Capstone)."
+    courses:
+      - SI 405
+      - SI 487
+
 mde_courses:
   - SI 405
   - SI 487
@@ -53,6 +100,15 @@ tracks:
   info_analysis:
     label: "Information Analysis Track"
     courses: [SI 206, SI 301, SI 330, SI 364, SI 370, SI 405]
+    course_notes:
+      SI 330: "Data Manipulation (Information Analysis Pathway)"
+      SI 370: "Data Exploration (Information Analysis Pathway)"
+      SI 405: "Information Analysis Capstone"
   ux_design:
     label: "User Experience (UX) Design Track"
     courses: [SI 206, SI 310, SI 320, SI 339, SI 388, SI 422, SI 487]
+    course_notes:
+      SI 320: "Graphic Design & Visual Communications (UX Pathway)"
+      SI 339: "Web Design, Development & Accessibility (UX Pathway)"
+      SI 422: "Needs Assessment & Usability Evaluation (UX Pathway)"
+      SI 487: "User Experience Design Capstone"

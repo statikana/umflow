@@ -195,6 +195,23 @@ class TrackConfig:
     key: str
     label: str
     courses: list[str]
+    course_notes: dict[str, str] = field(default_factory=dict)
+
+
+@dataclass
+class RequirementRule:
+    """Explicit degree requirement rule explaining why a course is required or counts."""
+
+    id: str
+    label: str
+    kind: str  # "required_all" | "choose_n" | "min_credits" | "concurrent_capstone"
+    courses: list[str]
+    required_count: int | None = None
+    required_credits: int | None = None
+    min_grade: str = ""
+    note: str = ""
+    rollover_note: str = ""
+    concurrent_with: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -211,6 +228,7 @@ class DegreeConfig:
     program_key: str = "ce"
     school: str = "College of Engineering"
     capstone_badge: str = "★ MDE"
+    requirement_rules: list[RequirementRule] = field(default_factory=list)
 
     def all_program_courses(self) -> set[str]:
         codes: set[str] = set()

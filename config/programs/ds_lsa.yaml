@@ -54,6 +54,87 @@ categories:
     courses:
       - DATASCI 485
 
+requirement_rules:
+  - id: "ds_foundations"
+    label: "Data Science Calculus & Programming Prerequisites"
+    kind: "required_all"
+    min_grade: "C"
+    note: "Required foundational prerequisites (EECS 183 may be substituted by ENGR 101/151 or AP CS A)."
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - EECS 183
+
+  - id: "ds_linear_alg"
+    label: "Linear Algebra Requirement"
+    kind: "choose_n"
+    required_count: 1
+    min_grade: "C"
+    note: "Choose 1 of MATH 214 or MATH 217 to satisfy the Data Science linear algebra prerequisite."
+    courses:
+      - MATH 214
+      - MATH 217
+
+  - id: "ds_intro_stats"
+    label: "Introductory Statistics / Data Science"
+    kind: "choose_n"
+    required_count: 1
+    min_grade: "C"
+    note: "Choose 1 of DATASCI 101 or STATS 250 (or STATS 280)."
+    courses:
+      - DATASCI 101
+      - STATS 250
+
+  - id: "ds_core_req"
+    label: "Data Science Core (Required)"
+    kind: "required_all"
+    min_grade: "C"
+    note: "Strictly required core courses for B.S. Data Science."
+    courses:
+      - EECS 203
+      - EECS 280
+      - EECS 281
+      - DATASCI 306
+      - STATS 412
+
+  - id: "ds_regression"
+    label: "Applied Regression Analysis"
+    kind: "choose_n"
+    required_count: 1
+    min_grade: "C"
+    note: "Choose 1 of DATASCI 413 or STATS 413 (cross-listed equivalents)."
+    courses:
+      - DATASCI 413
+      - STATS 413
+
+  - id: "ds_advanced"
+    label: "Advanced Technical Electives (ML, Systems & Stats)"
+    kind: "min_credits"
+    required_credits: 12
+    min_grade: "C"
+    note: "Requires at least 12 credits across Machine Learning/Data Mining, Data Systems, and Advanced Statistics electives."
+    courses:
+      - DATASCI 315
+      - DATASCI 406
+      - DATASCI 415
+      - STATS 415
+      - STATS 426
+      - EECS 445
+      - EECS 476
+      - EECS 484
+      - EECS 485
+
+  - id: "ds_capstone"
+    label: "Data Science Senior Capstone"
+    kind: "capstone"
+    required_count: 1
+    required_credits: 4
+    min_grade: "C"
+    note: "Strictly required Data Science Capstone (DATASCI 485)."
+    courses:
+      - DATASCI 485
+
 mde_courses:
   - DATASCI 485
 
@@ -61,9 +142,26 @@ tracks:
   ml_ai:
     label: "Machine Learning & AI Track"
     courses: [EECS 281, DATASCI 315, EECS 445, DATASCI 415, DATASCI 485]
+    course_notes:
+      DATASCI 315: "Statistics & Artificial Intelligence (DS Elective)"
+      EECS 445: "Introduction to Machine Learning (ML Core Elective)"
+      DATASCI 415: "Data Mining & Statistical Learning (ML Elective)"
+      DATASCI 485: "Required Data Science Capstone"
   data_systems:
     label: "Data Engineering & Systems Track"
     courses: [EECS 281, DATASCI 306, EECS 476, EECS 484, EECS 485, DATASCI 485]
+    course_notes:
+      DATASCI 306: "Statistical Computing (Required DS Core)"
+      EECS 476: "Data Mining (DS Systems/ML Elective)"
+      EECS 484: "Database Management Systems (Data Systems Elective)"
+      EECS 485: "Web Systems (Data Systems Elective)"
+      DATASCI 485: "Required Data Science Capstone"
   statistical_modeling:
     label: "Statistical Modeling Track"
     courses: [STATS 412, STATS 413, STATS 415, STATS 426, DATASCI 406, DATASCI 485]
+    course_notes:
+      STATS 413: "Applied Regression Analysis (DS Core)"
+      STATS 415: "Data Mining & Statistical Learning (Stats Elective)"
+      STATS 426: "Introduction to Theoretical Statistics (Stats Elective)"
+      DATASCI 406: "Computational Methods in Statistics & Data Science"
+      DATASCI 485: "Required Data Science Capstone"

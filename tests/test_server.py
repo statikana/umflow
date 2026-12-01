@@ -3,8 +3,12 @@
 from pathlib import Path
 from fastapi.testclient import TestClient
 
-from umflow.config import load_degree_config
-from umflow.export.json_export import export_catalog_bundle, export_graph_json
+from umflow.config import load_all_programs, load_degree_config
+from umflow.export.json_export import (
+    export_catalog_bundle,
+    export_graph_json,
+    export_multi_program_bundle,
+)
 from umflow.graph.builder import CourseCatalog
 from umflow.graph.progress import evaluate_degree_progress
 from umflow.models import RawBulletinCourse, TermInfo
@@ -193,3 +197,31 @@ def test_multi_major_programs_and_non_eng_flowcharts(tmp_path: Path):
     )
     assert r_si.status_code == 200
     assert "SI_487" in r_si.json()["mermaid"]
+
+
+def test_requirement_rules_and_course_notes_exported(tmp_path: Path):
+    data_dir = tmp_path / "data"
+    store = _seed_store(data_dir)
+    programs = load_all_programs()
+    assert "ce" in programs
+    ce = programs["ce"]
+    rule_ids = {r.id for r in ce.requirement_rules}
+    assert {
+        "ce_program_core",
+        "ce_prob_stats",
+        "ce_core_electives",
+        "ce_mde_capstone",
+        "ce_senior_design_companions",
+        "ce_upper_ce",
+    }.issubset(rule_ids)
+    assert "EECS 479" in ce.tracks["quantum"].course_notes
+
+    bundle = export_multi_program_bundle(programs, store)
+    ce_prog = next(p for p in bundle["programs"] if p["key"] == "ce")
+    prob_rule = next(r for r in ce_prog["requirement_rules"] if r["id"] == "ce_prob_stats")
+    assert prob_rule["kind"] == "choose_n"
+    assert prob_rule["required_count"] == 1
+    assert set(prob_rule["courses"]) == {"EECS 301", "MATH 425", "STATS 412"}
+    q_track = next(t for t in ce_prog["tracks"] if t["key"] == "quantum")
+    assert "EECS 479" in q_track["course_notes"]
+
