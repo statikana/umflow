@@ -280,4 +280,27 @@ def test_parse_atlas_html_course_and_major():
     assert m_parsed["EECS 281"]["major_take_pct"]["ce"] == 94
 
 
+def test_export_sharded_catalog(tmp_path: Path):
+    import json
+    from umflow.export.json_export import export_sharded_catalog
+
+    data_dir = tmp_path / "data"
+    store = _seed_store(data_dir)
+    store.save_schools("2610", [{"school_code": "ENG", "school_descr": "Engineering"}])
+    programs = load_all_programs()
+    out_dir = tmp_path / "sharded"
+    stats = export_sharded_catalog(programs, store, out_dir)
+    assert stats["programs"] >= 9
+    assert (out_dir / "programs.json").exists()
+    assert (out_dir / "index.json").exists()
+    assert (out_dir / "subjects" / "EECS.json").exists()
+
+    idx = json.loads((out_dir / "index.json").read_text(encoding="utf-8"))
+    assert len(idx) == stats["courses"]
+    eecs_shard = json.loads((out_dir / "subjects" / "EECS.json").read_text(encoding="utf-8"))
+    assert "EECS 370" in eecs_shard
+    assert eecs_shard["EECS 370"]["school"] == "ENG"
+
+
+
 

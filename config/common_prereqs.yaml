@@ -36,12 +36,21 @@ soc_schools:
   BA: "BA"
 
 bulletin_subjects:
+  aero: "AEROSP"
+  bme: "BIOMEDE"
+  cee: "CEE"
+  che: "CHE"
+  clasp: "CLIMATE"
   eecs: "EECS"
   engr: "ENGR"
-  techcomm: "TCHNCLCM"
-  robotics-courses: "ROB"
+  entr: "ENTR"
   ioe: "IOE"
+  matscie: "MATSCIE"
   me: "MECHENG"
+  name: "NAVARCH"
+  ners: "NERS"
+  robotics-courses: "ROB"
+  techcomm: "TCHNCLCM"
 
 courses:
   # --- Mathematics (LSA) ---

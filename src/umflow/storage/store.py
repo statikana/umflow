@@ -25,11 +25,43 @@ class DataStore:
         self.data_dir.mkdir(parents=True, exist_ok=True)
 
         self._terms_path = self.data_dir / "soc_terms.json"
+        self._schools_path = self.data_dir / "soc_schools.json"
+        self._subjects_path = self.data_dir / "soc_subjects.json"
         self._catalogs_path = self.data_dir / "soc_catalogs.json"
         self._sections_path = self.data_dir / "soc_sections.json"
         self._bulletin_path = self.data_dir / "bulletin_courses.json"
         self._atlas_path = self.data_dir / "atlas_stats.json"
         self._meta_path = self.data_dir / "sync_meta.json"
+
+        # Optional batch buffering for high-volume syncs (avoids O(N^2) JSON rewrites)
+        self._batch_mode: bool = False
+        self._catalogs_cache: dict[str, list[dict[str, Any]]] | None = None
+        self._sections_cache: dict[str, dict[str, Any]] | None = None
+        self._dirty_catalogs: int = 0
+        self._dirty_sections: int = 0
+
+    def begin_batch(self) -> None:
+        self._batch_mode = True
+        if self._catalogs_cache is None:
+            self._catalogs_cache = self._read_json(self._catalogs_path, {})
+        if self._sections_cache is None:
+            self._sections_cache = self._read_json(self._sections_path, {})
+
+    def flush(self) -> None:
+        if self._dirty_catalogs > 0 and self._catalogs_cache is not None:
+            self._write_json(self._catalogs_path, self._catalogs_cache)
+            self._touch_meta("soc_catalogs", count=len(self._catalogs_cache))
+            self._dirty_catalogs = 0
+        if self._dirty_sections > 0 and self._sections_cache is not None:
+            self._write_json(self._sections_path, self._sections_cache)
+            self._touch_meta("soc_sections", count=len(self._sections_cache))
+            self._dirty_sections = 0
+
+    def end_batch(self) -> None:
+        self.flush()
+        self._batch_mode = False
+        self._catalogs_cache = None
+        self._sections_cache = None
 
     # --- Low-level atomic JSON helpers ---
 
@@ -65,23 +97,78 @@ class DataStore:
         self._write_json(self._terms_path, [t.to_dict() for t in terms])
         self._touch_meta("soc_terms", count=len(terms))
 
+    # --- SOC Schools & Subjects (full university discovery) ---
+
+    def has_schools(self, term_code: str) -> bool:
+        data = self._read_json(self._schools_path, {})
+        return str(term_code) in data
+
+    def get_schools(self, term_code: str) -> list[dict[str, str]]:
+        data = self._read_json(self._schools_path, {})
+        return list(data.get(str(term_code), []))
+
+    def get_all_schools_map(self) -> dict[str, str]:
+        """Return {school_code: school_descr} across all stored terms."""
+        data = self._read_json(self._schools_path, {})
+        out: dict[str, str] = {}
+        for schools in data.values():
+            for item in schools:
+                code = str(item.get("school_code", "")).upper()
+                descr = str(item.get("school_descr", "")).strip()
+                if code and descr:
+                    out[code] = descr
+        return out
+
+    def save_schools(self, term_code: str, schools: list[dict[str, str]]) -> None:
+        data = self._read_json(self._schools_path, {})
+        data[str(term_code)] = schools
+        self._write_json(self._schools_path, data)
+        self._touch_meta("soc_schools", count=sum(len(v) for v in data.values()))
+
+    def _school_subjects_key(self, term_code: str, school_code: str) -> str:
+        return f"{term_code}:{school_code.upper()}"
+
+    def has_school_subjects(self, term_code: str, school_code: str) -> bool:
+        data = self._read_json(self._subjects_path, {})
+        return self._school_subjects_key(term_code, school_code) in data
+
+    def get_school_subjects(self, term_code: str, school_code: str) -> list[dict[str, str]]:
+        data = self._read_json(self._subjects_path, {})
+        return list(data.get(self._school_subjects_key(term_code, school_code), []))
+
+    def get_all_school_subjects(self) -> dict[str, list[dict[str, str]]]:
+        return self._read_json(self._subjects_path, {})
+
+    def save_school_subjects(
+        self, term_code: str, school_code: str, subjects: list[dict[str, str]]
+    ) -> None:
+        data = self._read_json(self._subjects_path, {})
+        data[self._school_subjects_key(term_code, school_code)] = subjects
+        self._write_json(self._subjects_path, data)
+        self._touch_meta("soc_subjects", count=len(data))
+
     # --- SOC Subject Catalogs (CatalogNbrs per term+school+subject) ---
 
     def _catalog_key(self, term_code: str, school_code: str, subject_code: str) -> str:
         return f"{term_code}:{school_code.upper()}:{subject_code.upper()}"
 
+    def _catalogs_data(self) -> dict[str, list[dict[str, Any]]]:
+        if self._batch_mode and self._catalogs_cache is not None:
+            return self._catalogs_cache
+        return self._read_json(self._catalogs_path, {})
+
     def has_subject_catalog(self, term_code: str, school_code: str, subject_code: str) -> bool:
-        data = self._read_json(self._catalogs_path, {})
+        data = self._catalogs_data()
         return self._catalog_key(term_code, school_code, subject_code) in data
 
     def get_subject_catalog(
         self, term_code: str, school_code: str, subject_code: str
     ) -> list[dict[str, Any]] | None:
-        data = self._read_json(self._catalogs_path, {})
+        data = self._catalogs_data()
         return data.get(self._catalog_key(term_code, school_code, subject_code))
 
     def get_all_subject_catalogs(self) -> dict[str, list[dict[str, Any]]]:
-        return self._read_json(self._catalogs_path, {})
+        return dict(self._catalogs_data())
 
     def save_subject_catalog(
         self,
@@ -90,8 +177,15 @@ class DataStore:
         subject_code: str,
         courses: list[dict[str, Any]],
     ) -> None:
+        key = self._catalog_key(term_code, school_code, subject_code)
+        if self._batch_mode and self._catalogs_cache is not None:
+            self._catalogs_cache[key] = courses
+            self._dirty_catalogs += 1
+            if self._dirty_catalogs >= 25:
+                self.flush()
+            return
         data = self._read_json(self._catalogs_path, {})
-        data[self._catalog_key(term_code, school_code, subject_code)] = courses
+        data[key] = courses
         self._write_json(self._catalogs_path, data)
         self._touch_meta("soc_catalogs", count=len(data))
 
@@ -100,24 +194,36 @@ class DataStore:
     def _section_key(self, term_code: str, course_code: str) -> str:
         return f"{term_code}:{normalize_course_code(course_code)}"
 
+    def _sections_data(self) -> dict[str, dict[str, Any]]:
+        if self._batch_mode and self._sections_cache is not None:
+            return self._sections_cache
+        return self._read_json(self._sections_path, {})
+
     def has_course_section_summary(self, term_code: str, course_code: str) -> bool:
-        data = self._read_json(self._sections_path, {})
+        data = self._sections_data()
         return self._section_key(term_code, course_code) in data
 
     def get_course_section_summary(
         self, term_code: str, course_code: str
     ) -> dict[str, Any] | None:
-        data = self._read_json(self._sections_path, {})
+        data = self._sections_data()
         return data.get(self._section_key(term_code, course_code))
 
     def get_all_section_summaries(self) -> dict[str, dict[str, Any]]:
-        return self._read_json(self._sections_path, {})
+        return dict(self._sections_data())
 
     def save_course_section_summary(
         self, term_code: str, course_code: str, summary: dict[str, Any]
     ) -> None:
+        key = self._section_key(term_code, course_code)
+        if self._batch_mode and self._sections_cache is not None:
+            self._sections_cache[key] = summary
+            self._dirty_sections += 1
+            if self._dirty_sections >= 50:
+                self.flush()
+            return
         data = self._read_json(self._sections_path, {})
-        data[self._section_key(term_code, course_code)] = summary
+        data[key] = summary
         self._write_json(self._sections_path, data)
         self._touch_meta("soc_sections", count=len(data))
 

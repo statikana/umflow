@@ -1,0 +1,190 @@
+{
+  "2610": [
+    {
+      "school_code": "ART",
+      "school_descr": "Stamps School of Art & Design"
+    },
+    {
+      "school_code": "AUP",
+      "school_descr": "Architecture & Urban Planning"
+    },
+    {
+      "school_code": "BA",
+      "school_descr": "Ross School of Business"
+    },
+    {
+      "school_code": "DEN",
+      "school_descr": "Dentistry"
+    },
+    {
+      "school_code": "DH",
+      "school_descr": "Dentistry (Dental Hygiene)"
+    },
+    {
+      "school_code": "EAS",
+      "school_descr": "Environment and Sustainability"
+    },
+    {
+      "school_code": "EDU",
+      "school_descr": "Marsal Family School of Educ"
+    },
+    {
+      "school_code": "ENG",
+      "school_descr": "Engineering"
+    },
+    {
+      "school_code": "INF",
+      "school_descr": "Information"
+    },
+    {
+      "school_code": "IPP",
+      "school_descr": "Public Policy"
+    },
+    {
+      "school_code": "ISR",
+      "school_descr": "Institute for Social Research"
+    },
+    {
+      "school_code": "KIN",
+      "school_descr": "Kinesiology"
+    },
+    {
+      "school_code": "LAW",
+      "school_descr": "Law"
+    },
+    {
+      "school_code": "LSA",
+      "school_descr": "Literature, Sci, and the Arts"
+    },
+    {
+      "school_code": "MED",
+      "school_descr": "Medicine"
+    },
+    {
+      "school_code": "MUS",
+      "school_descr": "Music, Theatre & Dance"
+    },
+    {
+      "school_code": "NUR",
+      "school_descr": "Nursing"
+    },
+    {
+      "school_code": "OEP",
+      "school_descr": "Engaged Learning Programs"
+    },
+    {
+      "school_code": "PH",
+      "school_descr": "Public Health"
+    },
+    {
+      "school_code": "PHR",
+      "school_descr": "Pharmacy"
+    },
+    {
+      "school_code": "RAC",
+      "school_descr": "Rackham"
+    },
+    {
+      "school_code": "RC",
+      "school_descr": "LSA Residential College"
+    },
+    {
+      "school_code": "SW",
+      "school_descr": "Social Work"
+    }
+  ],
+  "2620": [
+    {
+      "school_code": "ART",
+      "school_descr": "Stamps School of Art & Design"
+    },
+    {
+      "school_code": "AUP",
+      "school_descr": "Architecture & Urban Planning"
+    },
+    {
+      "school_code": "BA",
+      "school_descr": "Ross School of Business"
+    },
+    {
+      "school_code": "DEN",
+      "school_descr": "Dentistry"
+    },
+    {
+      "school_code": "DH",
+      "school_descr": "Dentistry (Dental Hygiene)"
+    },
+    {
+      "school_code": "EAS",
+      "school_descr": "Environment and Sustainability"
+    },
+    {
+      "school_code": "EDU",
+      "school_descr": "Marsal Family School of Educ"
+    },
+    {
+      "school_code": "ENG",
+      "school_descr": "Engineering"
+    },
+    {
+      "school_code": "INF",
+      "school_descr": "Information"
+    },
+    {
+      "school_code": "IPP",
+      "school_descr": "Public Policy"
+    },
+    {
+      "school_code": "ISR",
+      "school_descr": "Institute for Social Research"
+    },
+    {
+      "school_code": "KIN",
+      "school_descr": "Kinesiology"
+    },
+    {
+      "school_code": "LAW",
+      "school_descr": "Law"
+    },
+    {
+      "school_code": "LSA",
+      "school_descr": "Literature, Sci, and the Arts"
+    },
+    {
+      "school_code": "MED",
+      "school_descr": "Medicine"
+    },
+    {
+      "school_code": "MUS",
+      "school_descr": "Music, Theatre & Dance"
+    },
+    {
+      "school_code": "NUR",
+      "school_descr": "Nursing"
+    },
+    {
+      "school_code": "OEP",
+      "school_descr": "Engaged Learning Programs"
+    },
+    {
+      "school_code": "PH",
+      "school_descr": "Public Health"
+    },
+    {
+      "school_code": "PHR",
+      "school_descr": "Pharmacy"
+    },
+    {
+      "school_code": "RAC",
+      "school_descr": "Rackham"
+    },
+    {
+      "school_code": "RC",
+      "school_descr": "LSA Residential College"
+    },
+    {
+      "school_code": "SW",
+      "school_descr": "Social Work"
+    }
+  ]
+}

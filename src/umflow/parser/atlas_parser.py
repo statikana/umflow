@@ -72,14 +72,40 @@ def parse_atlas_html(html: str, major_key: str | None = None) -> dict[str, dict[
     soup = BeautifulSoup(html, "html.parser")
     results: dict[str, dict[str, Any]] = {}
 
-    # 1. Course profile page: `<script id="cached-course-data" type="application/json">`
+    # 1. Course profile page: `<script id="cached-course-data">` + `<script id="course-props-data">`
     course_script = soup.find("script", id="cached-course-data")
+    props_script = soup.find("script", id="course-props-data")
     if course_script and course_script.string:
         try:
             payload = json.loads(course_script.string)
             parsed = parse_atlas_course_json(payload)
             if parsed:
                 code, stats = parsed
+                if props_script and props_script.string:
+                    try:
+                        props_list = json.loads(props_script.string)
+                        if isinstance(props_list, list) and props_list:
+                            # Pick the most recent term entry
+                            latest = props_list[-1]
+                            if isinstance(latest, dict):
+                                if latest.get("title"):
+                                    stats["title"] = str(latest["title"]).strip()
+                                if latest.get("description"):
+                                    stats["description"] = str(latest["description"]).strip()
+                                if latest.get("enforced_prereqs"):
+                                    stats["enforced_raw"] = str(latest["enforced_prereqs"]).strip()
+                                if latest.get("advisory_prereqs"):
+                                    stats["advisory_raw"] = str(latest["advisory_prereqs"]).strip()
+                                cr_min = latest.get("credits_min") or latest.get("min_credits")
+                                cr_max = latest.get("credits_max") or latest.get("max_credits")
+                                if cr_min is not None:
+                                    stats["credits"] = (
+                                        f"{cr_min}-{cr_max}"
+                                        if cr_max is not None and str(cr_max) != str(cr_min)
+                                        else str(cr_min)
+                                    )
+                    except json.JSONDecodeError:
+                        pass
                 results[code] = stats
                 return results
         except json.JSONDecodeError:

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import hashlib
+import json
+from pathlib import Path
 from typing import Any
 
 from umflow.export.mermaid import sanitize_node_id
@@ -235,6 +237,7 @@ def export_catalog_bundle(catalog: CourseCatalog) -> dict[str, Any]:
             "category_label": rec.category_label,
             "style_class": rec.style_class,
             "is_mde": rec.is_mde,
+            "school": rec.school,
             "offered_terms": rec.offered_terms,
             "standing_note": rec.standing_note,
             "enrollment_capacity": rec.enrollment_capacity,
@@ -351,6 +354,7 @@ def export_multi_program_bundle(
             "category_label": rec.category_label,
             "style_class": rec.style_class,
             "is_mde": rec.is_mde,
+            "school": rec.school,
             "offered_terms": rec.offered_terms,
             "standing_note": rec.standing_note,
             "enrollment_capacity": rec.enrollment_capacity,
@@ -448,4 +452,93 @@ def export_multi_program_bundle(
         "tracks": primary_prog_dict["tracks"],
         "requirement_rules": primary_prog_dict["requirement_rules"],
         "courses": serialized_courses,
+    }
+
+
+def export_sharded_catalog(
+    programs: dict[str, DegreeConfig],
+    store: DataStore,
+    output_dir: Path | str,
+    default_program: str = "ce",
+) -> dict[str, int]:
+    """Export sharded static assets for Cloudflare Workers (env.ASSETS):
+
+    - `programs.json`: all major configs, terms, schools, subjects, sync metadata (~50 KB)
+    - `index.json`: compact search index across all courses (~100-150 KB gzipped)
+    - `subjects/<SUBJECT>.json`: full CourseData shards partitioned by subject
+    """
+    bundle = export_multi_program_bundle(programs, store, default_program_key=default_program)
+    out_path = Path(output_dir)
+    subjects_dir = out_path / "subjects"
+    subjects_dir.mkdir(parents=True, exist_ok=True)
+
+    # Remove stale subject shards if any
+    for old in subjects_dir.glob("*.json"):
+        old.unlink()
+
+    courses_dict: dict[str, dict[str, Any]] = bundle["courses"]
+    schools_descr = store.get_all_schools_map()
+
+    by_subject: dict[str, dict[str, dict[str, Any]]] = {}
+    school_to_subjects: dict[str, set[str]] = {}
+    index_entries: list[dict[str, Any]] = []
+
+    for code in sorted(courses_dict.keys()):
+        rec = courses_dict[code]
+        subj = code.split(" ", 1)[0] if " " in code else "OTHER"
+        school = str(rec.get("school", "") or "").upper()
+        by_subject.setdefault(subj, {})[code] = rec
+        if school:
+            school_to_subjects.setdefault(school, set()).add(subj)
+
+        has_prereqs = bool(rec.get("enforced") or rec.get("advisory"))
+        index_entries.append(
+            {
+                "c": code,
+                "t": rec.get("title", ""),
+                "cr": rec.get("credits", ""),
+                "sc": school,
+                "tm": rec.get("offered_terms", []),
+                "p": 1 if has_prereqs else 0,
+                "cap": rec.get("enrollment_capacity", 0) or 0,
+            }
+        )
+
+    schools_list = [
+        {
+            "code": sc,
+            "name": schools_descr.get(sc, sc),
+            "subjects": sorted(subjs),
+        }
+        for sc, subjs in sorted(school_to_subjects.items())
+    ]
+
+    programs_payload = {
+        "schema_version": 3,
+        "default_program": bundle["default_program"],
+        "programs": bundle["programs"],
+        "terms": bundle["terms"],
+        "schools": schools_list,
+        "subjects": sorted(by_subject.keys()),
+        "total_courses": len(index_entries),
+        "sync_meta": bundle["sync_meta"],
+    }
+
+    def _dump(path: Path, obj: Any) -> None:
+        path.write_text(
+            json.dumps(obj, separators=(",", ":"), ensure_ascii=False),
+            encoding="utf-8",
+        )
+
+    _dump(out_path / "programs.json", programs_payload)
+    _dump(out_path / "index.json", index_entries)
+    for subj, subj_courses in sorted(by_subject.items()):
+        safe_subj = "".join(ch for ch in subj if ch.isalnum() or ch in ("_", "-")) or "OTHER"
+        _dump(subjects_dir / f"{safe_subj}.json", subj_courses)
+
+    return {
+        "programs": len(bundle["programs"]),
+        "schools": len(schools_list),
+        "subjects": len(by_subject),
+        "courses": len(index_entries),
     }

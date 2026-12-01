@@ -106,6 +106,16 @@ def sync(
         "--skip-sections",
         help="Skip per-course Sections lookup (faster; uses Bulletin credits only).",
     ),
+    all_schools: bool = typer.Option(
+        False,
+        "--all-schools",
+        help="Discover and sync ALL UMich schools and subjects (23 schools, ~306 subjects).",
+    ),
+    sections_all: bool = typer.Option(
+        False,
+        "--sections-all",
+        help="Fetch per-course Sections (credits, seats, enrollment, waitlists) for ALL offered courses.",
+    ),
     config: Path = typer.Option(DEFAULT_CONFIG_PATH, "--config", help="Path to CE YAML config."),
     data_dir: Path = typer.Option(DEFAULT_DATA_DIR, "--data-dir", help="Persistent store directory."),
 ) -> None:
@@ -136,57 +146,123 @@ def sync(
     console.print("[bold cyan]1/2 Syncing CoE Bulletin course pages...[/bold cyan]")
     bulletin_total = 0
     with BulletinScraper(store) as scraper:
-        for slug, subj in bulletin_subjects.items():
+        for slug, subj in sorted(bulletin_subjects.items()):
+            prev_fetches = scraper.pages_fetched
             count = scraper.sync_slug(slug, default_subject=subj, refresh=do_refresh_bul)
             bulletin_total += count
-            status_tag = "fetched" if scraper.pages_fetched else "stored"
+            status_tag = "fetched" if scraper.pages_fetched > prev_fetches else "stored"
             console.print(f"  • {slug} ({subj}): {count} courses ({status_tag})")
         pages_fetched = scraper.pages_fetched
 
-    # 2. Sync UMScheduleOfClasses API across all configured schools & subjects
+    # 2. Sync UMScheduleOfClasses API across configured or ALL UMich schools & subjects
     console.print("[bold cyan]2/2 Syncing UMScheduleOfClasses API...[/bold cyan]")
-    with SOCClient(store) as client:
-        active_terms = client.get_terms(refresh=do_refresh_soc)
-        if terms:
-            wanted = {t.strip() for t in terms.split(",") if t.strip()}
-            selected_terms = [t for t in active_terms if t.term_code in wanted]
-        else:
-            selected_terms = active_terms
+    store.begin_batch()
+    try:
+        with SOCClient(store) as client:
+            active_terms = client.get_terms(refresh=do_refresh_soc)
+            if terms:
+                wanted = {t.strip() for t in terms.split(",") if t.strip()}
+                selected_terms = [t for t in active_terms if t.term_code in wanted]
+            else:
+                selected_terms = active_terms
 
-        console.print(
-            "  • Active terms: "
-            + ", ".join(f"{t.descr} ({t.term_code})" for t in selected_terms)
-        )
+            console.print(
+                "  • Active terms: "
+                + ", ".join(f"{t.descr} ({t.term_code})" for t in selected_terms)
+            )
 
-        # Fetch subject catalog lists (1 API call per subject per term)
-        for term in selected_terms:
-            for subj, school in sorted(soc_schools.items()):
-                client.get_subject_catalog(
-                    term.term_code, school, subj, refresh=do_refresh_soc
-                )
-
-        # Fetch section/credit summaries for configured program courses actually offered in each term
-        if not skip_sections:
-            program_courses = sorted(program_courses_set)
-            primary_cfg = cfg_list[0]
+            # Build per-term list of (school_code, subject_code) pairs
+            term_pairs: dict[str, list[tuple[str, str]]] = {}
             for term in selected_terms:
-                offered_in_term: set[str] = set()
-                for subj, school in soc_schools.items():
-                    items = store.get_subject_catalog(term.term_code, school, subj) or []
-                    for item in items:
-                        num = str(item.get("catalog_number", "")).strip()
-                        if num:
-                            offered_in_term.add(normalize_course_code(f"{subj} {num}"))
-
-                for code in program_courses:
-                    if code not in offered_in_term:
-                        continue
-                    school = soc_schools.get(code.split()[0], subject_school_for(primary_cfg, code))
-                    client.get_course_section_summary(
-                        term.term_code, school, code, refresh=do_refresh_sections
+                if all_schools:
+                    schools_list = client.get_schools(term.term_code, refresh=do_refresh_soc)
+                    pairs: list[tuple[str, str]] = []
+                    for sitem in schools_list:
+                        sc = sitem["school_code"]
+                        subjs = client.get_subjects(term.term_code, sc, refresh=do_refresh_soc)
+                        for subj_item in subjs:
+                            pairs.append((sc, subj_item["subject_code"]))
+                    term_pairs[term.term_code] = sorted(set(pairs))
+                    console.print(
+                        f"  • {term.badge()}: discovered {len(schools_list)} schools, {len(term_pairs[term.term_code])} subjects"
+                    )
+                else:
+                    term_pairs[term.term_code] = sorted(
+                        (school, subj) for subj, school in soc_schools.items()
                     )
 
-        api_calls = client.api_calls_made
+            # Fetch subject catalog lists (1 API call per subject per term, fetch-once)
+            total_cat_pairs = sum(len(v) for v in term_pairs.values())
+            done_cat = 0
+            for term in selected_terms:
+                for school, subj in term_pairs[term.term_code]:
+                    client.get_subject_catalog(
+                        term.term_code, school, subj, refresh=do_refresh_soc
+                    )
+                    done_cat += 1
+                    if all_schools and (done_cat % 60 == 0 or done_cat == total_cat_pairs):
+                        console.print(
+                            f"  • CatalogNbrs progress: {done_cat}/{total_cat_pairs} ({client.api_calls_made} API calls)"
+                        )
+            store.flush()
+
+            # Fetch section/credit/enrollment summaries
+            if not skip_sections:
+                primary_cfg = cfg_list[0]
+                section_targets: list[tuple[str, str, str]] = []
+                for term in selected_terms:
+                    offered_map: dict[str, str] = {}
+                    for school, subj in term_pairs[term.term_code]:
+                        items = store.get_subject_catalog(term.term_code, school, subj) or []
+                        for item in items:
+                            num = str(item.get("catalog_number", "")).strip()
+                            if num:
+                                code = normalize_course_code(f"{subj} {num}")
+                                offered_map.setdefault(code, school)
+
+                    if sections_all:
+                        for code, school in sorted(offered_map.items()):
+                            if do_refresh_sections or not store.has_course_section_summary(
+                                term.term_code, code
+                            ):
+                                section_targets.append((term.term_code, school, code))
+                    else:
+                        for code in sorted(program_courses_set):
+                            if code not in offered_map:
+                                continue
+                            school = offered_map.get(
+                                code,
+                                soc_schools.get(code.split()[0], subject_school_for(primary_cfg, code)),
+                            )
+                            if do_refresh_sections or not store.has_course_section_summary(
+                                term.term_code, code
+                            ):
+                                section_targets.append((term.term_code, school, code))
+
+                if section_targets:
+                    console.print(
+                        f"  • Syncing per-course /Sections for {len(section_targets)} course-term pairs..."
+                    )
+                failed_sections = 0
+                for idx, (tc, school, code) in enumerate(section_targets, start=1):
+                    try:
+                        client.get_course_section_summary(
+                            tc, school, code, refresh=do_refresh_sections
+                        )
+                    except Exception as exc:
+                        failed_sections += 1
+                        if failed_sections <= 15:
+                            console.print(
+                                f"  [yellow]⚠ Skipped {tc} {code}: {exc}[/yellow]"
+                            )
+                    if idx % 200 == 0 or idx == len(section_targets):
+                        console.print(
+                            f"  • Sections progress: {idx}/{len(section_targets)} ({client.api_calls_made} API calls, {failed_sections} skipped)"
+                        )
+
+            api_calls = client.api_calls_made
+    finally:
+        store.end_batch()
 
     console.print(
         Panel.fit(
@@ -724,6 +800,29 @@ def render_all(
     readme_path = output_dir / "README.md"
     readme_path.write_text("\n".join(readme_sections), encoding="utf-8")
     console.print(f"[green]Wrote[/green] {readme_path}")
+
+
+@app.command("export-sharded")
+def export_sharded(
+    output_dir: Path = typer.Option(
+        Path("output/courses-data"),
+        "-o",
+        "--output-dir",
+        help="Output directory for programs.json, index.json, and subjects/<SUBJ>.json.",
+    ),
+    data_dir: Path = typer.Option(DEFAULT_DATA_DIR, "--data-dir"),
+) -> None:
+    """Export sharded static catalog assets for Cloudflare Workers (env.ASSETS)."""
+    from umflow.export.json_export import export_sharded_catalog
+
+    programs = load_all_programs(DEFAULT_PROGRAMS_DIR)
+    store = DataStore(data_dir)
+    stats = export_sharded_catalog(programs, store, output_dir)
+    console.print(
+        f"[green]Exported sharded catalog[/green] to {output_dir} "
+        f"({stats['programs']} programs, {stats['schools']} schools, "
+        f"{stats['subjects']} subjects, {stats['courses']} courses)"
+    )
 
 
 if __name__ == "__main__":

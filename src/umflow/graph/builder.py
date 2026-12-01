@@ -30,6 +30,7 @@ class CourseCatalog:
         }
         self._bulletin: dict[str, RawBulletinCourse] = store.get_bulletin_courses()
         self._soc_titles: dict[str, str] = {}
+        self._soc_schools: dict[str, str] = {}
         self._offered_terms: dict[str, list[str]] = {}
         self._section_credits: dict[str, str] = {}
         self._section_stats: dict[str, dict[str, int]] = {}
@@ -49,13 +50,15 @@ class CourseCatalog:
             parts = key.split(":")
             if len(parts) != 3:
                 continue
-            term_code, _school, subject = parts
+            term_code, school_code, subject = parts
             for item in items:
                 num = str(item.get("catalog_number", "")).strip()
                 if not num:
                     continue
                 code = normalize_course_code(f"{subject} {num}")
                 course_terms.setdefault(code, set()).add(term_code)
+                if school_code and code not in self._soc_schools:
+                    self._soc_schools[code] = school_code.upper()
                 short_title = str(item.get("short_title", "")).strip()
                 if short_title and code not in self._soc_titles:
                     self._soc_titles[code] = short_title
@@ -110,29 +113,36 @@ class CourseCatalog:
         cat = self.config.category_for(norm)
         is_mde = norm in self.config.mde_courses
 
-        # Title priority: Bulletin > Supplemental > SOC short title
+        atlas = self._atlas_stats.get(norm)
+        # Title priority: Bulletin > Supplemental > Atlas > SOC short title
         title = ""
         if bul and bul.title:
             title = bul.title
         elif supp and supp.title:
             title = supp.title
+        elif atlas and atlas.get("title"):
+            title = str(atlas["title"])
         elif norm in self._soc_titles:
             title = self._soc_titles[norm]
 
-        # Credits priority: live SOC sections > Bulletin > Supplemental
+        # Credits priority: live SOC sections > Bulletin > Supplemental > Atlas
         credits = (
             self._section_credits.get(norm)
             or (bul.credits_text if bul else "")
             or (supp.credits if supp else "")
+            or (str(atlas.get("credits", "")) if atlas else "")
         )
 
-        # Prerequisites: Bulletin by default, Supplemental for LSA or explicit override
+        # Prerequisites: Bulletin by default, Supplemental for LSA/overrides, Atlas #course-props-data fallback
         if supp and (supp.override_prereqs or bul is None):
             enforced_raw = supp.enforced
             advisory_raw = supp.advisory
         elif bul is not None:
             enforced_raw = bul.enforced_raw
             advisory_raw = bul.advisory_raw
+        elif atlas is not None:
+            enforced_raw = str(atlas.get("enforced_raw", "") or "")
+            advisory_raw = str(atlas.get("advisory_raw", "") or "")
         else:
             enforced_raw = ""
             advisory_raw = ""
@@ -147,11 +157,22 @@ class CourseCatalog:
             style_class = cat.style_class
 
         sec_stat = self._section_stats.get(norm, {})
+        subj = norm.split()[0] if " " in norm else ""
+        school = self._soc_schools.get(norm) or self.config.soc_schools.get(subj, "")
+        description = (
+            bul.description
+            if bul and bul.description
+            else (
+                supp.description
+                if supp and supp.description
+                else (str(atlas.get("description", "")) if atlas else "")
+            )
+        )
         return CourseRecord(
             code=norm,
             title=title,
             credits=credits,
-            description=(bul.description if bul and bul.description else (supp.description if supp else "")),
+            description=description,
             category_key=cat.key if cat else None,
             category_label=cat.label if cat else None,
             style_class=style_class,
@@ -161,12 +182,13 @@ class CourseCatalog:
             enforced_expr=parsed_enf.expr,
             advisory_expr=parsed_adv.expr,
             standing_note=parsed_enf.standing_note or parsed_adv.standing_note,
+            school=school,
             offered_terms=list(self._offered_terms.get(norm, [])),
             enrollment_capacity=sec_stat.get("enrollment_capacity", 0),
             enrollment_total=sec_stat.get("enrollment_total", 0),
             wait_total=sec_stat.get("wait_total", 0),
             lecture_sections=sec_stat.get("lecture_sections", 0),
-            atlas_stats=self._atlas_stats.get(norm),
+            atlas_stats=atlas,
         )
 
     def has_course(self, code: str) -> bool:

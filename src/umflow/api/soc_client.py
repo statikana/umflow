@@ -62,7 +62,7 @@ class SOCClient:
         store: DataStore,
         api_key: str | None = None,
         api_secret: str | None = None,
-        max_requests_per_min: int = 400,
+        max_requests_per_min: int = 450,
         http_client: httpx.Client | None = None,
     ) -> None:
         load_dotenv()
@@ -74,7 +74,7 @@ class SOCClient:
         self.rate_limiter = SlidingWindowRateLimiter(
             max_requests=max_requests_per_min, window_seconds=60.0
         )
-        self._client = http_client or httpx.Client(timeout=20.0)
+        self._client = http_client or httpx.Client(timeout=30.0)
         self._owns_client = http_client is None
         self._access_token: str | None = None
         self._token_expires_at: float = 0.0
@@ -119,7 +119,7 @@ class SOCClient:
         self._token_expires_at = now + expires_in
         return self._access_token
 
-    def _get_json(self, path: str, max_retries: int = 3) -> dict[str, Any] | None:
+    def _get_json(self, path: str, max_retries: int = 4) -> dict[str, Any] | None:
         """Perform a rate-limited GET against SOC API, returning None on 404."""
         url = f"{SOC_BASE_URL}{path}"
         backoff = 1.0
@@ -127,13 +127,20 @@ class SOCClient:
             self.rate_limiter.acquire()
             token = self._get_access_token()
             self.api_calls_made += 1
-            resp = self._client.get(
-                url,
-                headers={
-                    "Authorization": f"Bearer {token}",
-                    "Accept": "application/json",
-                },
-            )
+            try:
+                resp = self._client.get(
+                    url,
+                    headers={
+                        "Authorization": f"Bearer {token}",
+                        "Accept": "application/json",
+                    },
+                )
+            except (httpx.TimeoutException, httpx.TransportError):
+                if attempt < max_retries - 1:
+                    time.sleep(backoff)
+                    backoff = min(backoff * 2, 10.0)
+                    continue
+                raise
             if resp.status_code == 404:
                 return None
             if resp.status_code == 401 and attempt < max_retries - 1:
@@ -143,7 +150,7 @@ class SOCClient:
                 retry_after = resp.headers.get("Retry-After")
                 wait = float(retry_after) if retry_after and retry_after.isdigit() else backoff
                 time.sleep(wait)
-                backoff *= 2
+                backoff = min(backoff * 2, 10.0)
                 continue
             resp.raise_for_status()
             return resp.json()
@@ -172,6 +179,47 @@ class SOCClient:
         terms.sort(key=lambda t: t.term_code)
         self.store.save_terms(terms)
         return terms
+
+    def get_schools(self, term_code: str, refresh: bool = False) -> list[dict[str, str]]:
+        """Fetch all UMich schools active in a term (1 API call, fetch-once)."""
+        if not refresh and self.store.has_schools(term_code):
+            return self.store.get_schools(term_code)
+
+        payload = self._get_json(f"/Terms/{term_code}/Schools") or {}
+        raw_schools = _ensure_list(payload.get("getSOCSchoolsResponse", {}).get("School"))
+        schools = [
+            {
+                "school_code": str(item.get("SchoolCode", "")).strip().upper(),
+                "school_descr": str(item.get("SchoolDescr", "")).strip(),
+            }
+            for item in raw_schools
+            if item.get("SchoolCode")
+        ]
+        schools.sort(key=lambda s: s["school_code"])
+        self.store.save_schools(term_code, schools)
+        return schools
+
+    def get_subjects(
+        self, term_code: str, school_code: str, refresh: bool = False
+    ) -> list[dict[str, str]]:
+        """Fetch all subjects offered by a school in a term (1 API call, fetch-once)."""
+        if not refresh and self.store.has_school_subjects(term_code, school_code):
+            return self.store.get_school_subjects(term_code, school_code)
+
+        path = f"/Terms/{term_code}/Schools/{school_code.upper()}/Subjects"
+        payload = self._get_json(path) or {}
+        raw_subjs = _ensure_list(payload.get("getSOCSubjectsResponse", {}).get("Subject"))
+        subjects = [
+            {
+                "subject_code": str(item.get("SubjectCode", "")).strip().upper(),
+                "subject_descr": str(item.get("SubjectDescr", "")).strip(),
+            }
+            for item in raw_subjs
+            if item.get("SubjectCode")
+        ]
+        subjects.sort(key=lambda s: s["subject_code"])
+        self.store.save_school_subjects(term_code, school_code, subjects)
+        return subjects
 
     def get_subject_catalog(
         self,

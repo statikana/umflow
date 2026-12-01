@@ -264,6 +264,7 @@ class CourseRecord:
     enforced_expr: PrereqExpr | None = None
     advisory_expr: PrereqExpr | None = None
     standing_note: str = ""
+    school: str = ""
     offered_terms: list[str] = field(default_factory=list)  # badges e.g. ["FA26", "WN27"]
     enrollment_capacity: int = 0
     enrollment_total: int = 0

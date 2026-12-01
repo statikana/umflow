@@ -1,0 +1,2562 @@
+{
+  "2610:ART": [
+    {
+      "subject_code": "ADABRD",
+      "subject_descr": "Art and Design Study Abroad"
+    },
+    {
+      "subject_code": "ARTDES",
+      "subject_descr": "Art and Design"
+    },
+    {
+      "subject_code": "INTPERF",
+      "subject_descr": "Interarts Performance"
+    }
+  ],
+  "2610:AUP": [
+    {
+      "subject_code": "ARCH",
+      "subject_descr": "Architecture"
+    },
+    {
+      "subject_code": "UD",
+      "subject_descr": "Urban Design"
+    },
+    {
+      "subject_code": "URP",
+      "subject_descr": "Urban and Regional Planning"
+    },
+    {
+      "subject_code": "UT",
+      "subject_descr": "Urban Technology"
+    }
+  ],
+  "2610:BA": [
+    {
+      "subject_code": "ACC",
+      "subject_descr": "Accounting"
+    },
+    {
+      "subject_code": "BA",
+      "subject_descr": "Business Administration"
+    },
+    {
+      "subject_code": "BCOM",
+      "subject_descr": "Business Communication"
+    },
+    {
+      "subject_code": "BE",
+      "subject_descr": "Business Econ & Public Policy"
+    },
+    {
+      "subject_code": "BL",
+      "subject_descr": "Business Law"
+    },
+    {
+      "subject_code": "BUSABRD",
+      "subject_descr": "Business Abroad"
+    },
+    {
+      "subject_code": "EMBA",
+      "subject_descr": "Executive MBA"
+    },
+    {
+      "subject_code": "ES",
+      "subject_descr": "Entrepreneurial Studies"
+    },
+    {
+      "subject_code": "FIN",
+      "subject_descr": "Finance"
+    },
+    {
+      "subject_code": "MBAN",
+      "subject_descr": "Business Analytics"
+    },
+    {
+      "subject_code": "MKT",
+      "subject_descr": "Marketing"
+    },
+    {
+      "subject_code": "MO",
+      "subject_descr": "Management & Organizations"
+    },
+    {
+      "subject_code": "STRATEGY",
+      "subject_descr": "Strategy"
+    },
+    {
+      "subject_code": "TO",
+      "subject_descr": "Technology & Operations"
+    },
+    {
+      "subject_code": "WMBA",
+      "subject_descr": "Weekend MBA"
+    }
+  ],
+  "2610:DEN": [
+    {
+      "subject_code": "BIOMATLS",
+      "subject_descr": "Biomaterials"
+    },
+    {
+      "subject_code": "DENT",
+      "subject_descr": "Dentistry"
+    },
+    {
+      "subject_code": "DENTED",
+      "subject_descr": "Dental Education"
+    },
+    {
+      "subject_code": "DHYGRACK",
+      "subject_descr": "Dental Hygiene"
+    },
+    {
+      "subject_code": "ENDODONT",
+      "subject_descr": "Endodontics"
+    },
+    {
+      "subject_code": "ORALBIOL",
+      "subject_descr": "Oral Biology"
+    },
+    {
+      "subject_code": "ORALDIAG",
+      "subject_descr": "Oral Diagnosis"
+    },
+    {
+      "subject_code": "ORALHEAL",
+      "subject_descr": "Oral Health Sciences"
+    },
+    {
+      "subject_code": "ORALPATH",
+      "subject_descr": "Oral Pathology"
+    },
+    {
+      "subject_code": "ORTHO",
+      "subject_descr": "Orthodontics"
+    },
+    {
+      "subject_code": "PEDDENT",
+      "subject_descr": "Pediatric Dentistry"
+    },
+    {
+      "subject_code": "PERIODON",
+      "subject_descr": "Periodontics"
+    },
+    {
+      "subject_code": "PROSTHOD",
+      "subject_descr": "Prosthodontics"
+    },
+    {
+      "subject_code": "RESTORA",
+      "subject_descr": "Restorative"
+    }
+  ],
+  "2610:DH": [
+    {
+      "subject_code": "DENTHYG",
+      "subject_descr": "Dental Hygiene"
+    },
+    {
+      "subject_code": "HYGDCE",
+      "subject_descr": "Dent Hyg Deg Complet E-Learn"
+    }
+  ],
+  "2610:EAS": [
+    {
+      "subject_code": "EAS",
+      "subject_descr": "Environment and Sustainability"
+    },
+    {
+      "subject_code": "ENVIRON",
+      "subject_descr": "Environment"
+    }
+  ],
+  "2610:EDU": [
+    {
+      "subject_code": "EDBEHAVR",
+      "subject_descr": "Educ C Behavior Sci In Educ"
+    },
+    {
+      "subject_code": "EDCURINS",
+      "subject_descr": "Education D Curriculum & Instr"
+    },
+    {
+      "subject_code": "EDUC",
+      "subject_descr": "Education"
+    },
+    {
+      "subject_code": "EDUCONL",
+      "subject_descr": "Education Online"
+    }
+  ],
+  "2610:ENG": [
+    {
+      "subject_code": "AEROSP",
+      "subject_descr": "Aerospace Engineering"
+    },
+    {
+      "subject_code": "AUTO",
+      "subject_descr": "Automotive Engineering Program"
+    },
+    {
+      "subject_code": "BIOMEDE",
+      "subject_descr": "Biomedical Engineering"
+    },
+    {
+      "subject_code": "CEE",
+      "subject_descr": "Civil & Environmental Engin"
+    },
+    {
+      "subject_code": "CHE",
+      "subject_descr": "Chemical Engineering"
+    },
+    {
+      "subject_code": "CLIMATE",
+      "subject_descr": "Climate & Meteorology"
+    },
+    {
+      "subject_code": "CSE",
+      "subject_descr": "Computer Science and Engin"
+    },
+    {
+      "subject_code": "DESCI",
+      "subject_descr": "Design Science"
+    },
+    {
+      "subject_code": "ECE",
+      "subject_descr": "Electrical and Computer Engin"
+    },
+    {
+      "subject_code": "EECS",
+      "subject_descr": "Elec Engin & Computer Sci"
+    },
+    {
+      "subject_code": "EER",
+      "subject_descr": "Engineering Education Research"
+    },
+    {
+      "subject_code": "ENGR",
+      "subject_descr": "Engineering"
+    },
+    {
+      "subject_code": "ENSCEN",
+      "subject_descr": "Environmental Sciences & Engin"
+    },
+    {
+      "subject_code": "ENTR",
+      "subject_descr": "Entrepreneurship"
+    },
+    {
+      "subject_code": "ESENG",
+      "subject_descr": "Energy Systems Engineering"
+    },
+    {
+      "subject_code": "FINENG",
+      "subject_descr": "Financial Engineering Program"
+    },
+    {
+      "subject_code": "IOE",
+      "subject_descr": "Industrial & Operations Engin"
+    },
+    {
+      "subject_code": "ISD",
+      "subject_descr": "Integrative Systems & Design"
+    },
+    {
+      "subject_code": "MATSCIE",
+      "subject_descr": "Materials Science Engineering"
+    },
+    {
+      "subject_code": "MECHENG",
+      "subject_descr": "Mechanical Engineering"
+    },
+    {
+      "subject_code": "MFG",
+      "subject_descr": "Manufacturing"
+    },
+    {
+      "subject_code": "NAVARCH",
+      "subject_descr": "Naval Arch & Marine Engin"
+    },
+    {
+      "subject_code": "NERS",
+      "subject_descr": "Nuclear Engin & Radiolog Sci"
+    },
+    {
+      "subject_code": "RAV",
+      "subject_descr": "Robotics & Auton Vehicle Engin"
+    },
+    {
+      "subject_code": "ROB",
+      "subject_descr": "Robotics"
+    },
+    {
+      "subject_code": "SPACE",
+      "subject_descr": "Space Science & Engineering"
+    },
+    {
+      "subject_code": "TCHNCLCM",
+      "subject_descr": "Technical Communication"
+    },
+    {
+      "subject_code": "UARTS",
+      "subject_descr": "University Arts"
+    }
+  ],
+  "2610:INF": [
+    {
+      "subject_code": "SI",
+      "subject_descr": "Information"
+    },
+    {
+      "subject_code": "SIABRD",
+      "subject_descr": "Sch of Inform Study Abroad"
+    },
+    {
+      "subject_code": "SIADS",
+      "subject_descr": "SI Applied Data Science"
+    }
+  ],
+  "2610:IPP": [
+    {
+      "subject_code": "PUBPOL",
+      "subject_descr": "Public Policy"
+    }
+  ],
+  "2610:ISR": [
+    {
+      "subject_code": "SURVMETH",
+      "subject_descr": "Survey Methodology"
+    }
+  ],
+  "2610:KIN": [
+    {
+      "subject_code": "AES",
+      "subject_descr": "Applied Exercise Science"
+    },
+    {
+      "subject_code": "AT",
+      "subject_descr": "Athletic Training"
+    },
+    {
+      "subject_code": "KINESLGY",
+      "subject_descr": "Kinesiology"
+    },
+    {
+      "subject_code": "KINSTUDY",
+      "subject_descr": "Kinesiology Studies"
+    },
+    {
+      "subject_code": "MOVESCI",
+      "subject_descr": "Movement Science"
+    },
+    {
+      "subject_code": "PHYSED",
+      "subject_descr": "Physical Education"
+    },
+    {
+      "subject_code": "SM",
+      "subject_descr": "Sport Management"
+    }
+  ],
+  "2610:LAW": [
+    {
+      "subject_code": "LAW",
+      "subject_descr": "Law"
+    }
+  ],
+  "2610:LSA": [
+    {
+      "subject_code": "AAS",
+      "subject_descr": "Afroamerican & African Studies"
+    },
+    {
+      "subject_code": "ALA",
+      "subject_descr": "Applied Liberal Arts"
+    },
+    {
+      "subject_code": "AMAS",
+      "subject_descr": "Arab & Muslim American Studies"
+    },
+    {
+      "subject_code": "AMCULT",
+      "subject_descr": "American Culture"
+    },
+    {
+      "subject_code": "ANTHRARC",
+      "subject_descr": "Anthropological Archaeology"
+    },
+    {
+      "subject_code": "ANTHRBIO",
+      "subject_descr": "Anthropology,Biological"
+    },
+    {
+      "subject_code": "ANTHRCUL",
+      "subject_descr": "Anthropology,Cultural"
+    },
+    {
+      "subject_code": "APPPHYS",
+      "subject_descr": "Applied Physics"
+    },
+    {
+      "subject_code": "ARABIC",
+      "subject_descr": "Arabic Language"
+    },
+    {
+      "subject_code": "ARCHAM",
+      "subject_descr": "Arch: Ancient Mediterranean"
+    },
+    {
+      "subject_code": "ARMENIAN",
+      "subject_descr": "Armenian Language"
+    },
+    {
+      "subject_code": "ASIAN",
+      "subject_descr": "Asian Studies"
+    },
+    {
+      "subject_code": "ASIANLAN",
+      "subject_descr": "Asian Languages"
+    },
+    {
+      "subject_code": "ASIANPAM",
+      "subject_descr": "Asian/Pacific Island Amer Std"
+    },
+    {
+      "subject_code": "ASTRO",
+      "subject_descr": "Astronomy"
+    },
+    {
+      "subject_code": "BCS",
+      "subject_descr": "Bosnian/Croatian/Serbian"
+    },
+    {
+      "subject_code": "BIOLOGY",
+      "subject_descr": "Biology"
+    },
+    {
+      "subject_code": "BIOPHYS",
+      "subject_descr": "Biophysics"
+    },
+    {
+      "subject_code": "BUDDHST",
+      "subject_descr": "Buddhist Studies"
+    },
+    {
+      "subject_code": "CATALAN",
+      "subject_descr": "Catalan"
+    },
+    {
+      "subject_code": "CCS",
+      "subject_descr": "Chinese Studies"
+    },
+    {
+      "subject_code": "CHEM",
+      "subject_descr": "Chemistry"
+    },
+    {
+      "subject_code": "CJS",
+      "subject_descr": "Japanese Studies"
+    },
+    {
+      "subject_code": "CLCIV",
+      "subject_descr": "Classical Civilization"
+    },
+    {
+      "subject_code": "CLLING",
+      "subject_descr": "Classical Linguistics"
+    },
+    {
+      "subject_code": "CMPLXSYS",
+      "subject_descr": "Complex Systems"
+    },
+    {
+      "subject_code": "COGSCI",
+      "subject_descr": "Cognitive Science"
+    },
+    {
+      "subject_code": "COMM",
+      "subject_descr": "Communication Studies"
+    },
+    {
+      "subject_code": "COMPFOR",
+      "subject_descr": "Computation for Arts & Sci"
+    },
+    {
+      "subject_code": "COMPLIT",
+      "subject_descr": "Comparative Literature"
+    },
+    {
+      "subject_code": "CSP",
+      "subject_descr": "Comprehensive Studies Program"
+    },
+    {
+      "subject_code": "CZECH",
+      "subject_descr": "Czech"
+    },
+    {
+      "subject_code": "DATASCI",
+      "subject_descr": "Data Science"
+    },
+    {
+      "subject_code": "DIGITAL",
+      "subject_descr": "Digital Studies"
+    },
+    {
+      "subject_code": "DUTCH",
+      "subject_descr": "Dutch"
+    },
+    {
+      "subject_code": "EARTH",
+      "subject_descr": "Earth & Environmental Sciences"
+    },
+    {
+      "subject_code": "ECON",
+      "subject_descr": "Economics"
+    },
+    {
+      "subject_code": "EEB",
+      "subject_descr": "Ecology & Evolutionary Biology"
+    },
+    {
+      "subject_code": "ELI",
+      "subject_descr": "English Language Institute"
+    },
+    {
+      "subject_code": "ENGLISH",
+      "subject_descr": "English Lang & Literature"
+    },
+    {
+      "subject_code": "ENVIRON",
+      "subject_descr": "Environment"
+    },
+    {
+      "subject_code": "FRENCH",
+      "subject_descr": "French"
+    },
+    {
+      "subject_code": "FTVM",
+      "subject_descr": "Film, Television, and Media"
+    },
+    {
+      "subject_code": "GEOG",
+      "subject_descr": "Geography"
+    },
+    {
+      "subject_code": "GERMAN",
+      "subject_descr": "German"
+    },
+    {
+      "subject_code": "GREEK",
+      "subject_descr": "Greek"
+    },
+    {
+      "subject_code": "GREEKMOD",
+      "subject_descr": "Modern Greek"
+    },
+    {
+      "subject_code": "GTBOOKS",
+      "subject_descr": "Great Books"
+    },
+    {
+      "subject_code": "HEBREW",
+      "subject_descr": "Hebrew Language"
+    },
+    {
+      "subject_code": "HISTART",
+      "subject_descr": "History of Art"
+    },
+    {
+      "subject_code": "HISTORY",
+      "subject_descr": "History"
+    },
+    {
+      "subject_code": "HONORS",
+      "subject_descr": "College Honors"
+    },
+    {
+      "subject_code": "INTLRGN",
+      "subject_descr": "International & Regional Sts"
+    },
+    {
+      "subject_code": "INTLSTD",
+      "subject_descr": "International Studies"
+    },
+    {
+      "subject_code": "ISLAM",
+      "subject_descr": "Islamic Studies"
+    },
+    {
+      "subject_code": "ITALIAN",
+      "subject_descr": "Italian"
+    },
+    {
+      "subject_code": "JUDAIC",
+      "subject_descr": "Judaic Studies"
+    },
+    {
+      "subject_code": "KRSTD",
+      "subject_descr": "Korean Studies"
+    },
+    {
+      "subject_code": "LACS",
+      "subject_descr": "Latin Amer & Caribbean Stu"
+    },
+    {
+      "subject_code": "LADINO",
+      "subject_descr": "Ladino"
+    },
+    {
+      "subject_code": "LATIN",
+      "subject_descr": "Latin"
+    },
+    {
+      "subject_code": "LATINOAM",
+      "subject_descr": "Latina/o American Studies"
+    },
+    {
+      "subject_code": "LING",
+      "subject_descr": "Linguistics"
+    },
+    {
+      "subject_code": "LSWA",
+      "subject_descr": "LSchol for Writing & the Arts"
+    },
+    {
+      "subject_code": "MACROMOL",
+      "subject_descr": "Macromolecular Science"
+    },
+    {
+      "subject_code": "MATH",
+      "subject_descr": "Mathematics"
+    },
+    {
+      "subject_code": "MCDB",
+      "subject_descr": "Molec, Cell & Develop Biology"
+    },
+    {
+      "subject_code": "MELANG",
+      "subject_descr": "Middle East Languages"
+    },
+    {
+      "subject_code": "MEMS",
+      "subject_descr": "Medieval & Early Modern Std"
+    },
+    {
+      "subject_code": "MENAS",
+      "subject_descr": "Middle Eastern & N African Stu"
+    },
+    {
+      "subject_code": "MIDEAST",
+      "subject_descr": "Middle East Studies"
+    },
+    {
+      "subject_code": "MUSEUMS",
+      "subject_descr": "Museums"
+    },
+    {
+      "subject_code": "MUSMETH",
+      "subject_descr": "Museum Methods"
+    },
+    {
+      "subject_code": "NATIVEAM",
+      "subject_descr": "Native American Studies"
+    },
+    {
+      "subject_code": "NEURO",
+      "subject_descr": "Undergrad Prog in Neuroscience"
+    },
+    {
+      "subject_code": "ORGSTUDY",
+      "subject_descr": "Organizational Studies"
+    },
+    {
+      "subject_code": "PERSIAN",
+      "subject_descr": "Persian Language"
+    },
+    {
+      "subject_code": "PHIL",
+      "subject_descr": "Philosophy"
+    },
+    {
+      "subject_code": "PHYSICS",
+      "subject_descr": "Physics"
+    },
+    {
+      "subject_code": "POLISH",
+      "subject_descr": "Polish"
+    },
+    {
+      "subject_code": "POLSCI",
+      "subject_descr": "Political Science"
+    },
+    {
+      "subject_code": "PORTUG",
+      "subject_descr": "Portuguese"
+    },
+    {
+      "subject_code": "PPE",
+      "subject_descr": "Philos, Politics & Economics"
+    },
+    {
+      "subject_code": "PSYCH",
+      "subject_descr": "Psychology"
+    },
+    {
+      "subject_code": "QMSS",
+      "subject_descr": "Quant Methods in the Soc Scis"
+    },
+    {
+      "subject_code": "REEES",
+      "subject_descr": "Russian, E Europe & Euras Stu"
+    },
+    {
+      "subject_code": "RELIGION",
+      "subject_descr": "Religion"
+    },
+    {
+      "subject_code": "ROMLANG",
+      "subject_descr": "Romance Languages&Literatures"
+    },
+    {
+      "subject_code": "ROMLING",
+      "subject_descr": "Romance Linguistics"
+    },
+    {
+      "subject_code": "RUSSIAN",
+      "subject_descr": "Russian"
+    },
+    {
+      "subject_code": "SAS",
+      "subject_descr": "South Asian Studies"
+    },
+    {
+      "subject_code": "SCAND",
+      "subject_descr": "Scandinavian"
+    },
+    {
+      "subject_code": "SEAS",
+      "subject_descr": "Southeast Asian Studies"
+    },
+    {
+      "subject_code": "SLAVIC",
+      "subject_descr": "Slavic"
+    },
+    {
+      "subject_code": "SOC",
+      "subject_descr": "Sociology"
+    },
+    {
+      "subject_code": "SPANISH",
+      "subject_descr": "Spanish"
+    },
+    {
+      "subject_code": "SSEA",
+      "subject_descr": "South and Southeast Asia"
+    },
+    {
+      "subject_code": "STATS",
+      "subject_descr": "Statistics"
+    },
+    {
+      "subject_code": "STDABRD",
+      "subject_descr": "Study Abroad"
+    },
+    {
+      "subject_code": "STS",
+      "subject_descr": "Science, Tech, and Society"
+    },
+    {
+      "subject_code": "TCS",
+      "subject_descr": "Transcultural Studies"
+    },
+    {
+      "subject_code": "TURKISH",
+      "subject_descr": "Turkish Language"
+    },
+    {
+      "subject_code": "UC",
+      "subject_descr": "University Courses"
+    },
+    {
+      "subject_code": "UKR",
+      "subject_descr": "Ukrainian"
+    },
+    {
+      "subject_code": "WGS",
+      "subject_descr": "Women's and Gender Studies"
+    },
+    {
+      "subject_code": "WRITING",
+      "subject_descr": "Sweetland Center for Writing"
+    },
+    {
+      "subject_code": "YIDDISH",
+      "subject_descr": "Yiddish"
+    }
+  ],
+  "2610:MED": [
+    {
+      "subject_code": "ANATOMY",
+      "subject_descr": "Anatomy"
+    },
+    {
+      "subject_code": "ANESTH",
+      "subject_descr": "Anesthesia"
+    },
+    {
+      "subject_code": "BIOINF",
+      "subject_descr": "Bioinformatics"
+    },
+    {
+      "subject_code": "BIOLCHEM",
+      "subject_descr": "Biological Chemistry"
+    },
+    {
+      "subject_code": "CANCBIO",
+      "subject_descr": "Cancer Biology"
+    },
+    {
+      "subject_code": "CDB",
+      "subject_descr": "Cell and Developmental Biology"
+    },
+    {
+      "subject_code": "CMBIOL",
+      "subject_descr": "Cellular And Molecular Biology"
+    },
+    {
+      "subject_code": "DERM",
+      "subject_descr": "Dermatology"
+    },
+    {
+      "subject_code": "EMERGMED",
+      "subject_descr": "Emergency Medicine"
+    },
+    {
+      "subject_code": "FAMMED",
+      "subject_descr": "Family Medicine"
+    },
+    {
+      "subject_code": "HHCR",
+      "subject_descr": "Health & Health Care Research"
+    },
+    {
+      "subject_code": "HUMGEN",
+      "subject_descr": "Human Genetics"
+    },
+    {
+      "subject_code": "IMMUNO",
+      "subject_descr": "Immunology"
+    },
+    {
+      "subject_code": "INTMED",
+      "subject_descr": "Internal Medicine"
+    },
+    {
+      "subject_code": "LHS",
+      "subject_descr": "Learning Health Sciences"
+    },
+    {
+      "subject_code": "MEDADM",
+      "subject_descr": "Medical School Administration"
+    },
+    {
+      "subject_code": "MEDEDUC",
+      "subject_descr": "Medical Education"
+    },
+    {
+      "subject_code": "MEDPREP",
+      "subject_descr": "Postbac Premed Program"
+    },
+    {
+      "subject_code": "MICRBIOL",
+      "subject_descr": "Microbiology"
+    },
+    {
+      "subject_code": "MSTP",
+      "subject_descr": "Medical Scientist Training Prg"
+    },
+    {
+      "subject_code": "NEUROL",
+      "subject_descr": "Neurology"
+    },
+    {
+      "subject_code": "NEUROSCI",
+      "subject_descr": "Neuroscience"
+    },
+    {
+      "subject_code": "NEUSURG",
+      "subject_descr": "Neurosurgery"
+    },
+    {
+      "subject_code": "OBSTGYN",
+      "subject_descr": "Obstetrics and Gynecology"
+    },
+    {
+      "subject_code": "OPHTH",
+      "subject_descr": "Ophthalmology"
+    },
+    {
+      "subject_code": "ORTHSURG",
+      "subject_descr": "Orthopaedic Surgery"
+    },
+    {
+      "subject_code": "OTO",
+      "subject_descr": "Otorhinolaryngology"
+    },
+    {
+      "subject_code": "PATH",
+      "subject_descr": "Pathology"
+    },
+    {
+      "subject_code": "PEDIAT",
+      "subject_descr": "Pediatrics"
+    },
+    {
+      "subject_code": "PHRMACOL",
+      "subject_descr": "Pharmacology"
+    },
+    {
+      "subject_code": "PHYSIOL",
+      "subject_descr": "Physiology"
+    },
+    {
+      "subject_code": "PIBS",
+      "subject_descr": "Biomedical Sciences"
+    },
+    {
+      "subject_code": "PMR",
+      "subject_descr": "Physical Medicine & Rehab"
+    },
+    {
+      "subject_code": "PSYCHIAT",
+      "subject_descr": "Psychiatry"
+    },
+    {
+      "subject_code": "RADIOL",
+      "subject_descr": "Radiology"
+    },
+    {
+      "subject_code": "RADONCO",
+      "subject_descr": "Radiation Oncology"
+    },
+    {
+      "subject_code": "SURGERY",
+      "subject_descr": "Surgery"
+    },
+    {
+      "subject_code": "UROLOGY",
+      "subject_descr": "Urology"
+    }
+  ],
+  "2610:MUS": [
+    {
+      "subject_code": "ARTSADMN",
+      "subject_descr": "Arts Administration"
+    },
+    {
+      "subject_code": "BARCELLO",
+      "subject_descr": "Baroque Cello"
+    },
+    {
+      "subject_code": "CELLO",
+      "subject_descr": "Cello"
+    },
+    {
+      "subject_code": "CHAMBER",
+      "subject_descr": "Chamber Music"
+    },
+    {
+      "subject_code": "CLARINET",
+      "subject_descr": "Clarinet"
+    },
+    {
+      "subject_code": "COMP",
+      "subject_descr": "Composition"
+    },
+    {
+      "subject_code": "CONDUCT",
+      "subject_descr": "Conducting"
+    },
+    {
+      "subject_code": "DANCE",
+      "subject_descr": "Dance"
+    },
+    {
+      "subject_code": "DBLBASS",
+      "subject_descr": "Double Bass"
+    },
+    {
+      "subject_code": "EARLYMUS",
+      "subject_descr": "Early Music"
+    },
+    {
+      "subject_code": "ENS",
+      "subject_descr": "Ensemble"
+    },
+    {
+      "subject_code": "FLUTE",
+      "subject_descr": "Flute"
+    },
+    {
+      "subject_code": "FPIANO",
+      "subject_descr": "Fortepiano"
+    },
+    {
+      "subject_code": "GUITAR",
+      "subject_descr": "Guitar"
+    },
+    {
+      "subject_code": "HARP",
+      "subject_descr": "Harp"
+    },
+    {
+      "subject_code": "HARPSCH",
+      "subject_descr": "Harpsichord"
+    },
+    {
+      "subject_code": "JAZZ",
+      "subject_descr": "Jazz & Improvisational Studies"
+    },
+    {
+      "subject_code": "MUSED",
+      "subject_descr": "Music Education"
+    },
+    {
+      "subject_code": "MUSIC",
+      "subject_descr": "Music"
+    },
+    {
+      "subject_code": "MUSICOL",
+      "subject_descr": "Musicology"
+    },
+    {
+      "subject_code": "MUSPERF",
+      "subject_descr": "Music Performance"
+    },
+    {
+      "subject_code": "MUSTHTRE",
+      "subject_descr": "Musical Theatre"
+    },
+    {
+      "subject_code": "OBOE",
+      "subject_descr": "Oboe"
+    },
+    {
+      "subject_code": "OPERA",
+      "subject_descr": "Opera"
+    },
+    {
+      "subject_code": "ORGANLIT",
+      "subject_descr": "Organ Literature"
+    },
+    {
+      "subject_code": "PAT",
+      "subject_descr": "Performing Arts & Technology"
+    },
+    {
+      "subject_code": "PERCUSS",
+      "subject_descr": "Percussion"
+    },
+    {
+      "subject_code": "PIANO",
+      "subject_descr": "Piano"
+    },
+    {
+      "subject_code": "PIANOLP",
+      "subject_descr": "Piano Literature and Pedagogy"
+    },
+    {
+      "subject_code": "SACREDMU",
+      "subject_descr": "Sacred Music"
+    },
+    {
+      "subject_code": "STDEXCH",
+      "subject_descr": "Study Exchange"
+    },
+    {
+      "subject_code": "THEORY",
+      "subject_descr": "Theory"
+    },
+    {
+      "subject_code": "THTREMUS",
+      "subject_descr": "Theatre & Drama"
+    },
+    {
+      "subject_code": "TROMBONE",
+      "subject_descr": "Trombone"
+    },
+    {
+      "subject_code": "VIOLA",
+      "subject_descr": "Viola"
+    },
+    {
+      "subject_code": "VIOLIN",
+      "subject_descr": "Violin"
+    },
+    {
+      "subject_code": "VOICE",
+      "subject_descr": "Voice"
+    },
+    {
+      "subject_code": "VOICELIT",
+      "subject_descr": "Voice Literature"
+    },
+    {
+      "subject_code": "WELLNESS",
+      "subject_descr": "Wellness for Performing Arts"
+    }
+  ],
+  "2610:NUR": [
+    {
+      "subject_code": "HS",
+      "subject_descr": "Health Sciences"
+    },
+    {
+      "subject_code": "NURS",
+      "subject_descr": "Nursing"
+    },
+    {
+      "subject_code": "PNE",
+      "subject_descr": "Professional Nursing Education"
+    }
+  ],
+  "2610:OEP": [
+    {
+      "subject_code": "AERO",
+      "subject_descr": "Air Force Officer Education"
+    },
+    {
+      "subject_code": "JOUR",
+      "subject_descr": "Journalism Research"
+    },
+    {
+      "subject_code": "MILSCI",
+      "subject_descr": "Military Science"
+    },
+    {
+      "subject_code": "NAVSCI",
+      "subject_descr": "Naval Science"
+    }
+  ],
+  "2610:PH": [
+    {
+      "subject_code": "BIOSTAT",
+      "subject_descr": "Biostatistics"
+    },
+    {
+      "subject_code": "EHS",
+      "subject_descr": "Environmental Health Sciences"
+    },
+    {
+      "subject_code": "EPID",
+      "subject_descr": "Epidemiology"
+    },
+    {
+      "subject_code": "HBEHED",
+      "subject_descr": "Health Behavior & Health Educ"
+    },
+    {
+      "subject_code": "HBHEQ",
+      "subject_descr": "Health Behavior &Health Equity"
+    },
+    {
+      "subject_code": "HMP",
+      "subject_descr": "Health Management And Policy"
+    },
+    {
+      "subject_code": "NUTR",
+      "subject_descr": "Nutritional Sciences"
+    },
+    {
+      "subject_code": "PUBHLTH",
+      "subject_descr": "Public Health"
+    }
+  ],
+  "2610:PHR": [
+    {
+      "subject_code": "CPTS",
+      "subject_descr": "Clinical Pharm Translational S"
+    },
+    {
+      "subject_code": "INTPHARM",
+      "subject_descr": "Integrated Pharmaceutical Sci"
+    },
+    {
+      "subject_code": "MEDCHEM",
+      "subject_descr": "Medicinal Chemistry"
+    },
+    {
+      "subject_code": "PHARMACY",
+      "subject_descr": "Pharmacy"
+    },
+    {
+      "subject_code": "PHARMSCI",
+      "subject_descr": "Pharmaceutical Sciences"
+    }
+  ],
+  "2610:RAC": [
+    {
+      "subject_code": "CHEMBIO",
+      "subject_descr": "Chemical Biology"
+    },
+    {
+      "subject_code": "MSP",
+      "subject_descr": "Museum Studies"
+    },
+    {
+      "subject_code": "RACKHAM",
+      "subject_descr": "Rackham Graduate School"
+    }
+  ],
+  "2610:RC": [
+    {
+      "subject_code": "RCARTS",
+      "subject_descr": "Visual Arts"
+    },
+    {
+      "subject_code": "RCASL",
+      "subject_descr": "American Sign Language"
+    },
+    {
+      "subject_code": "RCCORE",
+      "subject_descr": "Core Courses"
+    },
+    {
+      "subject_code": "RCCWLIT",
+      "subject_descr": "Creative Writing and Lit"
+    },
+    {
+      "subject_code": "RCDRAMA",
+      "subject_descr": "Drama"
+    },
+    {
+      "subject_code": "RCHUMS",
+      "subject_descr": "Humanities"
+    },
+    {
+      "subject_code": "RCIDIV",
+      "subject_descr": "Interdivisional"
+    },
+    {
+      "subject_code": "RCLANG",
+      "subject_descr": "Languages"
+    },
+    {
+      "subject_code": "RCMUSIC",
+      "subject_descr": "Music"
+    },
+    {
+      "subject_code": "RCNSCI",
+      "subject_descr": "Natural Sciences"
+    },
+    {
+      "subject_code": "RCSID",
+      "subject_descr": "Semester in Detroit"
+    },
+    {
+      "subject_code": "RCSTP",
+      "subject_descr": "Social Theory and Practice"
+    }
+  ],
+  "2610:SW": [
+    {
+      "subject_code": "SIL",
+      "subject_descr": "Social Impact Leadership"
+    },
+    {
+      "subject_code": "SW",
+      "subject_descr": "Social Work"
+    }
+  ],
+  "2620:ART": [
+    {
+      "subject_code": "ADABRD",
+      "subject_descr": "Art and Design Study Abroad"
+    },
+    {
+      "subject_code": "ARTDES",
+      "subject_descr": "Art and Design"
+    }
+  ],
+  "2620:AUP": [
+    {
+      "subject_code": "ARCH",
+      "subject_descr": "Architecture"
+    },
+    {
+      "subject_code": "UD",
+      "subject_descr": "Urban Design"
+    },
+    {
+      "subject_code": "URP",
+      "subject_descr": "Urban and Regional Planning"
+    },
+    {
+      "subject_code": "UT",
+      "subject_descr": "Urban Technology"
+    }
+  ],
+  "2620:BA": [
+    {
+      "subject_code": "ACC",
+      "subject_descr": "Accounting"
+    },
+    {
+      "subject_code": "BA",
+      "subject_descr": "Business Administration"
+    },
+    {
+      "subject_code": "BCOM",
+      "subject_descr": "Business Communication"
+    },
+    {
+      "subject_code": "BE",
+      "subject_descr": "Business Econ & Public Policy"
+    },
+    {
+      "subject_code": "BL",
+      "subject_descr": "Business Law"
+    },
+    {
+      "subject_code": "BUSABRD",
+      "subject_descr": "Business Abroad"
+    },
+    {
+      "subject_code": "EMBA",
+      "subject_descr": "Executive MBA"
+    },
+    {
+      "subject_code": "ES",
+      "subject_descr": "Entrepreneurial Studies"
+    },
+    {
+      "subject_code": "FIN",
+      "subject_descr": "Finance"
+    },
+    {
+      "subject_code": "MBAN",
+      "subject_descr": "Business Analytics"
+    },
+    {
+      "subject_code": "MKT",
+      "subject_descr": "Marketing"
+    },
+    {
+      "subject_code": "MO",
+      "subject_descr": "Management & Organizations"
+    },
+    {
+      "subject_code": "STRATEGY",
+      "subject_descr": "Strategy"
+    },
+    {
+      "subject_code": "TO",
+      "subject_descr": "Technology & Operations"
+    },
+    {
+      "subject_code": "WMBA",
+      "subject_descr": "Weekend MBA"
+    }
+  ],
+  "2620:DEN": [
+    {
+      "subject_code": "BIOMATLS",
+      "subject_descr": "Biomaterials"
+    },
+    {
+      "subject_code": "DENT",
+      "subject_descr": "Dentistry"
+    },
+    {
+      "subject_code": "DENTED",
+      "subject_descr": "Dental Education"
+    },
+    {
+      "subject_code": "DHYGRACK",
+      "subject_descr": "Dental Hygiene"
+    },
+    {
+      "subject_code": "ENDODONT",
+      "subject_descr": "Endodontics"
+    },
+    {
+      "subject_code": "ORALBIOL",
+      "subject_descr": "Oral Biology"
+    },
+    {
+      "subject_code": "ORALDIAG",
+      "subject_descr": "Oral Diagnosis"
+    },
+    {
+      "subject_code": "ORALHEAL",
+      "subject_descr": "Oral Health Sciences"
+    },
+    {
+      "subject_code": "ORALPATH",
+      "subject_descr": "Oral Pathology"
+    },
+    {
+      "subject_code": "ORALSURG",
+      "subject_descr": "Oral Surgery"
+    },
+    {
+      "subject_code": "ORTHO",
+      "subject_descr": "Orthodontics"
+    },
+    {
+      "subject_code": "PEDDENT",
+      "subject_descr": "Pediatric Dentistry"
+    },
+    {
+      "subject_code": "PERIODON",
+      "subject_descr": "Periodontics"
+    },
+    {
+      "subject_code": "PROSTHOD",
+      "subject_descr": "Prosthodontics"
+    },
+    {
+      "subject_code": "RESTORA",
+      "subject_descr": "Restorative"
+    }
+  ],
+  "2620:DH": [
+    {
+      "subject_code": "DENTHYG",
+      "subject_descr": "Dental Hygiene"
+    },
+    {
+      "subject_code": "HYGDCE",
+      "subject_descr": "Dent Hyg Deg Complet E-Learn"
+    }
+  ],
+  "2620:EAS": [
+    {
+      "subject_code": "EAS",
+      "subject_descr": "Environment and Sustainability"
+    },
+    {
+      "subject_code": "ENVIRON",
+      "subject_descr": "Environment"
+    }
+  ],
+  "2620:EDU": [
+    {
+      "subject_code": "EDBEHAVR",
+      "subject_descr": "Educ C Behavior Sci In Educ"
+    },
+    {
+      "subject_code": "EDUC",
+      "subject_descr": "Education"
+    },
+    {
+      "subject_code": "EDUCONL",
+      "subject_descr": "Education Online"
+    }
+  ],
+  "2620:ENG": [
+    {
+      "subject_code": "AEROSP",
+      "subject_descr": "Aerospace Engineering"
+    },
+    {
+      "subject_code": "AUTO",
+      "subject_descr": "Automotive Engineering Program"
+    },
+    {
+      "subject_code": "BIOMEDE",
+      "subject_descr": "Biomedical Engineering"
+    },
+    {
+      "subject_code": "CEE",
+      "subject_descr": "Civil & Environmental Engin"
+    },
+    {
+      "subject_code": "CHE",
+      "subject_descr": "Chemical Engineering"
+    },
+    {
+      "subject_code": "CLIMATE",
+      "subject_descr": "Climate & Meteorology"
+    },
+    {
+      "subject_code": "CSE",
+      "subject_descr": "Computer Science and Engin"
+    },
+    {
+      "subject_code": "DESCI",
+      "subject_descr": "Design Science"
+    },
+    {
+      "subject_code": "ECE",
+      "subject_descr": "Electrical and Computer Engin"
+    },
+    {
+      "subject_code": "EECS",
+      "subject_descr": "Elec Engin & Computer Sci"
+    },
+    {
+      "subject_code": "EER",
+      "subject_descr": "Engineering Education Research"
+    },
+    {
+      "subject_code": "ENGR",
+      "subject_descr": "Engineering"
+    },
+    {
+      "subject_code": "ENSCEN",
+      "subject_descr": "Environmental Sciences & Engin"
+    },
+    {
+      "subject_code": "ENTR",
+      "subject_descr": "Entrepreneurship"
+    },
+    {
+      "subject_code": "ESENG",
+      "subject_descr": "Energy Systems Engineering"
+    },
+    {
+      "subject_code": "IOE",
+      "subject_descr": "Industrial & Operations Engin"
+    },
+    {
+      "subject_code": "ISD",
+      "subject_descr": "Integrative Systems & Design"
+    },
+    {
+      "subject_code": "MATSCIE",
+      "subject_descr": "Materials Science Engineering"
+    },
+    {
+      "subject_code": "MECHENG",
+      "subject_descr": "Mechanical Engineering"
+    },
+    {
+      "subject_code": "MFG",
+      "subject_descr": "Manufacturing"
+    },
+    {
+      "subject_code": "NAVARCH",
+      "subject_descr": "Naval Arch & Marine Engin"
+    },
+    {
+      "subject_code": "NERS",
+      "subject_descr": "Nuclear Engin & Radiolog Sci"
+    },
+    {
+      "subject_code": "RAV",
+      "subject_descr": "Robotics & Auton Vehicle Engin"
+    },
+    {
+      "subject_code": "ROB",
+      "subject_descr": "Robotics"
+    },
+    {
+      "subject_code": "SPACE",
+      "subject_descr": "Space Science & Engineering"
+    },
+    {
+      "subject_code": "TCHNCLCM",
+      "subject_descr": "Technical Communication"
+    },
+    {
+      "subject_code": "UARTS",
+      "subject_descr": "University Arts"
+    }
+  ],
+  "2620:INF": [
+    {
+      "subject_code": "SI",
+      "subject_descr": "Information"
+    },
+    {
+      "subject_code": "SIABRD",
+      "subject_descr": "Sch of Inform Study Abroad"
+    },
+    {
+      "subject_code": "SIADS",
+      "subject_descr": "SI Applied Data Science"
+    }
+  ],
+  "2620:IPP": [
+    {
+      "subject_code": "PUBPOL",
+      "subject_descr": "Public Policy"
+    }
+  ],
+  "2620:ISR": [
+    {
+      "subject_code": "SURVMETH",
+      "subject_descr": "Survey Methodology"
+    }
+  ],
+  "2620:KIN": [
+    {
+      "subject_code": "AES",
+      "subject_descr": "Applied Exercise Science"
+    },
+    {
+      "subject_code": "AT",
+      "subject_descr": "Athletic Training"
+    },
+    {
+      "subject_code": "KINESLGY",
+      "subject_descr": "Kinesiology"
+    },
+    {
+      "subject_code": "KINSTUDY",
+      "subject_descr": "Kinesiology Studies"
+    },
+    {
+      "subject_code": "MOVESCI",
+      "subject_descr": "Movement Science"
+    },
+    {
+      "subject_code": "PHYSED",
+      "subject_descr": "Physical Education"
+    },
+    {
+      "subject_code": "SM",
+      "subject_descr": "Sport Management"
+    }
+  ],
+  "2620:LAW": [
+    {
+      "subject_code": "LAW",
+      "subject_descr": "Law"
+    }
+  ],
+  "2620:LSA": [
+    {
+      "subject_code": "AAS",
+      "subject_descr": "Afroamerican & African Studies"
+    },
+    {
+      "subject_code": "ALA",
+      "subject_descr": "Applied Liberal Arts"
+    },
+    {
+      "subject_code": "AMAS",
+      "subject_descr": "Arab & Muslim American Studies"
+    },
+    {
+      "subject_code": "AMCULT",
+      "subject_descr": "American Culture"
+    },
+    {
+      "subject_code": "ANTHRARC",
+      "subject_descr": "Anthropological Archaeology"
+    },
+    {
+      "subject_code": "ANTHRBIO",
+      "subject_descr": "Anthropology,Biological"
+    },
+    {
+      "subject_code": "ANTHRCUL",
+      "subject_descr": "Anthropology,Cultural"
+    },
+    {
+      "subject_code": "APPPHYS",
+      "subject_descr": "Applied Physics"
+    },
+    {
+      "subject_code": "ARABIC",
+      "subject_descr": "Arabic Language"
+    },
+    {
+      "subject_code": "ARCHAM",
+      "subject_descr": "Arch: Ancient Mediterranean"
+    },
+    {
+      "subject_code": "ARMENIAN",
+      "subject_descr": "Armenian Language"
+    },
+    {
+      "subject_code": "ASIAN",
+      "subject_descr": "Asian Studies"
+    },
+    {
+      "subject_code": "ASIANLAN",
+      "subject_descr": "Asian Languages"
+    },
+    {
+      "subject_code": "ASIANPAM",
+      "subject_descr": "Asian/Pacific Island Amer Std"
+    },
+    {
+      "subject_code": "ASTRO",
+      "subject_descr": "Astronomy"
+    },
+    {
+      "subject_code": "BCS",
+      "subject_descr": "Bosnian/Croatian/Serbian"
+    },
+    {
+      "subject_code": "BIOLOGY",
+      "subject_descr": "Biology"
+    },
+    {
+      "subject_code": "BIOPHYS",
+      "subject_descr": "Biophysics"
+    },
+    {
+      "subject_code": "BUDDHST",
+      "subject_descr": "Buddhist Studies"
+    },
+    {
+      "subject_code": "CATALAN",
+      "subject_descr": "Catalan"
+    },
+    {
+      "subject_code": "CCS",
+      "subject_descr": "Chinese Studies"
+    },
+    {
+      "subject_code": "CHEM",
+      "subject_descr": "Chemistry"
+    },
+    {
+      "subject_code": "CJS",
+      "subject_descr": "Japanese Studies"
+    },
+    {
+      "subject_code": "CLCIV",
+      "subject_descr": "Classical Civilization"
+    },
+    {
+      "subject_code": "CLLING",
+      "subject_descr": "Classical Linguistics"
+    },
+    {
+      "subject_code": "CMPLXSYS",
+      "subject_descr": "Complex Systems"
+    },
+    {
+      "subject_code": "COGSCI",
+      "subject_descr": "Cognitive Science"
+    },
+    {
+      "subject_code": "COMM",
+      "subject_descr": "Communication Studies"
+    },
+    {
+      "subject_code": "COMPFOR",
+      "subject_descr": "Computation for Arts & Sci"
+    },
+    {
+      "subject_code": "COMPLIT",
+      "subject_descr": "Comparative Literature"
+    },
+    {
+      "subject_code": "CSP",
+      "subject_descr": "Comprehensive Studies Program"
+    },
+    {
+      "subject_code": "CZECH",
+      "subject_descr": "Czech"
+    },
+    {
+      "subject_code": "DATASCI",
+      "subject_descr": "Data Science"
+    },
+    {
+      "subject_code": "DIGITAL",
+      "subject_descr": "Digital Studies"
+    },
+    {
+      "subject_code": "DUTCH",
+      "subject_descr": "Dutch"
+    },
+    {
+      "subject_code": "EARTH",
+      "subject_descr": "Earth & Environmental Sciences"
+    },
+    {
+      "subject_code": "ECON",
+      "subject_descr": "Economics"
+    },
+    {
+      "subject_code": "EEB",
+      "subject_descr": "Ecology & Evolutionary Biology"
+    },
+    {
+      "subject_code": "ELI",
+      "subject_descr": "English Language Institute"
+    },
+    {
+      "subject_code": "ENGLISH",
+      "subject_descr": "English Lang & Literature"
+    },
+    {
+      "subject_code": "ENVIRON",
+      "subject_descr": "Environment"
+    },
+    {
+      "subject_code": "FRENCH",
+      "subject_descr": "French"
+    },
+    {
+      "subject_code": "FTVM",
+      "subject_descr": "Film, Television, and Media"
+    },
+    {
+      "subject_code": "GEOG",
+      "subject_descr": "Geography"
+    },
+    {
+      "subject_code": "GERMAN",
+      "subject_descr": "German"
+    },
+    {
+      "subject_code": "GREEK",
+      "subject_descr": "Greek"
+    },
+    {
+      "subject_code": "GREEKMOD",
+      "subject_descr": "Modern Greek"
+    },
+    {
+      "subject_code": "HEBREW",
+      "subject_descr": "Hebrew Language"
+    },
+    {
+      "subject_code": "HISTART",
+      "subject_descr": "History of Art"
+    },
+    {
+      "subject_code": "HISTORY",
+      "subject_descr": "History"
+    },
+    {
+      "subject_code": "HONORS",
+      "subject_descr": "College Honors"
+    },
+    {
+      "subject_code": "INSTHUM",
+      "subject_descr": "Institute For The Humanities"
+    },
+    {
+      "subject_code": "INTLRGN",
+      "subject_descr": "International & Regional Sts"
+    },
+    {
+      "subject_code": "INTLSTD",
+      "subject_descr": "International Studies"
+    },
+    {
+      "subject_code": "ISLAM",
+      "subject_descr": "Islamic Studies"
+    },
+    {
+      "subject_code": "ITALIAN",
+      "subject_descr": "Italian"
+    },
+    {
+      "subject_code": "JUDAIC",
+      "subject_descr": "Judaic Studies"
+    },
+    {
+      "subject_code": "KRSTD",
+      "subject_descr": "Korean Studies"
+    },
+    {
+      "subject_code": "LACS",
+      "subject_descr": "Latin Amer & Caribbean Stu"
+    },
+    {
+      "subject_code": "LADINO",
+      "subject_descr": "Ladino"
+    },
+    {
+      "subject_code": "LATIN",
+      "subject_descr": "Latin"
+    },
+    {
+      "subject_code": "LATINOAM",
+      "subject_descr": "Latina/o American Studies"
+    },
+    {
+      "subject_code": "LING",
+      "subject_descr": "Linguistics"
+    },
+    {
+      "subject_code": "LSWA",
+      "subject_descr": "LSchol for Writing & the Arts"
+    },
+    {
+      "subject_code": "MACROMOL",
+      "subject_descr": "Macromolecular Science"
+    },
+    {
+      "subject_code": "MATH",
+      "subject_descr": "Mathematics"
+    },
+    {
+      "subject_code": "MCDB",
+      "subject_descr": "Molec, Cell & Develop Biology"
+    },
+    {
+      "subject_code": "MELANG",
+      "subject_descr": "Middle East Languages"
+    },
+    {
+      "subject_code": "MEMS",
+      "subject_descr": "Medieval & Early Modern Std"
+    },
+    {
+      "subject_code": "MENAS",
+      "subject_descr": "Middle Eastern & N African Stu"
+    },
+    {
+      "subject_code": "MIDEAST",
+      "subject_descr": "Middle East Studies"
+    },
+    {
+      "subject_code": "MUSEUMS",
+      "subject_descr": "Museums"
+    },
+    {
+      "subject_code": "MUSMETH",
+      "subject_descr": "Museum Methods"
+    },
+    {
+      "subject_code": "NATIVEAM",
+      "subject_descr": "Native American Studies"
+    },
+    {
+      "subject_code": "NEURO",
+      "subject_descr": "Undergrad Prog in Neuroscience"
+    },
+    {
+      "subject_code": "ORGSTUDY",
+      "subject_descr": "Organizational Studies"
+    },
+    {
+      "subject_code": "PERSIAN",
+      "subject_descr": "Persian Language"
+    },
+    {
+      "subject_code": "PHIL",
+      "subject_descr": "Philosophy"
+    },
+    {
+      "subject_code": "PHYSICS",
+      "subject_descr": "Physics"
+    },
+    {
+      "subject_code": "POLISH",
+      "subject_descr": "Polish"
+    },
+    {
+      "subject_code": "POLSCI",
+      "subject_descr": "Political Science"
+    },
+    {
+      "subject_code": "PORTUG",
+      "subject_descr": "Portuguese"
+    },
+    {
+      "subject_code": "PPE",
+      "subject_descr": "Philos, Politics & Economics"
+    },
+    {
+      "subject_code": "PSYCH",
+      "subject_descr": "Psychology"
+    },
+    {
+      "subject_code": "QMSS",
+      "subject_descr": "Quant Methods in the Soc Scis"
+    },
+    {
+      "subject_code": "REEES",
+      "subject_descr": "Russian, E Europe & Euras Stu"
+    },
+    {
+      "subject_code": "RELIGION",
+      "subject_descr": "Religion"
+    },
+    {
+      "subject_code": "ROMLANG",
+      "subject_descr": "Romance Languages&Literatures"
+    },
+    {
+      "subject_code": "ROMLING",
+      "subject_descr": "Romance Linguistics"
+    },
+    {
+      "subject_code": "RUSSIAN",
+      "subject_descr": "Russian"
+    },
+    {
+      "subject_code": "SAS",
+      "subject_descr": "South Asian Studies"
+    },
+    {
+      "subject_code": "SCAND",
+      "subject_descr": "Scandinavian"
+    },
+    {
+      "subject_code": "SEAS",
+      "subject_descr": "Southeast Asian Studies"
+    },
+    {
+      "subject_code": "SLAVIC",
+      "subject_descr": "Slavic"
+    },
+    {
+      "subject_code": "SOC",
+      "subject_descr": "Sociology"
+    },
+    {
+      "subject_code": "SPANISH",
+      "subject_descr": "Spanish"
+    },
+    {
+      "subject_code": "STATS",
+      "subject_descr": "Statistics"
+    },
+    {
+      "subject_code": "STDABRD",
+      "subject_descr": "Study Abroad"
+    },
+    {
+      "subject_code": "STS",
+      "subject_descr": "Science, Tech, and Society"
+    },
+    {
+      "subject_code": "TCS",
+      "subject_descr": "Transcultural Studies"
+    },
+    {
+      "subject_code": "TURKISH",
+      "subject_descr": "Turkish Language"
+    },
+    {
+      "subject_code": "UC",
+      "subject_descr": "University Courses"
+    },
+    {
+      "subject_code": "UKR",
+      "subject_descr": "Ukrainian"
+    },
+    {
+      "subject_code": "WGS",
+      "subject_descr": "Women's and Gender Studies"
+    },
+    {
+      "subject_code": "WRITING",
+      "subject_descr": "Sweetland Center for Writing"
+    },
+    {
+      "subject_code": "YIDDISH",
+      "subject_descr": "Yiddish"
+    }
+  ],
+  "2620:MED": [
+    {
+      "subject_code": "ANATOMY",
+      "subject_descr": "Anatomy"
+    },
+    {
+      "subject_code": "ANESTH",
+      "subject_descr": "Anesthesia"
+    },
+    {
+      "subject_code": "BIOINF",
+      "subject_descr": "Bioinformatics"
+    },
+    {
+      "subject_code": "BIOLCHEM",
+      "subject_descr": "Biological Chemistry"
+    },
+    {
+      "subject_code": "CANCBIO",
+      "subject_descr": "Cancer Biology"
+    },
+    {
+      "subject_code": "CDB",
+      "subject_descr": "Cell and Developmental Biology"
+    },
+    {
+      "subject_code": "CMBIOL",
+      "subject_descr": "Cellular And Molecular Biology"
+    },
+    {
+      "subject_code": "DERM",
+      "subject_descr": "Dermatology"
+    },
+    {
+      "subject_code": "EMERGMED",
+      "subject_descr": "Emergency Medicine"
+    },
+    {
+      "subject_code": "FAMMED",
+      "subject_descr": "Family Medicine"
+    },
+    {
+      "subject_code": "HHCR",
+      "subject_descr": "Health & Health Care Research"
+    },
+    {
+      "subject_code": "HUMGEN",
+      "subject_descr": "Human Genetics"
+    },
+    {
+      "subject_code": "IHS",
+      "subject_descr": "Immunology, Health and Society"
+    },
+    {
+      "subject_code": "IMMUNO",
+      "subject_descr": "Immunology"
+    },
+    {
+      "subject_code": "INFLXMED",
+      "subject_descr": "Inteflex Medical School"
+    },
+    {
+      "subject_code": "INTMED",
+      "subject_descr": "Internal Medicine"
+    },
+    {
+      "subject_code": "LHS",
+      "subject_descr": "Learning Health Sciences"
+    },
+    {
+      "subject_code": "MEDADM",
+      "subject_descr": "Medical School Administration"
+    },
+    {
+      "subject_code": "MEDEDUC",
+      "subject_descr": "Medical Education"
+    },
+    {
+      "subject_code": "MEDPREP",
+      "subject_descr": "Postbac Premed Program"
+    },
+    {
+      "subject_code": "MICRBIOL",
+      "subject_descr": "Microbiology"
+    },
+    {
+      "subject_code": "NEUROL",
+      "subject_descr": "Neurology"
+    },
+    {
+      "subject_code": "NEUROSCI",
+      "subject_descr": "Neuroscience"
+    },
+    {
+      "subject_code": "NEUSURG",
+      "subject_descr": "Neurosurgery"
+    },
+    {
+      "subject_code": "OBSTGYN",
+      "subject_descr": "Obstetrics and Gynecology"
+    },
+    {
+      "subject_code": "OPHTH",
+      "subject_descr": "Ophthalmology"
+    },
+    {
+      "subject_code": "ORTHSURG",
+      "subject_descr": "Orthopaedic Surgery"
+    },
+    {
+      "subject_code": "OTO",
+      "subject_descr": "Otorhinolaryngology"
+    },
+    {
+      "subject_code": "PATH",
+      "subject_descr": "Pathology"
+    },
+    {
+      "subject_code": "PEDIAT",
+      "subject_descr": "Pediatrics"
+    },
+    {
+      "subject_code": "PHRMACOL",
+      "subject_descr": "Pharmacology"
+    },
+    {
+      "subject_code": "PHYSIOL",
+      "subject_descr": "Physiology"
+    },
+    {
+      "subject_code": "PIBS",
+      "subject_descr": "Biomedical Sciences"
+    },
+    {
+      "subject_code": "PMR",
+      "subject_descr": "Physical Medicine & Rehab"
+    },
+    {
+      "subject_code": "PSYCHIAT",
+      "subject_descr": "Psychiatry"
+    },
+    {
+      "subject_code": "RADIOL",
+      "subject_descr": "Radiology"
+    },
+    {
+      "subject_code": "RADONCO",
+      "subject_descr": "Radiation Oncology"
+    },
+    {
+      "subject_code": "SURGERY",
+      "subject_descr": "Surgery"
+    },
+    {
+      "subject_code": "UROLOGY",
+      "subject_descr": "Urology"
+    }
+  ],
+  "2620:MUS": [
+    {
+      "subject_code": "ARTSADMN",
+      "subject_descr": "Arts Administration"
+    },
+    {
+      "subject_code": "BARCELLO",
+      "subject_descr": "Baroque Cello"
+    },
+    {
+      "subject_code": "BARFLUTE",
+      "subject_descr": "Baroque Flute"
+    },
+    {
+      "subject_code": "BASSOON",
+      "subject_descr": "Bassoon"
+    },
+    {
+      "subject_code": "CARILLON",
+      "subject_descr": "Carillon"
+    },
+    {
+      "subject_code": "CELLO",
+      "subject_descr": "Cello"
+    },
+    {
+      "subject_code": "CHAMBER",
+      "subject_descr": "Chamber Music"
+    },
+    {
+      "subject_code": "CLARINET",
+      "subject_descr": "Clarinet"
+    },
+    {
+      "subject_code": "COMP",
+      "subject_descr": "Composition"
+    },
+    {
+      "subject_code": "CONDUCT",
+      "subject_descr": "Conducting"
+    },
+    {
+      "subject_code": "DANCE",
+      "subject_descr": "Dance"
+    },
+    {
+      "subject_code": "DBLBASS",
+      "subject_descr": "Double Bass"
+    },
+    {
+      "subject_code": "EARLYMUS",
+      "subject_descr": "Early Music"
+    },
+    {
+      "subject_code": "ENS",
+      "subject_descr": "Ensemble"
+    },
+    {
+      "subject_code": "EUPHBARI",
+      "subject_descr": "Euphonium-Baritone"
+    },
+    {
+      "subject_code": "FLUTE",
+      "subject_descr": "Flute"
+    },
+    {
+      "subject_code": "FPIANO",
+      "subject_descr": "Fortepiano"
+    },
+    {
+      "subject_code": "FRENHORN",
+      "subject_descr": "French Horn"
+    },
+    {
+      "subject_code": "GUITAR",
+      "subject_descr": "Guitar"
+    },
+    {
+      "subject_code": "HARP",
+      "subject_descr": "Harp"
+    },
+    {
+      "subject_code": "HARPSCH",
+      "subject_descr": "Harpsichord"
+    },
+    {
+      "subject_code": "JAZZ",
+      "subject_descr": "Jazz & Improvisational Studies"
+    },
+    {
+      "subject_code": "MUSED",
+      "subject_descr": "Music Education"
+    },
+    {
+      "subject_code": "MUSIC",
+      "subject_descr": "Music"
+    },
+    {
+      "subject_code": "MUSICOL",
+      "subject_descr": "Musicology"
+    },
+    {
+      "subject_code": "MUSPERF",
+      "subject_descr": "Music Performance"
+    },
+    {
+      "subject_code": "MUSTHTRE",
+      "subject_descr": "Musical Theatre"
+    },
+    {
+      "subject_code": "OBOE",
+      "subject_descr": "Oboe"
+    },
+    {
+      "subject_code": "OPERA",
+      "subject_descr": "Opera"
+    },
+    {
+      "subject_code": "ORGAN",
+      "subject_descr": "Organ"
+    },
+    {
+      "subject_code": "ORGANLIT",
+      "subject_descr": "Organ Literature"
+    },
+    {
+      "subject_code": "PAT",
+      "subject_descr": "Performing Arts & Technology"
+    },
+    {
+      "subject_code": "PERCUSS",
+      "subject_descr": "Percussion"
+    },
+    {
+      "subject_code": "PIANO",
+      "subject_descr": "Piano"
+    },
+    {
+      "subject_code": "PIANOLP",
+      "subject_descr": "Piano Literature and Pedagogy"
+    },
+    {
+      "subject_code": "SAX",
+      "subject_descr": "Saxophone"
+    },
+    {
+      "subject_code": "STDEXCH",
+      "subject_descr": "Study Exchange"
+    },
+    {
+      "subject_code": "THEORY",
+      "subject_descr": "Theory"
+    },
+    {
+      "subject_code": "THTREMUS",
+      "subject_descr": "Theatre & Drama"
+    },
+    {
+      "subject_code": "TROMBONE",
+      "subject_descr": "Trombone"
+    },
+    {
+      "subject_code": "VIOLA",
+      "subject_descr": "Viola"
+    },
+    {
+      "subject_code": "VIOLIN",
+      "subject_descr": "Violin"
+    },
+    {
+      "subject_code": "VOICE",
+      "subject_descr": "Voice"
+    },
+    {
+      "subject_code": "VOICELIT",
+      "subject_descr": "Voice Literature"
+    },
+    {
+      "subject_code": "WELLNESS",
+      "subject_descr": "Wellness for Performing Arts"
+    }
+  ],
+  "2620:NUR": [
+    {
+      "subject_code": "HS",
+      "subject_descr": "Health Sciences"
+    },
+    {
+      "subject_code": "NURS",
+      "subject_descr": "Nursing"
+    },
+    {
+      "subject_code": "PNE",
+      "subject_descr": "Professional Nursing Education"
+    }
+  ],
+  "2620:OEP": [
+    {
+      "subject_code": "AERO",
+      "subject_descr": "Air Force Officer Education"
+    },
+    {
+      "subject_code": "JOUR",
+      "subject_descr": "Journalism Research"
+    },
+    {
+      "subject_code": "MILSCI",
+      "subject_descr": "Military Science"
+    },
+    {
+      "subject_code": "NAVSCI",
+      "subject_descr": "Naval Science"
+    }
+  ],
+  "2620:PH": [
+    {
+      "subject_code": "BIOSTAT",
+      "subject_descr": "Biostatistics"
+    },
+    {
+      "subject_code": "EHS",
+      "subject_descr": "Environmental Health Sciences"
+    },
+    {
+      "subject_code": "EPID",
+      "subject_descr": "Epidemiology"
+    },
+    {
+      "subject_code": "HBEHED",
+      "subject_descr": "Health Behavior & Health Educ"
+    },
+    {
+      "subject_code": "HBHEQ",
+      "subject_descr": "Health Behavior &Health Equity"
+    },
+    {
+      "subject_code": "HMP",
+      "subject_descr": "Health Management And Policy"
+    },
+    {
+      "subject_code": "NUTR",
+      "subject_descr": "Nutritional Sciences"
+    },
+    {
+      "subject_code": "PUBHLTH",
+      "subject_descr": "Public Health"
+    }
+  ],
+  "2620:PHR": [
+    {
+      "subject_code": "CPTS",
+      "subject_descr": "Clinical Pharm Translational S"
+    },
+    {
+      "subject_code": "INTPHARM",
+      "subject_descr": "Integrated Pharmaceutical Sci"
+    },
+    {
+      "subject_code": "MEDCHEM",
+      "subject_descr": "Medicinal Chemistry"
+    },
+    {
+      "subject_code": "PHARMACY",
+      "subject_descr": "Pharmacy"
+    },
+    {
+      "subject_code": "PHARMSCI",
+      "subject_descr": "Pharmaceutical Sciences"
+    }
+  ],
+  "2620:RAC": [
+    {
+      "subject_code": "CHEMBIO",
+      "subject_descr": "Chemical Biology"
+    },
+    {
+      "subject_code": "MSP",
+      "subject_descr": "Museum Studies"
+    },
+    {
+      "subject_code": "RACKHAM",
+      "subject_descr": "Rackham Graduate School"
+    }
+  ],
+  "2620:RC": [
+    {
+      "subject_code": "RCARTS",
+      "subject_descr": "Visual Arts"
+    },
+    {
+      "subject_code": "RCASL",
+      "subject_descr": "American Sign Language"
+    },
+    {
+      "subject_code": "RCCORE",
+      "subject_descr": "Core Courses"
+    },
+    {
+      "subject_code": "RCCWLIT",
+      "subject_descr": "Creative Writing and Lit"
+    },
+    {
+      "subject_code": "RCDRAMA",
+      "subject_descr": "Drama"
+    },
+    {
+      "subject_code": "RCHUMS",
+      "subject_descr": "Humanities"
+    },
+    {
+      "subject_code": "RCIDIV",
+      "subject_descr": "Interdivisional"
+    },
+    {
+      "subject_code": "RCLANG",
+      "subject_descr": "Languages"
+    },
+    {
+      "subject_code": "RCMUSIC",
+      "subject_descr": "Music"
+    },
+    {
+      "subject_code": "RCNSCI",
+      "subject_descr": "Natural Sciences"
+    },
+    {
+      "subject_code": "RCSID",
+      "subject_descr": "Semester in Detroit"
+    },
+    {
+      "subject_code": "RCSSCI",
+      "subject_descr": "Social Sciences"
+    },
+    {
+      "subject_code": "RCSTP",
+      "subject_descr": "Social Theory and Practice"
+    }
+  ],
+  "2620:SW": [
+    {
+      "subject_code": "SIL",
+      "subject_descr": "Social Impact Leadership"
+    },
+    {
+      "subject_code": "SW",
+      "subject_descr": "Social Work"
+    }
+  ]
+}
