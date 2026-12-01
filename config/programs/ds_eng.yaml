@@ -1,0 +1,199 @@
+program:
+  key: "ds_eng"
+  name: "B.S.E. Data Science (CoE)"
+  school: "College of Engineering"
+  institution: "University of Michigan"
+  total_credits: 128
+  capstone_badge: "★ MDE"
+
+categories:
+  coe_core:
+    label: "College of Engineering Core"
+    style_class: "coeCore"
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 214
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+
+  ds_core:
+    label: "Data Science Program Core"
+    style_class: "ceCore"
+    courses:
+      - EECS 203
+      - EECS 280
+      - EECS 281
+      - DATASCI 306
+      - STATS 412
+      - DATASCI 413
+      - STATS 413
+      - TCHNCLCM 300
+
+  ds_core_electives:
+    label: "ML & Data Management Core Choices"
+    style_class: "coreElective"
+    courses:
+      - EECS 445
+      - DATASCI 415
+      - STATS 415
+      - EECS 484
+      - EECS 485
+
+  ds_advanced:
+    label: "Advanced Technical Electives"
+    style_class: "upperCe"
+    required_credits: 12
+    courses:
+      - DATASCI 315
+      - DATASCI 406
+      - STATS 426
+      - EECS 476
+      - EECS 492
+
+  senior_design:
+    label: "Data Science Capstone (MDE) + EECS 496 + TC 497"
+    style_class: "mde"
+    required_courses: 1
+    courses:
+      - DATASCI 485
+      - EECS 496
+      - TCHNCLCM 497
+
+requirement_rules:
+  - id: "ds_eng_coe_core"
+    label: "College of Engineering Core"
+    kind: "required_all"
+    min_grade: "C"
+    note: "Strictly required for CoE Core. MATH 214 may be substituted by MATH 217 or ROB 101; ENGR 101 by ENGR 151/EECS 183."
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 214
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+
+  - id: "ds_eng_core_req"
+    label: "Data Science Core (Required)"
+    kind: "required_all"
+    min_grade: "C"
+    note: "Strictly required B.S.E. Data Science core (C or better)."
+    courses:
+      - EECS 203
+      - EECS 280
+      - EECS 281
+      - DATASCI 306
+      - STATS 412
+      - TCHNCLCM 300
+
+  - id: "ds_eng_regression"
+    label: "Applied Regression Analysis (Choose 1)"
+    kind: "choose_n"
+    required_count: 1
+    min_grade: "C"
+    note: "Choose DATASCI 413 or STATS 413 (cross-listed equivalents)."
+    courses:
+      - DATASCI 413
+      - STATS 413
+
+  - id: "ds_eng_ml"
+    label: "Machine Learning / Data Mining (Choose 1)"
+    kind: "choose_n"
+    required_count: 1
+    min_grade: "C"
+    note: "Choose EECS 445 or DATASCI/STATS 415."
+    rollover_note: "Taking both rolls the second into Advanced Technical Electives."
+    courses:
+      - EECS 445
+      - DATASCI 415
+      - STATS 415
+
+  - id: "ds_eng_databases"
+    label: "Data Management / Databases (Choose 1)"
+    kind: "choose_n"
+    required_count: 1
+    min_grade: "C"
+    note: "Choose EECS 484 (Database Management Systems) or EECS 485 (Web Systems)."
+    rollover_note: "Taking both rolls the second into Advanced Technical Electives."
+    courses:
+      - EECS 484
+      - EECS 485
+
+  - id: "ds_eng_adv_electives"
+    label: "Advanced Technical Electives (12 cr)"
+    kind: "min_credits"
+    required_credits: 12
+    min_grade: "C"
+    note: "At least 12 credits of approved Advanced Technical Electives across CSE & Statistics."
+    courses:
+      - DATASCI 315
+      - DATASCI 406
+      - STATS 426
+      - EECS 476
+      - EECS 492
+
+  - id: "ds_eng_capstone"
+    label: "Data Science Capstone (MDE)"
+    kind: "capstone"
+    required_count: 1
+    required_credits: 4
+    min_grade: "C"
+    concurrent_with:
+      - EECS 496
+      - TCHNCLCM 497
+    note: "DATASCI 485 capstone paired with EECS 496 and TCHNCLCM 497."
+    courses:
+      - DATASCI 485
+
+  - id: "ds_eng_senior_companions"
+    label: "Senior Design Companions (EECS 496 + TC 497)"
+    kind: "required_all"
+    required_credits: 4
+    min_grade: "C"
+    concurrent_with:
+      - DATASCI 485
+    note: "Strictly required professionalism & advanced technical communication companions."
+    courses:
+      - EECS 496
+      - TCHNCLCM 497
+
+mde_courses:
+  - DATASCI 485
+
+tracks:
+  ml_ai:
+    label: "Machine Learning & AI Track"
+    courses: [EECS 281, DATASCI 315, EECS 445, DATASCI 415, EECS 492, DATASCI 485, EECS 496, TCHNCLCM 497]
+    course_notes:
+      EECS 445: "Introduction to Machine Learning (ML core)"
+      DATASCI 315: "Statistics and Artificial Intelligence"
+      DATASCI 485: "Data Science Capstone (MDE)"
+  data_systems:
+    label: "Data Engineering & Systems Track"
+    courses: [EECS 281, DATASCI 306, EECS 476, EECS 484, EECS 485, DATASCI 485, EECS 496, TCHNCLCM 497]
+    course_notes:
+      EECS 484: "Database Management Systems (data management core)"
+      EECS 485: "Web Systems (data management core / elective)"
+      EECS 476: "Data Mining"
+  statistical_modeling:
+    label: "Statistical Theory & Computational Modeling Track"
+    courses: [EECS 281, DATASCI 306, STATS 412, DATASCI 413, DATASCI 406, STATS 426, DATASCI 485, EECS 496, TCHNCLCM 497]
+    course_notes:
+      DATASCI 406: "Computational Methods in Statistics and Data Science"
+      STATS 426: "Introduction to Theoretical Statistics"

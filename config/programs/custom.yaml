@@ -1,0 +1,12 @@
+program:
+  key: "custom"
+  name: "Custom / Browse All 9,377 Courses"
+  school: "All UMich Schools (23)"
+  institution: "University of Michigan"
+  total_credits: 120
+  capstone_badge: "★ Capstone"
+
+categories: {}
+requirement_rules: []
+mde_courses: []
+tracks: {}

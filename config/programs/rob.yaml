@@ -1,0 +1,187 @@
+program:
+  key: "rob"
+  name: "B.S.E. Robotics"
+  school: "College of Engineering"
+  institution: "University of Michigan"
+  total_credits: 128
+  capstone_badge: "★ MDE"
+
+categories:
+  coe_core:
+    label: "College of Engineering Core"
+    style_class: "coeCore"
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - ROB 101
+      - ROB 102
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+
+  rob_core:
+    label: "Robotics Program Core"
+    style_class: "ceCore"
+    courses:
+      - ROB 204
+      - ROB 215
+      - TCHNCLCM 350
+
+  rob_core_pool:
+    label: "300-Level Robotics Core (Choose 3+ of 6)"
+    style_class: "coreElective"
+    required_courses: 3
+    courses:
+      - ROB 310
+      - ROB 311
+      - ROB 314
+      - ROB 320
+      - ROB 330
+      - ROB 340
+
+  rob_electives:
+    label: "Upper-Level Robotics & Technical Electives"
+    style_class: "upperCe"
+    required_credits: 12
+    courses:
+      - ROB 380
+      - ROB 415
+      - ROB 416
+      - ROB 422
+      - ROB 429
+      - ROB 430
+      - ROB 435
+      - ROB 440
+      - ROB 461
+      - ROB 464
+      - ROB 472
+      - ROB 474
+      - EECS 280
+      - EECS 281
+      - EECS 442
+      - EECS 467
+
+  senior_design:
+    label: "Robotics Capstone (MDE)"
+    style_class: "mde"
+    required_courses: 1
+    courses:
+      - ROB 450
+
+requirement_rules:
+  - id: "rob_coe_core"
+    label: "College of Engineering Core (with ROB 101 & ROB 102)"
+    kind: "required_all"
+    min_grade: "C"
+    note: "Required CoE core using ROB 101 (Computational Linear Algebra) and ROB 102 (Intro to Algorithms & Programming)."
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - ROB 101
+      - ROB 102
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+
+  - id: "rob_core_req"
+    label: "Robotics Core (Required)"
+    kind: "required_all"
+    min_grade: "C"
+    note: "Strictly required Robotics foundations (ROB 204, ROB 215, and TCHNCLCM 350)."
+    courses:
+      - ROB 204
+      - ROB 215
+      - TCHNCLCM 350
+
+  - id: "rob_300_core"
+    label: "300-Level Robotics Core (Choose 3 of 6)"
+    kind: "choose_n"
+    required_count: 3
+    min_grade: "C"
+    note: "Choose at least 3 of the 300-level Robotics core pillars: Sensors (310), Hardware (311), Controls (314), ROS (320), SLAM/Nav (330), HRI (340)."
+    rollover_note: "Additional 300-level ROB core courses beyond 3 roll over into Robotics Technical Electives."
+    courses:
+      - ROB 310
+      - ROB 311
+      - ROB 314
+      - ROB 320
+      - ROB 330
+      - ROB 340
+
+  - id: "rob_tech_electives"
+    label: "Upper-Level Robotics Electives (12 cr)"
+    kind: "min_credits"
+    required_credits: 12
+    min_grade: "C"
+    note: "Upper-level Robotics, autonomous systems, perception, controls, and EECS cross-disciplinary electives."
+    courses:
+      - ROB 380
+      - ROB 415
+      - ROB 416
+      - ROB 422
+      - ROB 429
+      - ROB 430
+      - ROB 435
+      - ROB 440
+      - ROB 461
+      - ROB 464
+      - ROB 472
+      - ROB 474
+      - EECS 280
+      - EECS 281
+      - EECS 442
+      - EECS 467
+
+  - id: "rob_capstone"
+    label: "Robotics Capstone Design (MDE)"
+    kind: "capstone"
+    required_count: 1
+    required_credits: 4
+    min_grade: "C"
+    concurrent_with:
+      - TCHNCLCM 350
+    note: "Required Robotics Senior Capstone (ROB 450)."
+    courses:
+      - ROB 450
+
+mde_courses:
+  - ROB 450
+
+tracks:
+  autonomy_perception:
+    label: "Autonomy, Perception & Robot Learning Track"
+    courses: [ROB 204, ROB 320, ROB 330, ROB 380, ROB 422, ROB 429, ROB 430, ROB 450]
+    course_notes:
+      ROB 320: "Robot Operating Systems (300-level core pillar)"
+      ROB 330: "Localization, Mapping, and Navigation (300-level core pillar)"
+      ROB 429: "Robot Learning for Planning and Control"
+      ROB 430: "Deep Learning for Robot Perception and Manipulation"
+      ROB 450: "Robotics Capstone — MDE"
+  mechatronics_controls:
+    label: "Mechatronics, Hardware & Controls Track"
+    courses: [ROB 204, ROB 215, ROB 310, ROB 311, ROB 314, ROB 415, ROB 461, ROB 464, ROB 450]
+    course_notes:
+      ROB 310: "Robot Sensors and Signals (300-level core pillar)"
+      ROB 311: "How to Build Robots and Make Them Move (300-level core pillar)"
+      ROB 314: "Introduction to Robot Controls (300-level core pillar)"
+      ROB 415: "Robot Control"
+  hri_systems:
+    label: "Human-Robot Interaction & Field Robotics Track"
+    courses: [ROB 204, ROB 320, ROB 340, ROB 416, ROB 435, ROB 440, ROB 472, ROB 474, ROB 450]
+    course_notes:
+      ROB 340: "Human Evaluation of Robots (300-level core pillar)"
+      ROB 440: "Computational Human-Robot Interaction"
+      ROB 472: "Marine Robotics"
+      ROB 474: "Uncrewed Aerial Systems"

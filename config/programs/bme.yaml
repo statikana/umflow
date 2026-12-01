@@ -1,0 +1,180 @@
+program:
+  key: "bme"
+  name: "B.S.E. Biomedical Engineering"
+  school: "College of Engineering"
+  institution: "University of Michigan"
+  total_credits: 128
+  capstone_badge: "★ MDE"
+
+categories:
+  coe_core:
+    label: "College of Engineering & Science Core"
+    style_class: "coeCore"
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - CHEM 210
+      - CHEM 211
+      - BIOLOGY 172
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+      - MATSCIE 220
+
+  bme_core:
+    label: "BME Program Core"
+    style_class: "ceCore"
+    courses:
+      - BIOMEDE 211
+      - BIOMEDE 221
+      - BIOMEDE 231
+      - BIOMEDE 241
+      - BIOMEDE 350
+      - BIOMEDE 418
+      - BIOMEDE 419
+      - BIOMEDE 458
+
+  bme_electives:
+    label: "BME Depth & Technical Electives"
+    style_class: "upperCe"
+    required_credits: 15
+    courses:
+      - BIOMEDE 311
+      - BIOMEDE 321
+      - BIOMEDE 331
+      - BIOMEDE 332
+      - BIOMEDE 410
+      - BIOMEDE 417
+      - BIOMEDE 430
+      - BIOMEDE 442
+      - BIOMEDE 456
+      - BIOMEDE 474
+      - BIOMEDE 476
+      - BIOMEDE 479
+      - BIOMEDE 487
+
+  senior_design:
+    label: "Biomedical Engineering Capstone (MDE)"
+    style_class: "mde"
+    required_courses: 1
+    courses:
+      - BIOMEDE 450
+      - BIOMEDE 451
+      - BIOMEDE 452
+
+requirement_rules:
+  - id: "bme_coe_core"
+    label: "CoE, Chemistry, Biology & Materials Core"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Required foundational math, physics, organic chemistry, molecular biology (BIOLOGY 172), and MATSCIE 220/250."
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - CHEM 210
+      - CHEM 211
+      - BIOLOGY 172
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+      - MATSCIE 220
+
+  - id: "bme_core_req"
+    label: "BME Program Core (Required)"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Strictly required BME sophomore-to-senior core sequence including instrumentation (BIOMEDE 458)."
+    courses:
+      - BIOMEDE 211
+      - BIOMEDE 221
+      - BIOMEDE 231
+      - BIOMEDE 241
+      - BIOMEDE 350
+      - BIOMEDE 418
+      - BIOMEDE 419
+      - BIOMEDE 458
+
+  - id: "bme_depth_electives"
+    label: "BME Concentration / Technical Electives (15 cr)"
+    kind: "min_credits"
+    required_credits: 15
+    min_grade: "C-"
+    note: "Concentration depth and upper-level BME technical electives."
+    courses:
+      - BIOMEDE 311
+      - BIOMEDE 321
+      - BIOMEDE 331
+      - BIOMEDE 332
+      - BIOMEDE 410
+      - BIOMEDE 417
+      - BIOMEDE 430
+      - BIOMEDE 442
+      - BIOMEDE 456
+      - BIOMEDE 474
+      - BIOMEDE 476
+      - BIOMEDE 479
+      - BIOMEDE 487
+
+  - id: "bme_capstone"
+    label: "BME Senior Capstone Design (MDE)"
+    kind: "capstone"
+    required_count: 1
+    required_credits: 4
+    min_grade: "C-"
+    note: "Complete BIOMEDE 450 (1-term) or the 2-term sequence BIOMEDE 451 + BIOMEDE 452."
+    courses:
+      - BIOMEDE 450
+      - BIOMEDE 451
+      - BIOMEDE 452
+
+mde_courses:
+  - BIOMEDE 450
+  - BIOMEDE 451
+  - BIOMEDE 452
+
+tracks:
+  bioelectrical:
+    label: "Bioelectrical & Neural Engineering Track"
+    courses: [BIOMEDE 211, BIOMEDE 311, BIOMEDE 417, BIOMEDE 442, BIOMEDE 458, BIOMEDE 487, BIOMEDE 450]
+    course_notes:
+      BIOMEDE 311: "Biomedical Signals & Systems"
+      BIOMEDE 417: "Electrical Biophysics (neural interfaces & excitable tissues)"
+      BIOMEDE 458: "Biomedical Instrumentation & Design (required core)"
+      BIOMEDE 450: "Biomedical Design MDE Capstone"
+  biomechanics:
+    label: "Biomechanics & Rehabilitation Track"
+    courses: [BIOMEDE 231, BIOMEDE 331, BIOMEDE 332, BIOMEDE 430, BIOMEDE 456, BIOMEDE 476, BIOMEDE 450]
+    course_notes:
+      BIOMEDE 331: "Introduction to Biofluid Mechanics"
+      BIOMEDE 332: "Introduction to Biosolid Mechanics"
+      BIOMEDE 430: "Rehabilitation Engineering & Assistive Technology"
+      BIOMEDE 456: "Modeling in Biosolid Mechanics"
+  biomaterials:
+    label: "Biomaterials & Tissue Engineering Track"
+    courses: [BIOMEDE 221, BIOMEDE 321, BIOMEDE 410, BIOMEDE 418, BIOMEDE 474, BIOMEDE 479, BIOMEDE 450]
+    course_notes:
+      BIOMEDE 410: "Design & Applications of Biomaterials"
+      BIOMEDE 474: "Introduction to Tissue Engineering"
+      BIOMEDE 479: "Biotransport"
+  imaging_ai:
+    label: "Biomedical Imaging & AI Track"
+    courses: [BIOMEDE 241, BIOMEDE 311, BIOMEDE 442, BIOMEDE 458, BIOMEDE 487, BIOMEDE 450]
+    course_notes:
+      BIOMEDE 442: "Introduction to Biomedical Imaging"
+      BIOMEDE 487: "Artificial Intelligence in Biomedical Engineering"

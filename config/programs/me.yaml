@@ -1,0 +1,190 @@
+program:
+  key: "me"
+  name: "B.S.E. Mechanical Engineering"
+  school: "College of Engineering"
+  institution: "University of Michigan"
+  total_credits: 128
+  capstone_badge: "★ MDE"
+
+categories:
+  coe_core:
+    label: "College of Engineering Core"
+    style_class: "coeCore"
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+      - EECS 314
+
+  me_core:
+    label: "Mechanical Engineering Core (45 cr)"
+    style_class: "ceCore"
+    courses:
+      - MECHENG 211
+      - MECHENG 235
+      - MECHENG 240
+      - MECHENG 250
+      - MECHENG 320
+      - MECHENG 335
+      - MECHENG 350
+      - MECHENG 360
+      - MECHENG 382
+      - MECHENG 395
+      - MECHENG 495
+
+  me_electives:
+    label: "ME Technical & Specialization Electives (12 cr)"
+    style_class: "upperCe"
+    required_credits: 12
+    courses:
+      - MECHENG 305
+      - MECHENG 311
+      - MECHENG 336
+      - MECHENG 400
+      - MECHENG 406
+      - MECHENG 412
+      - MECHENG 420
+      - MECHENG 424
+      - MECHENG 432
+      - MECHENG 433
+      - MECHENG 440
+      - MECHENG 451
+      - MECHENG 452
+      - MECHENG 455
+      - MECHENG 458
+      - MECHENG 461
+      - MECHENG 476
+      - MECHENG 481
+      - MECHENG 482
+      - MECHENG 483
+      - MECHENG 489
+
+  senior_design:
+    label: "ME Senior Capstone Design (MDE)"
+    style_class: "mde"
+    required_courses: 1
+    courses:
+      - MECHENG 450
+
+requirement_rules:
+  - id: "me_coe_core"
+    label: "CoE Core + Circuits Requirement"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Required CoE core plus circuits (EECS 314 or EECS 215)."
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+      - EECS 314
+
+  - id: "me_core_req"
+    label: "Mechanical Engineering Core (Required)"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Strictly required Mechanical Engineering core across mechanics, thermal-fluids, dynamics/controls, design, and laboratories."
+    courses:
+      - MECHENG 211
+      - MECHENG 235
+      - MECHENG 240
+      - MECHENG 250
+      - MECHENG 320
+      - MECHENG 335
+      - MECHENG 350
+      - MECHENG 360
+      - MECHENG 382
+      - MECHENG 395
+      - MECHENG 495
+
+  - id: "me_tech_electives"
+    label: "ME Technical & Specialization Electives (12 cr)"
+    kind: "min_credits"
+    required_credits: 12
+    min_grade: "C-"
+    note: "9 credits of 400-level ME technical electives plus 3 credits of specialization electives."
+    courses:
+      - MECHENG 305
+      - MECHENG 311
+      - MECHENG 336
+      - MECHENG 400
+      - MECHENG 406
+      - MECHENG 412
+      - MECHENG 420
+      - MECHENG 424
+      - MECHENG 432
+      - MECHENG 433
+      - MECHENG 440
+      - MECHENG 451
+      - MECHENG 452
+      - MECHENG 455
+      - MECHENG 458
+      - MECHENG 461
+      - MECHENG 476
+      - MECHENG 481
+      - MECHENG 482
+      - MECHENG 483
+      - MECHENG 489
+
+  - id: "me_capstone"
+    label: "ME Design & Manufacturing III Capstone (MDE)"
+    kind: "capstone"
+    required_count: 1
+    required_credits: 4
+    min_grade: "C-"
+    note: "Required senior capstone design course (MECHENG 450)."
+    courses:
+      - MECHENG 450
+
+mde_courses:
+  - MECHENG 450
+
+tracks:
+  mechatronics_controls:
+    label: "Mechatronics, Controls & Dynamics Track"
+    courses: [MECHENG 240, MECHENG 350, MECHENG 360, MECHENG 395, MECHENG 440, MECHENG 461, MECHENG 495, MECHENG 450]
+    course_notes:
+      MECHENG 360: "Modeling, Analysis and Control of Dynamic Systems (core)"
+      MECHENG 440: "Intermediate Dynamics and Vibrations"
+      MECHENG 461: "Automatic Control"
+      MECHENG 450: "Design and Manufacturing III — MDE Capstone"
+  thermal_energy:
+    label: "Thermal-Fluids & Energy Systems Track"
+    courses: [MECHENG 235, MECHENG 320, MECHENG 335, MECHENG 336, MECHENG 420, MECHENG 432, MECHENG 433, MECHENG 450]
+    course_notes:
+      MECHENG 335: "Heat Transfer (core)"
+      MECHENG 420: "Fluid Mechanics II"
+      MECHENG 433: "Advanced Energy Solutions"
+  mechanics_design:
+    label: "Solid Mechanics, FEA & Product Design Track"
+    courses: [MECHENG 211, MECHENG 250, MECHENG 305, MECHENG 311, MECHENG 350, MECHENG 382, MECHENG 412, MECHENG 455, MECHENG 450]
+    course_notes:
+      MECHENG 305: "Introduction to Finite Elements in Mechanical Engineering"
+      MECHENG 412: "Advanced Strength of Materials"
+      MECHENG 455: "Analytical Product Design"
+  manufacturing_auto:
+    label: "Manufacturing & Automotive Track"
+    courses: [MECHENG 250, MECHENG 350, MECHENG 382, MECHENG 452, MECHENG 458, MECHENG 481, MECHENG 483, MECHENG 450]
+    course_notes:
+      MECHENG 458: "Automotive Engineering"
+      MECHENG 481: "Manufacturing Processes"
+      MECHENG 483: "Manufacturing System Design"

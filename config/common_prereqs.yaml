@@ -593,7 +593,49 @@ courses:
     enforced: "FIN 300 and MKT 300 and TO 313 and STRATEGY 390"
     advisory: ""
 
-  # --- Curated CoE overrides ---
+  # --- Curated CoE overrides & supporting science prereqs ---
+  CHE 230:
+    title: "Material and Energy Balances"
+    credits: "4"
+    description: "Material and energy balances for chemical, environmental, and biological processes; phase equilibria, first law of thermodynamics, and heats of reaction."
+    enforced: "ENGR 100 and (ENGR 101 or ENGR 151) and CHEM 130 and MATH 116"
+    advisory: ""
+  CHEM 210:
+    title: "Structure and Reactivity I"
+    credits: "4"
+    description: "Organic chemistry fundamentals: molecular structure, stereochemistry, reaction mechanisms, and functional group reactivity."
+    enforced: "CHEM 130"
+    advisory: ""
+  CHEM 211:
+    title: "Investigations in Chemistry"
+    credits: "1"
+    description: "Laboratory companion to CHEM 210 introducing organic synthesis, purification, and spectroscopic analysis."
+    enforced: "preceded or accompanied by CHEM 210"
+    advisory: ""
+  CHEM 215:
+    title: "Structure and Reactivity II"
+    credits: "3"
+    description: "Continuation of organic chemistry covering aromaticity, carbonyl reactions, pericyclic reactions, and bioorganic systems."
+    enforced: "CHEM 210"
+    advisory: ""
+  CHEM 216:
+    title: "Synthesis and Characterization of Organic Compounds"
+    credits: "2"
+    description: "Organic synthesis and spectroscopic characterization laboratory companion to CHEM 215."
+    enforced: "CHEM 211 and (preceded or accompanied by CHEM 215)"
+    advisory: ""
+  CHEM 260:
+    title: "Chemical Principles"
+    credits: "3"
+    description: "Physical chemistry foundations: quantum chemistry, thermodynamics, statistical mechanics, and kinetics."
+    enforced: "CHEM 210 and MATH 116 and PHYSICS 140"
+    advisory: ""
+  BIOLOGY 172:
+    title: "Introductory Biology: Molecular, Cellular, and Developmental"
+    credits: "4"
+    description: "Molecular biology, cell structure and metabolism, genetics, and developmental biology."
+    enforced: ""
+    advisory: "CHEM 130"
   EECS 400:
     title: "ECE Major Design Experience"
     credits: "2"

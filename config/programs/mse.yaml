@@ -1,0 +1,161 @@
+program:
+  key: "mse"
+  name: "B.S.E. Materials Science & Engineering"
+  school: "College of Engineering"
+  institution: "University of Michigan"
+  total_credits: 128
+  capstone_badge: "★ MDE"
+
+categories:
+  coe_core:
+    label: "College of Engineering Core"
+    style_class: "coeCore"
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+      - MECHENG 211
+
+  mse_core:
+    label: "Materials Science & Engineering Core"
+    style_class: "ceCore"
+    courses:
+      - MATSCIE 220
+      - MATSCIE 250
+      - MATSCIE 242
+      - MATSCIE 254
+      - MATSCIE 330
+      - MATSCIE 335
+      - MATSCIE 350
+      - MATSCIE 360
+      - MATSCIE 365
+      - MATSCIE 420
+
+  mse_electives:
+    label: "MSE Upper-Level Technical Electives"
+    style_class: "upperCe"
+    required_credits: 12
+    courses:
+      - MATSCIE 400
+      - MATSCIE 410
+      - MATSCIE 412
+      - MATSCIE 440
+      - MATSCIE 454
+      - MATSCIE 465
+      - MATSCIE 470
+
+  senior_design:
+    label: "MSE Senior Design Sequence (MDE)"
+    style_class: "mde"
+    required_courses: 2
+    courses:
+      - MATSCIE 481
+      - MATSCIE 482
+
+requirement_rules:
+  - id: "mse_coe_core"
+    label: "CoE Core + Solid Mechanics"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Required CoE core plus MECHENG 211 (Solid Mechanics)."
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+      - MECHENG 211
+
+  - id: "mse_intro_choice"
+    label: "Introductory Materials (Choose 1 of 2)"
+    kind: "choose_n"
+    required_count: 1
+    min_grade: "C-"
+    note: "Choose MATSCIE 220 or MATSCIE 250 (mutual credit exclusions)."
+    courses:
+      - MATSCIE 220
+      - MATSCIE 250
+
+  - id: "mse_core_req"
+    label: "MSE Program Core (Required)"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Strictly required MSE thermodynamics, kinetics, structure, labs, and mechanical behavior sequence."
+    courses:
+      - MATSCIE 242
+      - MATSCIE 254
+      - MATSCIE 330
+      - MATSCIE 335
+      - MATSCIE 350
+      - MATSCIE 360
+      - MATSCIE 365
+      - MATSCIE 420
+
+  - id: "mse_electives_pool"
+    label: "MSE Upper-Level Electives (12 cr)"
+    kind: "min_credits"
+    required_credits: 12
+    min_grade: "C-"
+    note: "400-level Materials Science & Engineering specialization electives."
+    courses:
+      - MATSCIE 400
+      - MATSCIE 410
+      - MATSCIE 412
+      - MATSCIE 440
+      - MATSCIE 454
+      - MATSCIE 465
+      - MATSCIE 470
+
+  - id: "mse_capstone"
+    label: "MSE Senior Capstone Design (MDE)"
+    kind: "capstone"
+    required_count: 2
+    required_credits: 6
+    min_grade: "C-"
+    note: "Required 2-semester senior design sequence: MATSCIE 481 + MATSCIE 482."
+    courses:
+      - MATSCIE 481
+      - MATSCIE 482
+
+mde_courses:
+  - MATSCIE 481
+  - MATSCIE 482
+
+tracks:
+  electronic_materials:
+    label: "Electronic, Magnetic & Optical Materials Track"
+    courses: [MATSCIE 242, MATSCIE 330, MATSCIE 350, MATSCIE 360, MATSCIE 400, MATSCIE 454, MATSCIE 465, MATSCIE 481, MATSCIE 482]
+    course_notes:
+      MATSCIE 400: "Electronic, Magnetic and Optical Materials"
+      MATSCIE 454: "Computational Approaches in MSE"
+      MATSCIE 465: "Structural and Chemical Characterization of Materials"
+  polymers_biomaterials:
+    label: "Polymers & Biomaterials Track"
+    courses: [MATSCIE 250, MATSCIE 330, MATSCIE 335, MATSCIE 350, MATSCIE 410, MATSCIE 412, MATSCIE 481, MATSCIE 482]
+    course_notes:
+      MATSCIE 410: "Design and Applications of Biomaterials"
+      MATSCIE 412: "Polymeric Materials"
+  structural_metallurgy:
+    label: "Metallurgy, Ceramics & Structural Materials Track"
+    courses: [MATSCIE 250, MATSCIE 330, MATSCIE 335, MATSCIE 350, MATSCIE 420, MATSCIE 440, MATSCIE 470, MATSCIE 481, MATSCIE 482]
+    course_notes:
+      MATSCIE 440: "Ceramic Materials"
+      MATSCIE 470: "Physical Metallurgy"

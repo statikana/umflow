@@ -1,0 +1,154 @@
+program:
+  key: "enve"
+  name: "B.S.E. Environmental Engineering"
+  school: "College of Engineering"
+  institution: "University of Michigan"
+  total_credits: 128
+  capstone_badge: "★ MDE"
+
+categories:
+  coe_core:
+    label: "College of Engineering & Science Core"
+    style_class: "coeCore"
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - CHEM 210
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+
+  enve_core:
+    label: "Environmental Engineering Core"
+    style_class: "ceCore"
+    courses:
+      - CEE 211
+      - CEE 230
+      - CEE 265
+      - CEE 303
+      - CEE 325
+      - CEE 365
+      - CEE 366
+      - CEE 373
+      - CEE 421
+      - CEE 465
+      - CEE 481
+      - CEE 482
+
+  enve_electives:
+    label: "Environmental Engineering Electives"
+    style_class: "upperCe"
+    required_credits: 9
+    courses:
+      - CEE 307
+      - CEE 428
+      - CEE 446
+      - CEE 471
+      - CLIMATE 463
+
+  senior_design:
+    label: "Environmental Design Capstone (MDE)"
+    style_class: "mde"
+    required_courses: 1
+    courses:
+      - CEE 402
+      - CEE 480
+
+requirement_rules:
+  - id: "enve_coe_core"
+    label: "CoE & Chemistry Core"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Required foundational CoE math, physics, and chemistry (including CHEM 210 or approved science option)."
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - CHEM 210
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+
+  - id: "enve_core_req"
+    label: "Environmental Engineering Core (Required)"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Core Environmental Engineering curriculum covering fluid mechanics, water chemistry, microbiology, hydrology, and process engineering."
+    courses:
+      - CEE 211
+      - CEE 230
+      - CEE 265
+      - CEE 303
+      - CEE 325
+      - CEE 365
+      - CEE 366
+      - CEE 373
+      - CEE 421
+      - CEE 465
+      - CEE 481
+      - CEE 482
+
+  - id: "enve_electives_pool"
+    label: "Environmental Technical Electives (9 cr)"
+    kind: "min_credits"
+    required_credits: 9
+    min_grade: "C-"
+    note: "Upper-level environmental, water, sustainability, and air quality technical electives."
+    courses:
+      - CEE 307
+      - CEE 428
+      - CEE 446
+      - CEE 471
+      - CLIMATE 463
+
+  - id: "enve_capstone"
+    label: "Environmental Engineering Capstone (MDE)"
+    kind: "capstone"
+    required_count: 1
+    required_credits: 4
+    min_grade: "C-"
+    note: "Senior Environmental Engineering capstone design (CEE 402 or CEE 480)."
+    courses:
+      - CEE 402
+      - CEE 480
+
+mde_courses:
+  - CEE 402
+  - CEE 480
+
+tracks:
+  water_resources:
+    label: "Water Resources & Hydrology Track"
+    courses: [CEE 325, CEE 365, CEE 421, CEE 428, CEE 446, CEE 481, CEE 402]
+    course_notes:
+      CEE 421: "Hydrology and Floodplain Hydraulics"
+      CEE 428: "Groundwater Hydrology"
+      CEE 481: "Aquatic Chemistry"
+  environmental_process:
+    label: "Water Treatment & Process Engineering Track"
+    courses: [CEE 230, CEE 365, CEE 366, CEE 465, CEE 481, CEE 482, CEE 480]
+    course_notes:
+      CEE 465: "Environmental Process Engineering"
+      CEE 482: "Environmental Microbiology"
+      CEE 480: "Design of Environmental Engineering Systems — MDE"
+  sustainable_systems:
+    label: "Sustainable Cities & Air Quality Track"
+    courses: [CEE 265, CEE 307, CEE 365, CEE 471, CLIMATE 463, CEE 402]
+    course_notes:
+      CEE 307: "Sustainable Cities"
+      CLIMATE 463: "Air Pollution Meteorology"

@@ -1,0 +1,170 @@
+program:
+  key: "aero"
+  name: "B.S.E. Aerospace Engineering"
+  school: "College of Engineering"
+  institution: "University of Michigan"
+  total_credits: 128
+  capstone_badge: "★ MDE"
+
+categories:
+  coe_core:
+    label: "College of Engineering Core"
+    style_class: "coeCore"
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+
+  aero_core:
+    label: "Aerospace Engineering Core"
+    style_class: "ceCore"
+    courses:
+      - AEROSP 201
+      - AEROSP 205
+      - AEROSP 215
+      - AEROSP 225
+      - AEROSP 305
+      - AEROSP 315
+      - AEROSP 325
+      - AEROSP 335
+      - AEROSP 341
+      - AEROSP 343
+      - AEROSP 350
+
+  aero_electives:
+    label: "Aerospace Technical Electives"
+    style_class: "upperCe"
+    required_credits: 12
+    courses:
+      - AEROSP 384
+      - AEROSP 388
+      - AEROSP 405
+      - AEROSP 416
+      - AEROSP 421
+      - AEROSP 423
+      - AEROSP 450
+      - AEROSP 470
+      - AEROSP 488
+
+  senior_design:
+    label: "Aerospace Capstone Design (MDE)"
+    style_class: "mde"
+    required_courses: 1
+    courses:
+      - AEROSP 481
+      - AEROSP 483
+
+requirement_rules:
+  - id: "aero_coe_core"
+    label: "College of Engineering Core"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Required foundational CoE math, physics, chemistry, and introductory engineering sequence."
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+
+  - id: "aero_core_req"
+    label: "Aerospace Core (Required)"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Strictly required Aerospace Science & Engineering core sequence."
+    courses:
+      - AEROSP 201
+      - AEROSP 205
+      - AEROSP 215
+      - AEROSP 225
+      - AEROSP 305
+      - AEROSP 315
+      - AEROSP 325
+      - AEROSP 335
+      - AEROSP 350
+
+  - id: "aero_dynamics_choice"
+    label: "Flight or Spacecraft Dynamics (Choose 1 of 2)"
+    kind: "choose_n"
+    required_count: 1
+    min_grade: "C-"
+    note: "Choose AEROSP 341 (Aircraft Dynamics) or AEROSP 343 (Spacecraft Dynamics); taking both counts the second as a technical elective."
+    rollover_note: "Taking both AEROSP 341 and AEROSP 343 rolls the second into Aerospace Technical Electives."
+    courses:
+      - AEROSP 341
+      - AEROSP 343
+
+  - id: "aero_tech_electives"
+    label: "Aerospace Technical Electives (12 cr)"
+    kind: "min_credits"
+    required_credits: 12
+    min_grade: "C-"
+    note: "Upper-level Aerospace and approved technical electives (12 credits)."
+    courses:
+      - AEROSP 384
+      - AEROSP 388
+      - AEROSP 405
+      - AEROSP 416
+      - AEROSP 421
+      - AEROSP 423
+      - AEROSP 450
+      - AEROSP 470
+      - AEROSP 488
+
+  - id: "aero_capstone"
+    label: "Aerospace Major Design Experience (Choose 1 of 2)"
+    kind: "capstone"
+    required_count: 1
+    required_credits: 4
+    min_grade: "C-"
+    note: "Choose AEROSP 481 (Aircraft Design) or AEROSP 483 (Space System Design) as senior capstone."
+    courses:
+      - AEROSP 481
+      - AEROSP 483
+
+mde_courses:
+  - AEROSP 481
+  - AEROSP 483
+
+tracks:
+  aircraft:
+    label: "Aircraft & Aerodynamics Track"
+    courses: [AEROSP 305, AEROSP 315, AEROSP 325, AEROSP 335, AEROSP 341, AEROSP 421, AEROSP 470, AEROSP 481]
+    course_notes:
+      AEROSP 341: "Aircraft Dynamics (satisfies Aero Dynamics core choice)"
+      AEROSP 421: "Engineering Aerodynamics (upper-level Aero elective)"
+      AEROSP 470: "Control of Aerospace Vehicles (flight control elective)"
+      AEROSP 481: "Aircraft Design — Aerospace MDE Capstone"
+  space:
+    label: "Space Systems & Astrodynamics Track"
+    courses: [AEROSP 305, AEROSP 315, AEROSP 325, AEROSP 335, AEROSP 343, AEROSP 423, AEROSP 450, AEROSP 483]
+    course_notes:
+      AEROSP 343: "Spacecraft Dynamics (satisfies Aero Dynamics core choice)"
+      AEROSP 450: "Flight Software Systems (spacecraft autonomy elective)"
+      AEROSP 483: "Space System Design — Aerospace MDE Capstone"
+  autonomy:
+    label: "Flight Controls, Computing & Autonomy Track"
+    courses: [AEROSP 305, AEROSP 341, AEROSP 343, AEROSP 350, AEROSP 423, AEROSP 450, AEROSP 470, AEROSP 481]
+    course_notes:
+      AEROSP 350: "Fundamentals of Aerospace Computing (core)"
+      AEROSP 423: "Computational Methods for Aerospace Engineering"
+      AEROSP 450: "Flight Software Systems"
+      AEROSP 470: "Control of Aerospace Vehicles"

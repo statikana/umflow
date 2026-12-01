@@ -1,0 +1,170 @@
+program:
+  key: "name"
+  name: "B.S.E. Naval Architecture & Marine Engineering"
+  school: "College of Engineering"
+  institution: "University of Michigan"
+  total_credits: 128
+  capstone_badge: "★ MDE"
+
+categories:
+  coe_core:
+    label: "College of Engineering Core"
+    style_class: "coeCore"
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+
+  name_core:
+    label: "NA&ME Program Core"
+    style_class: "ceCore"
+    courses:
+      - NAVARCH 210
+      - NAVARCH 235
+      - NAVARCH 270
+      - NAVARCH 280
+      - NAVARCH 310
+      - NAVARCH 320
+      - NAVARCH 321
+      - NAVARCH 331
+      - NAVARCH 332
+      - NAVARCH 340
+      - NAVARCH 370
+      - NAVARCH 491
+      - NAVARCH 492
+
+  name_electives:
+    label: "NA&ME Technical Electives"
+    style_class: "upperCe"
+    required_credits: 9
+    courses:
+      - NAVARCH 401
+      - NAVARCH 403
+      - NAVARCH 410
+      - NAVARCH 416
+      - NAVARCH 423
+      - NAVARCH 424
+      - NAVARCH 431
+      - NAVARCH 440
+      - NAVARCH 455
+      - NAVARCH 461
+      - NAVARCH 483
+
+  senior_design:
+    label: "Marine & Ship Design Capstone (MDE)"
+    style_class: "mde"
+    required_courses: 1
+    courses:
+      - NAVARCH 470
+      - NAVARCH 471
+      - NAVARCH 475
+
+requirement_rules:
+  - id: "name_coe_core"
+    label: "College of Engineering Core"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Required foundational CoE math, physics, chemistry, and introductory engineering sequence."
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+
+  - id: "name_core_req"
+    label: "NA&ME Program Core (Required)"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Core Naval Architecture & Marine Engineering sequence covering structures, hydrodynamics, marine power, dynamics, and laboratories."
+    courses:
+      - NAVARCH 210
+      - NAVARCH 235
+      - NAVARCH 270
+      - NAVARCH 280
+      - NAVARCH 310
+      - NAVARCH 320
+      - NAVARCH 321
+      - NAVARCH 331
+      - NAVARCH 332
+      - NAVARCH 340
+      - NAVARCH 370
+      - NAVARCH 491
+      - NAVARCH 492
+
+  - id: "name_electives_pool"
+    label: "NA&ME Technical Electives (9 cr)"
+    kind: "min_credits"
+    required_credits: 9
+    min_grade: "C-"
+    note: "Upper-level Naval Architecture & Marine Engineering technical electives."
+    courses:
+      - NAVARCH 401
+      - NAVARCH 403
+      - NAVARCH 410
+      - NAVARCH 416
+      - NAVARCH 423
+      - NAVARCH 424
+      - NAVARCH 431
+      - NAVARCH 440
+      - NAVARCH 455
+      - NAVARCH 461
+      - NAVARCH 483
+
+  - id: "name_capstone"
+    label: "NA&ME Capstone Design (MDE)"
+    kind: "capstone"
+    required_count: 1
+    required_credits: 4
+    min_grade: "C-"
+    note: "Complete NAVARCH 470 (Foundations of Ship Design) + NAVARCH 475 (Capstone Design Project) or Honors NAVARCH 471."
+    courses:
+      - NAVARCH 470
+      - NAVARCH 471
+      - NAVARCH 475
+
+mde_courses:
+  - NAVARCH 470
+  - NAVARCH 471
+  - NAVARCH 475
+
+tracks:
+  ship_design:
+    label: "Ship & Offshore Vessel Design Track"
+    courses: [NAVARCH 270, NAVARCH 310, NAVARCH 321, NAVARCH 370, NAVARCH 401, NAVARCH 410, NAVARCH 470, NAVARCH 475]
+    course_notes:
+      NAVARCH 370: "Conceptual Vessel/Platform Design (core)"
+      NAVARCH 470: "Foundations of Ship Design — MDE"
+      NAVARCH 475: "Capstone Design Project — MDE"
+  hydrodynamics:
+    label: "Marine Hydrodynamics & Controls Track"
+    courses: [NAVARCH 320, NAVARCH 321, NAVARCH 340, NAVARCH 423, NAVARCH 424, NAVARCH 440, NAVARCH 483, NAVARCH 470]
+    course_notes:
+      NAVARCH 423: "Introduction to Numerical Hydrodynamics"
+      NAVARCH 424: "Hydrofoils, Propellers and Turbines"
+      NAVARCH 483: "Marine Control Systems"
+  marine_power:
+    label: "Marine Power, Structures & Construction Track"
+    courses: [NAVARCH 235, NAVARCH 310, NAVARCH 331, NAVARCH 332, NAVARCH 431, NAVARCH 461, NAVARCH 492, NAVARCH 470]
+    course_notes:
+      NAVARCH 331: "Marine Power and Energy I (core)"
+      NAVARCH 431: "Marine Engineering II"
+      NAVARCH 461: "Marine Structures Construction"

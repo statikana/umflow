@@ -1,0 +1,174 @@
+program:
+  key: "cee"
+  name: "B.S.E. Civil Engineering"
+  school: "College of Engineering"
+  institution: "University of Michigan"
+  total_credits: 128
+  capstone_badge: "★ MDE"
+
+categories:
+  coe_core:
+    label: "College of Engineering Core"
+    style_class: "coeCore"
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+
+  cee_core:
+    label: "Civil Engineering Core"
+    style_class: "ceCore"
+    courses:
+      - CEE 211
+      - CEE 212
+      - CEE 265
+      - CEE 303
+      - CEE 325
+      - CEE 373
+
+  cee_breadth:
+    label: "Civil Breadth Areas (Choose 4 of 5)"
+    style_class: "coreElective"
+    required_courses: 4
+    courses:
+      - CEE 312
+      - CEE 331
+      - CEE 345
+      - CEE 351
+      - CEE 365
+
+  cee_electives:
+    label: "Upper-Level Civil Technical Electives"
+    style_class: "upperCe"
+    required_credits: 12
+    courses:
+      - CEE 412
+      - CEE 413
+      - CEE 415
+      - CEE 421
+      - CEE 428
+      - CEE 435
+      - CEE 446
+      - CEE 450
+      - CEE 471
+
+  senior_design:
+    label: "Civil Engineering Capstone (MDE)"
+    style_class: "mde"
+    required_courses: 1
+    courses:
+      - CEE 402
+
+requirement_rules:
+  - id: "cee_coe_core"
+    label: "College of Engineering Core"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Required CoE foundational math, physics, chemistry, and introductory engineering sequence."
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+
+  - id: "cee_core_req"
+    label: "Civil Engineering Core (Required)"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Strictly required Civil Engineering foundational program subjects."
+    courses:
+      - CEE 211
+      - CEE 212
+      - CEE 265
+      - CEE 303
+      - CEE 325
+      - CEE 373
+
+  - id: "cee_breadth_req"
+    label: "Civil Engineering Breadth (Choose 4 of 5)"
+    kind: "choose_n"
+    required_count: 4
+    min_grade: "C-"
+    note: "Choose 4 of 5 core civil disciplines: Structural (312), Construction (331), Geotechnical (345), Materials (351), Environmental (365)."
+    rollover_note: "A 5th breadth course rolls into Civil Technical Electives."
+    courses:
+      - CEE 312
+      - CEE 331
+      - CEE 345
+      - CEE 351
+      - CEE 365
+
+  - id: "cee_tech_electives"
+    label: "Upper-Level Civil Electives (12 cr)"
+    kind: "min_credits"
+    required_credits: 12
+    min_grade: "C-"
+    note: "Upper-level CEE depth & specialization electives."
+    courses:
+      - CEE 412
+      - CEE 413
+      - CEE 415
+      - CEE 421
+      - CEE 428
+      - CEE 435
+      - CEE 446
+      - CEE 450
+      - CEE 471
+
+  - id: "cee_capstone"
+    label: "Civil Engineering Capstone Design (MDE)"
+    kind: "capstone"
+    required_count: 1
+    required_credits: 4
+    min_grade: "C-"
+    note: "Required Civil Engineering senior capstone (CEE 402)."
+    courses:
+      - CEE 402
+
+mde_courses:
+  - CEE 402
+
+tracks:
+  structural:
+    label: "Structural Engineering Track"
+    courses: [CEE 212, CEE 312, CEE 345, CEE 351, CEE 412, CEE 413, CEE 415, CEE 402]
+    course_notes:
+      CEE 312: "Structural Engineering (breadth core)"
+      CEE 412: "Matrix Structural Analysis"
+      CEE 413: "Design of Metal Structures"
+      CEE 415: "Design of Reinforced Concrete Structures"
+      CEE 402: "Professional Issues and Design — MDE Capstone"
+  geotechnical:
+    label: "Geotechnical & Hydraulics Track"
+    courses: [CEE 212, CEE 325, CEE 345, CEE 351, CEE 421, CEE 428, CEE 446, CEE 402]
+    course_notes:
+      CEE 345: "Geotechnical Engineering (breadth core)"
+      CEE 421: "Hydrology and Floodplain Hydraulics"
+      CEE 446: "Engineering Geology & Site Characterization"
+  construction_infra:
+    label: "Construction & Smart Infrastructure Track"
+    courses: [CEE 265, CEE 331, CEE 351, CEE 435, CEE 450, CEE 471, CEE 402]
+    course_notes:
+      CEE 331: "Construction Management (breadth core)"
+      CEE 435: "Building Information Modeling"
+      CEE 450: "Introduction to Transportation Engineering"
+      CEE 471: "Introduction to Smart Infrastructure Systems"

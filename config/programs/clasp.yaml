@@ -1,0 +1,172 @@
+program:
+  key: "clasp"
+  name: "B.S.E. Climate & Space Sciences and Engineering"
+  school: "College of Engineering"
+  institution: "University of Michigan"
+  total_credits: 128
+  capstone_badge: "★ MDE"
+
+categories:
+  coe_core:
+    label: "College of Engineering Core"
+    style_class: "coeCore"
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+
+  clasp_core:
+    label: "CLaSP Program Core"
+    style_class: "ceCore"
+    courses:
+      - CLIMATE 320
+      - CLIMATE 321
+      - CLIMATE 323
+      - CLIMATE 350
+      - CLIMATE 380
+      - CLIMATE 410
+
+  clasp_electives:
+    label: "Climate, Meteorology & Space Track Courses"
+    style_class: "upperCe"
+    required_credits: 18
+    courses:
+      - CLIMATE 324
+      - CLIMATE 401
+      - CLIMATE 411
+      - CLIMATE 414
+      - CLIMATE 420
+      - CLIMATE 421
+      - CLIMATE 422
+      - CLIMATE 423
+      - CLIMATE 440
+      - CLIMATE 451
+      - CLIMATE 463
+      - CLIMATE 473
+      - CLIMATE 479
+      - CLIMATE 485
+      - SPACE 310
+      - SPACE 370
+      - SPACE 371
+      - SPACE 471
+      - SPACE 477
+      - SPACE 478
+      - SPACE 495
+
+  senior_design:
+    label: "CLaSP Senior Capstone Design (MDE)"
+    style_class: "mde"
+    required_courses: 1
+    courses:
+      - CLIMATE 455
+
+requirement_rules:
+  - id: "clasp_coe_core"
+    label: "College of Engineering Core"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Required foundational CoE math, physics, chemistry, and introductory engineering sequence."
+    courses:
+      - MATH 115
+      - MATH 116
+      - MATH 215
+      - MATH 216
+      - CHEM 130
+      - CHEM 125
+      - CHEM 126
+      - PHYSICS 140
+      - PHYSICS 141
+      - PHYSICS 240
+      - PHYSICS 241
+      - ENGR 100
+      - ENGR 101
+
+  - id: "clasp_core_req"
+    label: "CLaSP Core (Required)"
+    kind: "required_all"
+    min_grade: "C-"
+    note: "Core Earth & Space systems, dynamics, analysis, thermodynamics, radiation, and modeling sequence."
+    courses:
+      - CLIMATE 320
+      - CLIMATE 321
+      - CLIMATE 323
+      - CLIMATE 350
+      - CLIMATE 380
+      - CLIMATE 410
+
+  - id: "clasp_track_electives"
+    label: "CLaSP Concentration & Technical Electives (18 cr)"
+    kind: "min_credits"
+    required_credits: 18
+    min_grade: "C-"
+    note: "Concentration coursework across Meteorology, Climate Science & Impacts, or Space Sciences & Engineering."
+    courses:
+      - CLIMATE 324
+      - CLIMATE 401
+      - CLIMATE 411
+      - CLIMATE 414
+      - CLIMATE 420
+      - CLIMATE 421
+      - CLIMATE 422
+      - CLIMATE 423
+      - CLIMATE 440
+      - CLIMATE 451
+      - CLIMATE 463
+      - CLIMATE 473
+      - CLIMATE 479
+      - CLIMATE 485
+      - SPACE 310
+      - SPACE 370
+      - SPACE 371
+      - SPACE 471
+      - SPACE 477
+      - SPACE 478
+      - SPACE 495
+
+  - id: "clasp_capstone"
+    label: "CLaSP Senior Capstone Design (MDE)"
+    kind: "capstone"
+    required_count: 1
+    required_credits: 4
+    min_grade: "C-"
+    note: "Required CLaSP senior capstone design course (CLIMATE/SPACE 455)."
+    courses:
+      - CLIMATE 455
+
+mde_courses:
+  - CLIMATE 455
+
+tracks:
+  meteorology:
+    label: "Meteorology & Atmospheric Science Track"
+    courses: [CLIMATE 321, CLIMATE 350, CLIMATE 380, CLIMATE 401, CLIMATE 411, CLIMATE 414, CLIMATE 440, CLIMATE 451, CLIMATE 455]
+    course_notes:
+      CLIMATE 414: "Weather Systems (synoptic meteorology)"
+      CLIMATE 440: "Meteorological Analysis Laboratory"
+      CLIMATE 451: "Atmospheric Dynamics I"
+      CLIMATE 455: "Senior Capstone Design — MDE"
+  climate_science:
+    label: "Climate Physics, Data & Modeling Track"
+    courses: [CLIMATE 320, CLIMATE 323, CLIMATE 410, CLIMATE 420, CLIMATE 423, CLIMATE 473, CLIMATE 479, CLIMATE 485, CLIMATE 455]
+    course_notes:
+      CLIMATE 410: "Earth System Modeling"
+      CLIMATE 420: "Machine Learning for Earth & Environmental Sciences"
+      CLIMATE 473: "Climate Physics"
+  space_engineering:
+    label: "Space Sciences & Engineering Track"
+    courses: [CLIMATE 320, CLIMATE 324, SPACE 310, SPACE 370, SPACE 371, SPACE 471, SPACE 477, SPACE 478, CLIMATE 455]
+    course_notes:
+      SPACE 310: "Introduction to Satellite Mission Design"
+      SPACE 370: "Solar-Terrestrial Relations"
+      SPACE 471: "Space Instrumentation"
+      SPACE 478: "Engineering for Space Environment"
