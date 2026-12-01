@@ -244,3 +244,39 @@ def test_atlas_stats_merge_and_bundle_export(tmp_path: Path):
     assert bundle["courses"]["EECS 281"]["atlas_stats"]["major_take_pct"]["ce"] == 91
 
 
+def test_parse_atlas_html_course_and_major():
+    from umflow.parser.atlas_parser import parse_atlas_html
+
+    sample_course_html = """
+    <html><body>
+      <script id="cached-course-data" type="application/json">
+      {
+        "course_codes": ["EECS 281"],
+        "grades": {"median_grade": ["B", "B"], "withdraw_rate": 7.64},
+        "eval_summary": {"responses": {"q4": 79.0, "q891": 71.0, "q1631": 92.0, "q1632": 83.0, "q1633": 89.0}},
+        "yearly_enrollment": 1702,
+        "totalenrollment": 10214
+      }
+      </script>
+    </body></html>
+    """
+    parsed = parse_atlas_html(sample_course_html)
+    assert "EECS 281" in parsed
+    assert parsed["EECS 281"]["median_grade"] == "B"
+    assert parsed["EECS 281"]["workload_pct"] == 71
+    assert parsed["EECS 281"]["understanding_pct"] == 92
+    assert parsed["EECS 281"]["withdraw_rate"] == 7.64
+    assert parsed["EECS 281"]["yearly_enrollment"] == 1702
+
+    sample_major_html = """
+    <html><head><title>Computer Engineering BSE</title></head><body>
+      <script id="major-data" type="application/json">
+      {"common_courses": [{"name": "EECS 281", "value": 0.91, "url": "/courses/EECS281/"}]}
+      </script>
+    </body></html>
+    """
+    m_parsed = parse_atlas_html(sample_major_html, major_key="ce")
+    assert m_parsed["EECS 281"]["major_take_pct"]["ce"] == 91
+
+
+

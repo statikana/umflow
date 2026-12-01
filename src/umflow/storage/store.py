@@ -175,7 +175,14 @@ class DataStore:
                 continue
             norm = normalize_course_code(code)
             cur = dict(existing.get(norm, {}))
+            prev_major = dict(cur.get("major_take_pct") or {})
+            inc_major = stats.get("major_take_pct")
             cur.update(stats)
+            if isinstance(inc_major, dict):
+                prev_major.update(inc_major)
+                cur["major_take_pct"] = prev_major
+            elif prev_major:
+                cur["major_take_pct"] = prev_major
             existing[norm] = cur
         self._write_json(self._atlas_path, existing)
         self._touch_meta("atlas_stats", count=len(existing))

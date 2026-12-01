@@ -219,6 +219,50 @@ def import_atlas(
     console.print(f"[green]Imported Atlas stats[/green] ({len(raw)} entries merged; {total} total stored).")
 
 
+@app.command("parse-atlas-html")
+def parse_atlas_html_cmd(
+    paths: list[Path] = typer.Argument(..., help="Saved UMich Atlas .html course/major profile file(s)."),
+    major: Optional[str] = typer.Option(
+        None, "--major", help="Optional program key (e.g. ce, cs_lsa) for major profile HTML pages."
+    ),
+    output: Optional[Path] = typer.Option(
+        None, "-o", "--output", help="Optional output JSON path instead of merging into data/atlas_stats.json."
+    ),
+    data_dir: Path = typer.Option(DEFAULT_DATA_DIR, "--data-dir", help="Persistent store directory."),
+) -> None:
+    """Parse one or more saved UMich Atlas HTML pages (#cached-course-data / major pages)."""
+    import json
+    from umflow.parser.atlas_parser import parse_atlas_html
+
+    merged: dict[str, dict] = {}
+    for p in paths:
+        if not p.exists():
+            console.print(f"[yellow]Skipping missing file:[/yellow] {p}")
+            continue
+        html = p.read_text(encoding="utf-8", errors="ignore")
+        parsed = parse_atlas_html(html, major_key=major)
+        for code, stats in parsed.items():
+            cur = dict(merged.get(code, {}))
+            prev_m = dict(cur.get("major_take_pct") or {})
+            inc_m = stats.get("major_take_pct")
+            cur.update(stats)
+            if isinstance(inc_m, dict):
+                prev_m.update(inc_m)
+                cur["major_take_pct"] = prev_m
+            merged[code] = cur
+
+    if output is not None:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(merged, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        console.print(f"[green]Wrote[/green] {output} ({len(merged)} courses parsed).")
+    else:
+        store = DataStore(data_dir)
+        total = store.merge_atlas_stats(merged)
+        console.print(
+            f"[green]Parsed & imported Atlas HTML[/green] ({len(merged)} courses from {len(paths)} files; {total} total stored)."
+        )
+
+
 @app.command()
 def status(
     data_dir: Path = typer.Option(DEFAULT_DATA_DIR, "--data-dir", help="Persistent store directory."),
