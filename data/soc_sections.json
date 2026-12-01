@@ -1,578 +1,2322 @@
 {
-  "2610:CHEM 125": {
-    "credits": "1",
+  "2610:ACC 300": {
+    "credits": "3",
+    "enrollment_capacity": 0,
+    "enrollment_total": 127,
+    "lecture_sections": 2,
     "offered": true,
     "open_sections": 0,
-    "sections": 88
+    "sections": 2,
+    "wait_total": 0
+  },
+  "2610:BA 100": {
+    "credits": "3",
+    "enrollment_capacity": 595,
+    "enrollment_total": 594,
+    "lecture_sections": 9,
+    "offered": true,
+    "open_sections": 1,
+    "sections": 9,
+    "wait_total": 0
+  },
+  "2610:BA 200": {
+    "credits": "3",
+    "enrollment_capacity": 0,
+    "enrollment_total": 625,
+    "lecture_sections": 17,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 17,
+    "wait_total": 0
+  },
+  "2610:BCOM 250": {
+    "credits": "1.5",
+    "enrollment_capacity": 0,
+    "enrollment_total": 127,
+    "lecture_sections": 5,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 5,
+    "wait_total": 0
+  },
+  "2610:BL 300": {
+    "credits": "3",
+    "enrollment_capacity": 0,
+    "enrollment_total": 647,
+    "lecture_sections": 8,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 8,
+    "wait_total": 0
+  },
+  "2610:CHEM 125": {
+    "credits": "1",
+    "enrollment_capacity": 0,
+    "enrollment_total": 1798,
+    "lecture_sections": 4,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 88,
+    "wait_total": 0
   },
   "2610:CHEM 126": {
     "credits": "1",
+    "enrollment_capacity": 2500,
+    "enrollment_total": 1798,
+    "lecture_sections": 4,
     "offered": true,
     "open_sections": 4,
-    "sections": 4
+    "sections": 4,
+    "wait_total": 0
   },
   "2610:CHEM 130": {
     "credits": "3",
+    "enrollment_capacity": 0,
+    "enrollment_total": 2239,
+    "lecture_sections": 6,
     "offered": true,
     "open_sections": 0,
-    "sections": 93
+    "sections": 93,
+    "wait_total": 0
+  },
+  "2610:DATASCI 101": {
+    "credits": "4",
+    "enrollment_capacity": 320,
+    "enrollment_total": 288,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 9,
+    "sections": 9,
+    "wait_total": 0
+  },
+  "2610:DATASCI 306": {
+    "credits": "4",
+    "enrollment_capacity": 240,
+    "enrollment_total": 234,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 4,
+    "sections": 13,
+    "wait_total": 0
+  },
+  "2610:DATASCI 315": {
+    "credits": "4",
+    "enrollment_capacity": 119,
+    "enrollment_total": 111,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 4,
+    "wait_total": 0
+  },
+  "2610:DATASCI 406": {
+    "credits": "3",
+    "enrollment_capacity": 120,
+    "enrollment_total": 91,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 1,
+    "sections": 1,
+    "wait_total": 0
+  },
+  "2610:DATASCI 415": {
+    "credits": "4",
+    "enrollment_capacity": 80,
+    "enrollment_total": 70,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 3,
+    "sections": 3,
+    "wait_total": 0
+  },
+  "2610:ECON 101": {
+    "credits": "4",
+    "enrollment_capacity": 1815,
+    "enrollment_total": 1803,
+    "lecture_sections": 6,
+    "offered": true,
+    "open_sections": 10,
+    "sections": 66,
+    "wait_total": 0
+  },
+  "2610:ECON 102": {
+    "credits": "4",
+    "enrollment_capacity": 720,
+    "enrollment_total": 716,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 5,
+    "sections": 25,
+    "wait_total": 0
+  },
+  "2610:ECON 251": {
+    "credits": "4",
+    "enrollment_capacity": 280,
+    "enrollment_total": 281,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 10,
+    "wait_total": 0
+  },
+  "2610:ECON 401": {
+    "credits": "4",
+    "enrollment_capacity": 600,
+    "enrollment_total": 540,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 12,
+    "sections": 22,
+    "wait_total": 0
+  },
+  "2610:ECON 402": {
+    "credits": "4",
+    "enrollment_capacity": 469,
+    "enrollment_total": 469,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 15,
+    "wait_total": 0
+  },
+  "2610:ECON 409": {
+    "credits": "4",
+    "enrollment_capacity": 140,
+    "enrollment_total": 138,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 5,
+    "wait_total": 0
+  },
+  "2610:ECON 431": {
+    "credits": "3",
+    "enrollment_capacity": 70,
+    "enrollment_total": 56,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 1,
+    "sections": 1,
+    "wait_total": 0
+  },
+  "2610:ECON 432": {
+    "credits": "4",
+    "enrollment_capacity": 70,
+    "enrollment_total": 61,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 3,
+    "sections": 3,
+    "wait_total": 0
+  },
+  "2610:ECON 451": {
+    "credits": "4",
+    "enrollment_capacity": 70,
+    "enrollment_total": 56,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 3,
+    "sections": 3,
+    "wait_total": 0
+  },
+  "2610:ECON 490": {
+    "credits": "3-4",
+    "enrollment_capacity": 359,
+    "enrollment_total": 342,
+    "lecture_sections": 6,
+    "offered": true,
+    "open_sections": 5,
+    "sections": 8,
+    "wait_total": 0
+  },
+  "2610:EECS 183": {
+    "credits": "4",
+    "enrollment_capacity": 886,
+    "enrollment_total": 853,
+    "lecture_sections": 5,
+    "offered": true,
+    "open_sections": 20,
+    "sections": 33,
+    "wait_total": 0
+  },
+  "2610:EECS 200": {
+    "credits": "2",
+    "enrollment_capacity": 180,
+    "enrollment_total": 179,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 4,
+    "sections": 10,
+    "wait_total": 0
   },
   "2610:EECS 203": {
     "credits": "4",
+    "enrollment_capacity": 547,
+    "enrollment_total": 509,
+    "lecture_sections": 5,
     "offered": true,
     "open_sections": 14,
-    "sections": 17
+    "sections": 17,
+    "wait_total": 0
   },
   "2610:EECS 215": {
     "credits": "4",
+    "enrollment_capacity": 402,
+    "enrollment_total": 376,
+    "lecture_sections": 3,
     "offered": true,
     "open_sections": 10,
-    "sections": 30
+    "sections": 30,
+    "wait_total": 0
   },
   "2610:EECS 216": {
     "credits": "4",
+    "enrollment_capacity": 288,
+    "enrollment_total": 282,
+    "lecture_sections": 2,
     "offered": true,
     "open_sections": 6,
-    "sections": 21
+    "sections": 21,
+    "wait_total": 0
+  },
+  "2610:EECS 230": {
+    "credits": "4",
+    "enrollment_capacity": 168,
+    "enrollment_total": 149,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 7,
+    "sections": 12,
+    "wait_total": 0
   },
   "2610:EECS 270": {
     "credits": "4",
+    "enrollment_capacity": 280,
+    "enrollment_total": 269,
+    "lecture_sections": 2,
     "offered": true,
     "open_sections": 7,
-    "sections": 10
+    "sections": 10,
+    "wait_total": 0
   },
   "2610:EECS 280": {
     "credits": "4",
+    "enrollment_capacity": 914,
+    "enrollment_total": 926,
+    "lecture_sections": 5,
     "offered": true,
     "open_sections": 12,
-    "sections": 37
+    "sections": 37,
+    "wait_total": 0
   },
   "2610:EECS 281": {
     "credits": "4",
+    "enrollment_capacity": 654,
+    "enrollment_total": 625,
+    "lecture_sections": 4,
     "offered": true,
     "open_sections": 18,
-    "sections": 26
+    "sections": 26,
+    "wait_total": 0
+  },
+  "2610:EECS 300": {
+    "credits": "3",
+    "enrollment_capacity": 120,
+    "enrollment_total": 108,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 5,
+    "sections": 7,
+    "wait_total": 0
   },
   "2610:EECS 301": {
     "credits": "4",
+    "enrollment_capacity": 150,
+    "enrollment_total": 131,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 4,
-    "sections": 4
+    "sections": 4,
+    "wait_total": 0
+  },
+  "2610:EECS 311": {
+    "credits": "4",
+    "enrollment_capacity": 72,
+    "enrollment_total": 63,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 3,
+    "sections": 5,
+    "wait_total": 0
   },
   "2610:EECS 312": {
     "credits": "4",
+    "enrollment_capacity": 100,
+    "enrollment_total": 88,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 2,
-    "sections": 2
+    "sections": 2,
+    "wait_total": 0
   },
   "2610:EECS 320": {
     "credits": "4",
+    "enrollment_capacity": 60,
+    "enrollment_total": 48,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 2,
-    "sections": 2
+    "sections": 2,
+    "wait_total": 0
+  },
+  "2610:EECS 330": {
+    "credits": "4",
+    "enrollment_capacity": 24,
+    "enrollment_total": 22,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2,
+    "wait_total": 0
+  },
+  "2610:EECS 334": {
+    "credits": "4",
+    "enrollment_capacity": 55,
+    "enrollment_total": 42,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2,
+    "wait_total": 0
   },
   "2610:EECS 351": {
     "credits": "4",
+    "enrollment_capacity": 74,
+    "enrollment_total": 73,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 2,
-    "sections": 2
+    "sections": 2,
+    "wait_total": 0
   },
   "2610:EECS 370": {
     "credits": "4",
+    "enrollment_capacity": 720,
+    "enrollment_total": 630,
+    "lecture_sections": 5,
     "offered": true,
     "open_sections": 20,
-    "sections": 28
+    "sections": 28,
+    "wait_total": 0
   },
   "2610:EECS 373": {
     "credits": "4",
+    "enrollment_capacity": 126,
+    "enrollment_total": 105,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 8,
-    "sections": 8
+    "sections": 8,
+    "wait_total": 0
+  },
+  "2610:EECS 376": {
+    "credits": "4",
+    "enrollment_capacity": 398,
+    "enrollment_total": 374,
+    "lecture_sections": 3,
+    "offered": true,
+    "open_sections": 11,
+    "sections": 13,
+    "wait_total": 0
+  },
+  "2610:EECS 388": {
+    "credits": "4",
+    "enrollment_capacity": 170,
+    "enrollment_total": 139,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 8,
+    "sections": 8,
+    "wait_total": 0
   },
   "2610:EECS 400": {
     "credits": "2",
+    "enrollment_capacity": 400,
+    "enrollment_total": 184,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 1,
-    "sections": 1
+    "sections": 1,
+    "wait_total": 0
+  },
+  "2610:EECS 411": {
+    "credits": "4",
+    "enrollment_capacity": 48,
+    "enrollment_total": 43,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 4,
+    "sections": 7,
+    "wait_total": 0
+  },
+  "2610:EECS 413": {
+    "credits": "4",
+    "enrollment_capacity": 80,
+    "enrollment_total": 66,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 3,
+    "sections": 3,
+    "wait_total": 0
+  },
+  "2610:EECS 421": {
+    "credits": "4",
+    "enrollment_capacity": 35,
+    "enrollment_total": 19,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2,
+    "wait_total": 0
+  },
+  "2610:EECS 423": {
+    "credits": "4",
+    "enrollment_capacity": 30,
+    "enrollment_total": 28,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 3,
+    "sections": 6,
+    "wait_total": 0
   },
   "2610:EECS 427": {
     "credits": "4",
+    "enrollment_capacity": 2,
+    "enrollment_total": 81,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 0,
-    "sections": 3
+    "sections": 3,
+    "wait_total": 0
   },
   "2610:EECS 428": {
     "credits": "3",
+    "enrollment_capacity": 70,
+    "enrollment_total": 47,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 1,
-    "sections": 1
+    "sections": 1,
+    "wait_total": 0
+  },
+  "2610:EECS 434": {
+    "credits": "4",
+    "enrollment_capacity": 27,
+    "enrollment_total": 19,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2,
+    "wait_total": 0
+  },
+  "2610:EECS 438": {
+    "credits": "4",
+    "enrollment_capacity": 24,
+    "enrollment_total": 21,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 3,
+    "sections": 5,
+    "wait_total": 0
+  },
+  "2610:EECS 441": {
+    "credits": "4",
+    "enrollment_capacity": 1,
+    "enrollment_total": 14,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 2,
+    "wait_total": 0
   },
   "2610:EECS 442": {
     "credits": "4",
+    "enrollment_capacity": 235,
+    "enrollment_total": 199,
+    "lecture_sections": 3,
     "offered": true,
     "open_sections": 6,
-    "sections": 6
+    "sections": 6,
+    "wait_total": 0
+  },
+  "2610:EECS 445": {
+    "credits": "4",
+    "enrollment_capacity": 330,
+    "enrollment_total": 251,
+    "lecture_sections": 3,
+    "offered": true,
+    "open_sections": 8,
+    "sections": 8,
+    "wait_total": 0
   },
   "2610:EECS 452": {
     "credits": "4",
+    "enrollment_capacity": 32,
+    "enrollment_total": 30,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 2,
-    "sections": 3
+    "sections": 3,
+    "wait_total": 0
   },
   "2610:EECS 461": {
     "credits": "4",
+    "enrollment_capacity": 100,
+    "enrollment_total": 105,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 0,
-    "sections": 9
+    "sections": 9,
+    "wait_total": 0
   },
   "2610:EECS 470": {
     "credits": "4",
+    "enrollment_capacity": 146,
+    "enrollment_total": 115,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 2,
-    "sections": 2
+    "sections": 2,
+    "wait_total": 0
   },
   "2610:EECS 471": {
     "credits": "4",
+    "enrollment_capacity": 70,
+    "enrollment_total": 56,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 2,
-    "sections": 2
+    "sections": 2,
+    "wait_total": 0
   },
   "2610:EECS 472": {
     "credits": "4",
+    "enrollment_capacity": 2,
+    "enrollment_total": 28,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 0,
-    "sections": 3
+    "sections": 3,
+    "wait_total": 0
   },
   "2610:EECS 473": {
     "credits": "4",
+    "enrollment_capacity": 70,
+    "enrollment_total": 119,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 0,
-    "sections": 8
+    "sections": 8,
+    "wait_total": 0
   },
   "2610:EECS 475": {
     "credits": "4",
+    "enrollment_capacity": 42,
+    "enrollment_total": 32,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 2,
-    "sections": 2
+    "sections": 2,
+    "wait_total": 0
   },
   "2610:EECS 479": {
     "credits": "4",
+    "enrollment_capacity": 35,
+    "enrollment_total": 23,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 2,
-    "sections": 2
+    "sections": 2,
+    "wait_total": 0
+  },
+  "2610:EECS 481": {
+    "credits": "4",
+    "enrollment_capacity": 146,
+    "enrollment_total": 135,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 5,
+    "sections": 5,
+    "wait_total": 0
   },
   "2610:EECS 482": {
     "credits": "4",
+    "enrollment_capacity": 300,
+    "enrollment_total": 230,
+    "lecture_sections": 2,
     "offered": true,
     "open_sections": 7,
-    "sections": 7
+    "sections": 7,
+    "wait_total": 0
   },
   "2610:EECS 484": {
     "credits": "4",
+    "enrollment_capacity": 330,
+    "enrollment_total": 268,
+    "lecture_sections": 3,
     "offered": true,
     "open_sections": 7,
-    "sections": 8
+    "sections": 8,
+    "wait_total": 0
   },
   "2610:EECS 485": {
     "credits": "4",
+    "enrollment_capacity": 300,
+    "enrollment_total": 177,
+    "lecture_sections": 3,
     "offered": true,
     "open_sections": 9,
-    "sections": 9
+    "sections": 9,
+    "wait_total": 0
   },
   "2610:EECS 489": {
     "credits": "4",
+    "enrollment_capacity": 0,
+    "enrollment_total": 103,
+    "lecture_sections": 2,
     "offered": true,
     "open_sections": 0,
-    "sections": 6
+    "sections": 6,
+    "wait_total": 0
+  },
+  "2610:EECS 491": {
+    "credits": "4",
+    "enrollment_capacity": 240,
+    "enrollment_total": 239,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 8,
+    "wait_total": 0
   },
   "2610:EECS 492": {
     "credits": "4",
+    "enrollment_capacity": 94,
+    "enrollment_total": 91,
+    "lecture_sections": 2,
     "offered": true,
     "open_sections": 3,
-    "sections": 4
+    "sections": 4,
+    "wait_total": 0
+  },
+  "2610:EECS 494": {
+    "credits": "4",
+    "enrollment_capacity": 1,
+    "enrollment_total": 39,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 1,
+    "wait_total": 0
+  },
+  "2610:EECS 495": {
+    "credits": "4",
+    "enrollment_capacity": 1,
+    "enrollment_total": 9,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 2,
+    "wait_total": 0
+  },
+  "2610:EECS 497": {
+    "credits": "4",
+    "enrollment_capacity": 0,
+    "enrollment_total": 143,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 2,
+    "wait_total": 0
   },
   "2610:ENGR 100": {
     "credits": "4",
+    "enrollment_capacity": 968,
+    "enrollment_total": 953,
+    "lecture_sections": 18,
     "offered": true,
     "open_sections": 35,
-    "sections": 120
+    "sections": 120,
+    "wait_total": 0
   },
   "2610:ENGR 101": {
     "credits": "4",
+    "enrollment_capacity": 880,
+    "enrollment_total": 879,
+    "lecture_sections": 2,
     "offered": true,
     "open_sections": 2,
-    "sections": 66
+    "sections": 66,
+    "wait_total": 0
+  },
+  "2610:FIN 300": {
+    "credits": "3",
+    "enrollment_capacity": 480,
+    "enrollment_total": 398,
+    "lecture_sections": 6,
+    "offered": true,
+    "open_sections": 3,
+    "sections": 6,
+    "wait_total": 0
+  },
+  "2610:FIN 302": {
+    "credits": "3",
+    "enrollment_capacity": 400,
+    "enrollment_total": 396,
+    "lecture_sections": 8,
+    "offered": true,
+    "open_sections": 3,
+    "sections": 8,
+    "wait_total": 0
+  },
+  "2610:FIN 317": {
+    "credits": "3",
+    "enrollment_capacity": 48,
+    "enrollment_total": 42,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 1,
+    "sections": 1,
+    "wait_total": 0
   },
   "2610:MATH 115": {
     "credits": "4",
+    "enrollment_capacity": 214,
+    "enrollment_total": 1788,
+    "lecture_sections": 83,
     "offered": true,
     "open_sections": 7,
-    "sections": 83
+    "sections": 83,
+    "wait_total": 0
   },
   "2610:MATH 116": {
     "credits": "4",
+    "enrollment_capacity": 32,
+    "enrollment_total": 735,
+    "lecture_sections": 33,
     "offered": true,
     "open_sections": 1,
-    "sections": 33
+    "sections": 33,
+    "wait_total": 0
   },
   "2610:MATH 214": {
     "credits": "4",
+    "enrollment_capacity": 408,
+    "enrollment_total": 395,
+    "lecture_sections": 6,
     "offered": true,
     "open_sections": 4,
-    "sections": 6
+    "sections": 6,
+    "wait_total": 0
   },
   "2610:MATH 215": {
     "credits": "4",
+    "enrollment_capacity": 960,
+    "enrollment_total": 917,
+    "lecture_sections": 8,
     "offered": true,
     "open_sections": 29,
-    "sections": 40
+    "sections": 40,
+    "wait_total": 0
   },
   "2610:MATH 216": {
     "credits": "4",
+    "enrollment_capacity": 836,
+    "enrollment_total": 825,
+    "lecture_sections": 7,
     "offered": true,
     "open_sections": 15,
-    "sections": 35
+    "sections": 35,
+    "wait_total": 0
   },
   "2610:MATH 217": {
     "credits": "4",
+    "enrollment_capacity": 216,
+    "enrollment_total": 204,
+    "lecture_sections": 9,
     "offered": true,
     "open_sections": 5,
-    "sections": 9
+    "sections": 9,
+    "wait_total": 0
+  },
+  "2610:MATH 312": {
+    "credits": "3",
+    "enrollment_capacity": 40,
+    "enrollment_total": 39,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 1,
+    "sections": 2,
+    "wait_total": 0
+  },
+  "2610:MATH 316": {
+    "credits": "3",
+    "enrollment_capacity": 114,
+    "enrollment_total": 105,
+    "lecture_sections": 6,
+    "offered": true,
+    "open_sections": 3,
+    "sections": 7,
+    "wait_total": 0
+  },
+  "2610:MATH 351": {
+    "credits": "3",
+    "enrollment_capacity": 60,
+    "enrollment_total": 69,
+    "lecture_sections": 5,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 5,
+    "wait_total": 0
+  },
+  "2610:MATH 371": {
+    "credits": "3",
+    "enrollment_capacity": 90,
+    "enrollment_total": 78,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2,
+    "wait_total": 0
+  },
+  "2610:MATH 404": {
+    "credits": "3",
+    "enrollment_capacity": 20,
+    "enrollment_total": 21,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 1,
+    "wait_total": 0
+  },
+  "2610:MATH 412": {
+    "credits": "3",
+    "enrollment_capacity": 48,
+    "enrollment_total": 34,
+    "lecture_sections": 4,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 4,
+    "wait_total": 0
+  },
+  "2610:MATH 420": {
+    "credits": "3",
+    "enrollment_capacity": 36,
+    "enrollment_total": 21,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 3,
+    "wait_total": 0
+  },
+  "2610:MATH 423": {
+    "credits": "3",
+    "enrollment_capacity": 140,
+    "enrollment_total": 135,
+    "lecture_sections": 8,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 8,
+    "wait_total": 0
   },
   "2610:MATH 425": {
     "credits": "3",
+    "enrollment_capacity": 442,
+    "enrollment_total": 403,
+    "lecture_sections": 10,
     "offered": true,
     "open_sections": 6,
-    "sections": 10
+    "sections": 10,
+    "wait_total": 0
+  },
+  "2610:MATH 451": {
+    "credits": "3",
+    "enrollment_capacity": 60,
+    "enrollment_total": 84,
+    "lecture_sections": 4,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 4,
+    "wait_total": 0
+  },
+  "2610:MATH 465": {
+    "credits": "3",
+    "enrollment_capacity": 80,
+    "enrollment_total": 70,
+    "lecture_sections": 4,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 4,
+    "wait_total": 0
+  },
+  "2610:MATH 471": {
+    "credits": "3",
+    "enrollment_capacity": 40,
+    "enrollment_total": 25,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 1,
+    "sections": 2,
+    "wait_total": 0
+  },
+  "2610:MKT 300": {
+    "credits": "3",
+    "enrollment_capacity": 480,
+    "enrollment_total": 366,
+    "lecture_sections": 6,
+    "offered": true,
+    "open_sections": 6,
+    "sections": 6,
+    "wait_total": 0
+  },
+  "2610:MO 300": {
+    "credits": "3",
+    "enrollment_capacity": 0,
+    "enrollment_total": 647,
+    "lecture_sections": 8,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 8,
+    "wait_total": 0
   },
   "2610:PHYSICS 140": {
     "credits": "4",
+    "enrollment_capacity": 1038,
+    "enrollment_total": 1018,
+    "lecture_sections": 5,
     "offered": true,
     "open_sections": 12,
-    "sections": 14
+    "sections": 14,
+    "wait_total": 0
   },
   "2610:PHYSICS 141": {
     "credits": "1",
+    "enrollment_capacity": 990,
+    "enrollment_total": 978,
+    "lecture_sections": 45,
     "offered": true,
     "open_sections": 9,
-    "sections": 45
+    "sections": 45,
+    "wait_total": 0
   },
   "2610:PHYSICS 240": {
     "credits": "4",
+    "enrollment_capacity": 756,
+    "enrollment_total": 738,
+    "lecture_sections": 3,
     "offered": true,
     "open_sections": 4,
-    "sections": 7
+    "sections": 7,
+    "wait_total": 0
   },
   "2610:PHYSICS 241": {
     "credits": "1",
+    "enrollment_capacity": 748,
+    "enrollment_total": 732,
+    "lecture_sections": 34,
     "offered": true,
     "open_sections": 6,
-    "sections": 34
+    "sections": 34,
+    "wait_total": 0
+  },
+  "2610:SI 110": {
+    "credits": "4",
+    "enrollment_capacity": 239,
+    "enrollment_total": 229,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 4,
+    "sections": 12,
+    "wait_total": 0
+  },
+  "2610:SI 300": {
+    "credits": "1",
+    "enrollment_capacity": 345,
+    "enrollment_total": 150,
+    "lecture_sections": 4,
+    "offered": true,
+    "open_sections": 4,
+    "sections": 4,
+    "wait_total": 0
+  },
+  "2610:SI 310": {
+    "credits": "3",
+    "enrollment_capacity": 250,
+    "enrollment_total": 179,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 8,
+    "sections": 14,
+    "wait_total": 0
+  },
+  "2610:SI 364": {
+    "credits": "1.5-3",
+    "enrollment_capacity": 44,
+    "enrollment_total": 28,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2,
+    "wait_total": 0
+  },
+  "2610:SI 487": {
+    "credits": "2",
+    "enrollment_capacity": 120,
+    "enrollment_total": 118,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 1,
+    "sections": 1,
+    "wait_total": 0
+  },
+  "2610:STATS 250": {
+    "credits": "4",
+    "enrollment_capacity": 1855,
+    "enrollment_total": 1791,
+    "lecture_sections": 4,
+    "offered": true,
+    "open_sections": 44,
+    "sections": 67,
+    "wait_total": 0
+  },
+  "2610:STATS 280": {
+    "credits": "4",
+    "enrollment_capacity": 80,
+    "enrollment_total": 79,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 3,
+    "wait_total": 0
   },
   "2610:STATS 412": {
     "credits": "3",
+    "enrollment_capacity": 200,
+    "enrollment_total": 124,
+    "lecture_sections": 2,
     "offered": true,
     "open_sections": 2,
-    "sections": 2
+    "sections": 2,
+    "wait_total": 0
+  },
+  "2610:STATS 413": {
+    "credits": "4",
+    "enrollment_capacity": 233,
+    "enrollment_total": 229,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 5,
+    "sections": 7,
+    "wait_total": 0
+  },
+  "2610:STATS 426": {
+    "credits": "3",
+    "enrollment_capacity": 120,
+    "enrollment_total": 114,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 1,
+    "wait_total": 0
+  },
+  "2610:STRATEGY 390": {
+    "credits": "3",
+    "enrollment_capacity": 0,
+    "enrollment_total": 599,
+    "lecture_sections": 8,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 8,
+    "wait_total": 0
   },
   "2610:TCHNCLCM 300": {
     "credits": "1",
+    "enrollment_capacity": 422,
+    "enrollment_total": 406,
+    "lecture_sections": 20,
     "offered": true,
     "open_sections": 6,
-    "sections": 20
+    "sections": 20,
+    "wait_total": 0
   },
   "2610:TCHNCLCM 496": {
     "credits": "2",
+    "enrollment_capacity": 226,
+    "enrollment_total": 215,
+    "lecture_sections": 12,
     "offered": true,
     "open_sections": 6,
-    "sections": 12
+    "sections": 12,
+    "wait_total": 0
+  },
+  "2610:TCHNCLCM 497": {
+    "credits": "2",
+    "enrollment_capacity": 180,
+    "enrollment_total": 163,
+    "lecture_sections": 9,
+    "offered": true,
+    "open_sections": 6,
+    "sections": 9,
+    "wait_total": 0
+  },
+  "2610:TO 300": {
+    "credits": "1.5",
+    "enrollment_capacity": 217,
+    "enrollment_total": 215,
+    "lecture_sections": 3,
+    "offered": true,
+    "open_sections": 1,
+    "sections": 3,
+    "wait_total": 0
+  },
+  "2610:TO 301": {
+    "credits": "4",
+    "enrollment_capacity": 0,
+    "enrollment_total": 625,
+    "lecture_sections": 8,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 8,
+    "wait_total": 0
+  },
+  "2610:TO 313": {
+    "credits": "3",
+    "enrollment_capacity": 0,
+    "enrollment_total": 647,
+    "lecture_sections": 8,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 8,
+    "wait_total": 0
+  },
+  "2620:ACC 300": {
+    "credits": "3",
+    "enrollment_capacity": 0,
+    "enrollment_total": 567,
+    "lecture_sections": 9,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 9,
+    "wait_total": 0
+  },
+  "2620:ACC 301": {
+    "credits": "3",
+    "enrollment_capacity": 0,
+    "enrollment_total": 594,
+    "lecture_sections": 8,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 8,
+    "wait_total": 0
+  },
+  "2620:BA 453": {
+    "credits": "3",
+    "enrollment_capacity": 44,
+    "enrollment_total": 42,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 1,
+    "sections": 1,
+    "wait_total": 0
+  },
+  "2620:BCOM 250": {
+    "credits": "1.5",
+    "enrollment_capacity": 0,
+    "enrollment_total": 567,
+    "lecture_sections": 18,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 18,
+    "wait_total": 0
   },
   "2620:CHEM 125": {
     "credits": "1",
+    "enrollment_capacity": 630,
+    "enrollment_total": 138,
+    "lecture_sections": 3,
     "offered": true,
     "open_sections": 75,
-    "sections": 75
+    "sections": 75,
+    "wait_total": 0
   },
   "2620:CHEM 126": {
     "credits": "1",
+    "enrollment_capacity": 3000,
+    "enrollment_total": 135,
+    "lecture_sections": 3,
     "offered": true,
     "open_sections": 3,
-    "sections": 3
+    "sections": 3,
+    "wait_total": 0
   },
   "2620:CHEM 130": {
     "credits": "3",
+    "enrollment_capacity": 570,
+    "enrollment_total": 115,
+    "lecture_sections": 4,
     "offered": true,
-    "open_sections": 42,
-    "sections": 42
+    "open_sections": 41,
+    "sections": 42,
+    "wait_total": 0
+  },
+  "2620:DATASCI 101": {
+    "credits": "4",
+    "enrollment_capacity": 360,
+    "enrollment_total": 24,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 11,
+    "sections": 11,
+    "wait_total": 0
+  },
+  "2620:DATASCI 306": {
+    "credits": "4",
+    "enrollment_capacity": 160,
+    "enrollment_total": 143,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 4,
+    "sections": 5,
+    "wait_total": 11
+  },
+  "2620:DATASCI 315": {
+    "credits": "4",
+    "enrollment_capacity": 120,
+    "enrollment_total": 89,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 6,
+    "sections": 9,
+    "wait_total": 2
+  },
+  "2620:DATASCI 415": {
+    "credits": "4",
+    "enrollment_capacity": 80,
+    "enrollment_total": 80,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 3,
+    "wait_total": 19
+  },
+  "2620:ECON 101": {
+    "credits": "4",
+    "enrollment_capacity": 1686,
+    "enrollment_total": 277,
+    "lecture_sections": 6,
+    "offered": true,
+    "open_sections": 62,
+    "sections": 62,
+    "wait_total": 0
+  },
+  "2620:ECON 102": {
+    "credits": "4",
+    "enrollment_capacity": 720,
+    "enrollment_total": 98,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 26,
+    "sections": 26,
+    "wait_total": 0
+  },
+  "2620:ECON 251": {
+    "credits": "4",
+    "enrollment_capacity": 280,
+    "enrollment_total": 264,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 10,
+    "wait_total": 0
+  },
+  "2620:ECON 401": {
+    "credits": "4",
+    "enrollment_capacity": 469,
+    "enrollment_total": 206,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 15,
+    "sections": 16,
+    "wait_total": 0
+  },
+  "2620:ECON 402": {
+    "credits": "4",
+    "enrollment_capacity": 360,
+    "enrollment_total": 253,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 9,
+    "sections": 13,
+    "wait_total": 0
+  },
+  "2620:ECON 409": {
+    "credits": "4",
+    "enrollment_capacity": 140,
+    "enrollment_total": 139,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 1,
+    "sections": 5,
+    "wait_total": 1
+  },
+  "2620:ECON 431": {
+    "credits": "3",
+    "enrollment_capacity": 70,
+    "enrollment_total": 31,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 1,
+    "sections": 1,
+    "wait_total": 0
+  },
+  "2620:ECON 435": {
+    "credits": "4",
+    "enrollment_capacity": 140,
+    "enrollment_total": 140,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 5,
+    "wait_total": 34
+  },
+  "2620:ECON 452": {
+    "credits": "4",
+    "enrollment_capacity": 50,
+    "enrollment_total": 50,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 3,
+    "wait_total": 4
+  },
+  "2620:ECON 481": {
+    "credits": "3",
+    "enrollment_capacity": 70,
+    "enrollment_total": 70,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 1,
+    "wait_total": 21
+  },
+  "2620:ECON 490": {
+    "credits": "3-4",
+    "enrollment_capacity": 360,
+    "enrollment_total": 227,
+    "lecture_sections": 5,
+    "offered": true,
+    "open_sections": 6,
+    "sections": 7,
+    "wait_total": 3
+  },
+  "2620:EECS 183": {
+    "credits": "4",
+    "enrollment_capacity": 430,
+    "enrollment_total": 79,
+    "lecture_sections": 4,
+    "offered": true,
+    "open_sections": 20,
+    "sections": 20,
+    "wait_total": 0
+  },
+  "2620:EECS 200": {
+    "credits": "2",
+    "enrollment_capacity": 120,
+    "enrollment_total": 58,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 7,
+    "sections": 8,
+    "wait_total": 0
   },
   "2620:EECS 203": {
     "credits": "4",
+    "enrollment_capacity": 430,
+    "enrollment_total": 83,
+    "lecture_sections": 6,
     "offered": true,
     "open_sections": 20,
-    "sections": 21
+    "sections": 21,
+    "wait_total": 0
   },
   "2620:EECS 215": {
     "credits": "4",
+    "enrollment_capacity": 397,
+    "enrollment_total": 171,
+    "lecture_sections": 3,
     "offered": true,
-    "open_sections": 24,
-    "sections": 28
+    "open_sections": 21,
+    "sections": 28,
+    "wait_total": 5
   },
   "2620:EECS 216": {
     "credits": "4",
+    "enrollment_capacity": 284,
+    "enrollment_total": 184,
+    "lecture_sections": 2,
     "offered": true,
-    "open_sections": 19,
-    "sections": 23
+    "open_sections": 16,
+    "sections": 23,
+    "wait_total": 6
+  },
+  "2620:EECS 230": {
+    "credits": "4",
+    "enrollment_capacity": 132,
+    "enrollment_total": 92,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 8,
+    "sections": 11,
+    "wait_total": 3
   },
   "2620:EECS 270": {
     "credits": "4",
+    "enrollment_capacity": 266,
+    "enrollment_total": 127,
+    "lecture_sections": 2,
     "offered": true,
     "open_sections": 9,
-    "sections": 9
+    "sections": 9,
+    "wait_total": 0
   },
   "2620:EECS 280": {
     "credits": "4",
+    "enrollment_capacity": 856,
+    "enrollment_total": 173,
+    "lecture_sections": 5,
     "offered": true,
     "open_sections": 42,
-    "sections": 42
+    "sections": 42,
+    "wait_total": 0
   },
   "2620:EECS 281": {
     "credits": "4",
+    "enrollment_capacity": 625,
+    "enrollment_total": 242,
+    "lecture_sections": 4,
     "offered": true,
     "open_sections": 24,
-    "sections": 25
+    "sections": 25,
+    "wait_total": 1
+  },
+  "2620:EECS 300": {
+    "credits": "3",
+    "enrollment_capacity": 120,
+    "enrollment_total": 112,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 4,
+    "sections": 7,
+    "wait_total": 4
   },
   "2620:EECS 301": {
     "credits": "4",
+    "enrollment_capacity": 130,
+    "enrollment_total": 113,
+    "lecture_sections": 1,
     "offered": true,
-    "open_sections": 3,
-    "sections": 3
+    "open_sections": 2,
+    "sections": 3,
+    "wait_total": 0
+  },
+  "2620:EECS 311": {
+    "credits": "4",
+    "enrollment_capacity": 90,
+    "enrollment_total": 90,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 6,
+    "wait_total": 5
   },
   "2620:EECS 312": {
     "credits": "4",
+    "enrollment_capacity": 115,
+    "enrollment_total": 115,
+    "lecture_sections": 1,
     "offered": true,
-    "open_sections": 2,
-    "sections": 2
+    "open_sections": 0,
+    "sections": 2,
+    "wait_total": 0
   },
   "2620:EECS 320": {
     "credits": "4",
+    "enrollment_capacity": 48,
+    "enrollment_total": 43,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2,
+    "wait_total": 0
+  },
+  "2620:EECS 330": {
+    "credits": "4",
+    "enrollment_capacity": 21,
+    "enrollment_total": 21,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 0,
-    "sections": 2
+    "sections": 2,
+    "wait_total": 1
+  },
+  "2620:EECS 334": {
+    "credits": "4",
+    "enrollment_capacity": 70,
+    "enrollment_total": 32,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2,
+    "wait_total": 0
   },
   "2620:EECS 351": {
     "credits": "4",
+    "enrollment_capacity": 74,
+    "enrollment_total": 69,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 2,
-    "sections": 2
+    "sections": 2,
+    "wait_total": 0
   },
   "2620:EECS 370": {
     "credits": "4",
+    "enrollment_capacity": 560,
+    "enrollment_total": 268,
+    "lecture_sections": 4,
     "offered": true,
-    "open_sections": 24,
-    "sections": 24
+    "open_sections": 22,
+    "sections": 24,
+    "wait_total": 0
   },
   "2620:EECS 373": {
     "credits": "4",
+    "enrollment_capacity": 139,
+    "enrollment_total": 124,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 4,
+    "sections": 10,
+    "wait_total": 5
+  },
+  "2620:EECS 376": {
+    "credits": "4",
+    "enrollment_capacity": 340,
+    "enrollment_total": 265,
+    "lecture_sections": 3,
     "offered": true,
     "open_sections": 6,
-    "sections": 10
+    "sections": 14,
+    "wait_total": 9
+  },
+  "2620:EECS 388": {
+    "credits": "4",
+    "enrollment_capacity": 180,
+    "enrollment_total": 125,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 5,
+    "sections": 7,
+    "wait_total": 3
   },
   "2620:EECS 400": {
     "credits": "2",
+    "enrollment_capacity": 300,
+    "enrollment_total": 155,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 1,
-    "sections": 1
+    "sections": 1,
+    "wait_total": 0
+  },
+  "2620:EECS 425": {
+    "credits": "4",
+    "enrollment_capacity": 30,
+    "enrollment_total": 30,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 2,
+    "wait_total": 4
   },
   "2620:EECS 427": {
     "credits": "4",
+    "enrollment_capacity": 78,
+    "enrollment_total": 48,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 3,
-    "sections": 3
+    "sections": 3,
+    "wait_total": 0
+  },
+  "2620:EECS 430": {
+    "credits": "4",
+    "enrollment_capacity": 24,
+    "enrollment_total": 23,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 4,
+    "wait_total": 1
+  },
+  "2620:EECS 438": {
+    "credits": "4",
+    "enrollment_capacity": 20,
+    "enrollment_total": 19,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 5,
+    "wait_total": 1
+  },
+  "2620:EECS 441": {
+    "credits": "4",
+    "enrollment_capacity": 40,
+    "enrollment_total": 34,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2,
+    "wait_total": 0
   },
   "2620:EECS 442": {
     "credits": "4",
+    "enrollment_capacity": 150,
+    "enrollment_total": 98,
+    "lecture_sections": 2,
     "offered": true,
     "open_sections": 6,
-    "sections": 7
+    "sections": 7,
+    "wait_total": 0
+  },
+  "2620:EECS 445": {
+    "credits": "4",
+    "enrollment_capacity": 252,
+    "enrollment_total": 177,
+    "lecture_sections": 3,
+    "offered": true,
+    "open_sections": 7,
+    "sections": 8,
+    "wait_total": 1
   },
   "2620:EECS 452": {
     "credits": "4",
+    "enrollment_capacity": 48,
+    "enrollment_total": 46,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 2,
-    "sections": 4
+    "sections": 4,
+    "wait_total": 1
   },
   "2620:EECS 461": {
     "credits": "4",
+    "enrollment_capacity": 112,
+    "enrollment_total": 108,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 1,
-    "sections": 9
+    "sections": 9,
+    "wait_total": 28
   },
   "2620:EECS 470": {
     "credits": "4",
+    "enrollment_capacity": 120,
+    "enrollment_total": 109,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 2,
-    "sections": 2
+    "sections": 2,
+    "wait_total": 0
   },
   "2620:EECS 471": {
-    "credits": "4",
-    "offered": true,
+    "credits": "",
+    "enrollment_capacity": 0,
+    "enrollment_total": 0,
+    "lecture_sections": 0,
+    "offered": false,
     "open_sections": 0,
-    "sections": 2
+    "sections": 0,
+    "wait_total": 0
   },
   "2620:EECS 472": {
     "credits": "4",
+    "enrollment_capacity": 64,
+    "enrollment_total": 39,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 2,
-    "sections": 3
+    "sections": 3,
+    "wait_total": 6
   },
   "2620:EECS 473": {
     "credits": "4",
+    "enrollment_capacity": 80,
+    "enrollment_total": 79,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 1,
-    "sections": 6
+    "sections": 6,
+    "wait_total": 12
   },
   "2620:EECS 478": {
     "credits": "4",
+    "enrollment_capacity": 50,
+    "enrollment_total": 40,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 2,
-    "sections": 2
+    "sections": 2,
+    "wait_total": 0
   },
   "2620:EECS 479": {
     "credits": "4",
+    "enrollment_capacity": 70,
+    "enrollment_total": 53,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 2,
-    "sections": 2
+    "sections": 2,
+    "wait_total": 0
+  },
+  "2620:EECS 480": {
+    "credits": "4",
+    "enrollment_capacity": 15,
+    "enrollment_total": 10,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2,
+    "wait_total": 0
+  },
+  "2620:EECS 481": {
+    "credits": "4",
+    "enrollment_capacity": 150,
+    "enrollment_total": 133,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2,
+    "wait_total": 0
   },
   "2620:EECS 482": {
     "credits": "4",
+    "enrollment_capacity": 250,
+    "enrollment_total": 158,
+    "lecture_sections": 2,
     "offered": true,
-    "open_sections": 8,
-    "sections": 8
+    "open_sections": 7,
+    "sections": 8,
+    "wait_total": 0
   },
   "2620:EECS 483": {
     "credits": "4",
+    "enrollment_capacity": 68,
+    "enrollment_total": 68,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 0,
-    "sections": 1
+    "sections": 1,
+    "wait_total": 28
   },
   "2620:EECS 484": {
     "credits": "4",
+    "enrollment_capacity": 280,
+    "enrollment_total": 183,
+    "lecture_sections": 2,
     "offered": true,
     "open_sections": 8,
-    "sections": 9
+    "sections": 9,
+    "wait_total": 0
   },
   "2620:EECS 485": {
     "credits": "4",
+    "enrollment_capacity": 250,
+    "enrollment_total": 118,
+    "lecture_sections": 2,
     "offered": true,
     "open_sections": 8,
-    "sections": 8
+    "sections": 8,
+    "wait_total": 0
   },
   "2620:EECS 489": {
     "credits": "4",
+    "enrollment_capacity": 150,
+    "enrollment_total": 150,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 0,
-    "sections": 4
+    "sections": 4,
+    "wait_total": 19
+  },
+  "2620:EECS 490": {
+    "credits": "4",
+    "enrollment_capacity": 40,
+    "enrollment_total": 9,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2,
+    "wait_total": 0
   },
   "2620:EECS 492": {
     "credits": "4",
+    "enrollment_capacity": 120,
+    "enrollment_total": 92,
+    "lecture_sections": 1,
     "offered": true,
     "open_sections": 4,
-    "sections": 4
+    "sections": 4,
+    "wait_total": 0
+  },
+  "2620:EECS 494": {
+    "credits": "4",
+    "enrollment_capacity": 50,
+    "enrollment_total": 41,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 1,
+    "wait_total": 3
+  },
+  "2620:EECS 497": {
+    "credits": "4",
+    "enrollment_capacity": 100,
+    "enrollment_total": 100,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 2,
+    "wait_total": 49
   },
   "2620:ENGR 100": {
     "credits": "4",
+    "enrollment_capacity": 1016,
+    "enrollment_total": 14,
+    "lecture_sections": 18,
     "offered": true,
     "open_sections": 125,
-    "sections": 125
+    "sections": 125,
+    "wait_total": 0
   },
   "2620:ENGR 101": {
     "credits": "4",
+    "enrollment_capacity": 688,
+    "enrollment_total": 16,
+    "lecture_sections": 3,
     "offered": true,
     "open_sections": 30,
-    "sections": 33
+    "sections": 33,
+    "wait_total": 0
+  },
+  "2620:FIN 300": {
+    "credits": "3",
+    "enrollment_capacity": 320,
+    "enrollment_total": 153,
+    "lecture_sections": 4,
+    "offered": true,
+    "open_sections": 4,
+    "sections": 4,
+    "wait_total": 0
+  },
+  "2620:FIN 302": {
+    "credits": "3",
+    "enrollment_capacity": 360,
+    "enrollment_total": 264,
+    "lecture_sections": 10,
+    "offered": true,
+    "open_sections": 6,
+    "sections": 10,
+    "wait_total": 12
+  },
+  "2620:FIN 317": {
+    "credits": "3",
+    "enrollment_capacity": 124,
+    "enrollment_total": 44,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2,
+    "wait_total": 0
   },
   "2620:MATH 115": {
     "credits": "4",
+    "enrollment_capacity": 290,
+    "enrollment_total": 124,
+    "lecture_sections": 36,
     "offered": true,
-    "open_sections": 27,
-    "sections": 38
+    "open_sections": 25,
+    "sections": 38,
+    "wait_total": 0
   },
   "2620:MATH 116": {
     "credits": "4",
+    "enrollment_capacity": 209,
+    "enrollment_total": 69,
+    "lecture_sections": 33,
     "offered": true,
-    "open_sections": 31,
-    "sections": 33
+    "open_sections": 29,
+    "sections": 33,
+    "wait_total": 0
   },
   "2620:MATH 214": {
     "credits": "4",
+    "enrollment_capacity": 180,
+    "enrollment_total": 87,
+    "lecture_sections": 6,
     "offered": true,
     "open_sections": 6,
-    "sections": 7
+    "sections": 7,
+    "wait_total": 0
   },
   "2620:MATH 215": {
     "credits": "4",
+    "enrollment_capacity": 500,
+    "enrollment_total": 57,
+    "lecture_sections": 5,
     "offered": true,
     "open_sections": 25,
-    "sections": 25
+    "sections": 25,
+    "wait_total": 0
   },
   "2620:MATH 216": {
     "credits": "4",
+    "enrollment_capacity": 839,
+    "enrollment_total": 148,
+    "lecture_sections": 7,
     "offered": true,
     "open_sections": 35,
-    "sections": 35
+    "sections": 35,
+    "wait_total": 0
   },
   "2620:MATH 217": {
     "credits": "4",
+    "enrollment_capacity": 192,
+    "enrollment_total": 48,
+    "lecture_sections": 8,
     "offered": true,
     "open_sections": 8,
-    "sections": 8
+    "sections": 8,
+    "wait_total": 0
+  },
+  "2620:MATH 312": {
+    "credits": "3",
+    "enrollment_capacity": 30,
+    "enrollment_total": 18,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 3,
+    "wait_total": 2
+  },
+  "2620:MATH 316": {
+    "credits": "3",
+    "enrollment_capacity": 105,
+    "enrollment_total": 66,
+    "lecture_sections": 6,
+    "offered": true,
+    "open_sections": 3,
+    "sections": 6,
+    "wait_total": 3
+  },
+  "2620:MATH 351": {
+    "credits": "3-4",
+    "enrollment_capacity": 68,
+    "enrollment_total": 47,
+    "lecture_sections": 6,
+    "offered": true,
+    "open_sections": 1,
+    "sections": 6,
+    "wait_total": 8
+  },
+  "2620:MATH 371": {
+    "credits": "3",
+    "enrollment_capacity": 80,
+    "enrollment_total": 70,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 1,
+    "sections": 2,
+    "wait_total": 8
+  },
+  "2620:MATH 404": {
+    "credits": "3",
+    "enrollment_capacity": 8,
+    "enrollment_total": 8,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 1,
+    "wait_total": 0
+  },
+  "2620:MATH 412": {
+    "credits": "3",
+    "enrollment_capacity": 24,
+    "enrollment_total": 13,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 1,
+    "sections": 2,
+    "wait_total": 6
+  },
+  "2620:MATH 423": {
+    "credits": "3",
+    "enrollment_capacity": 140,
+    "enrollment_total": 79,
+    "lecture_sections": 8,
+    "offered": true,
+    "open_sections": 4,
+    "sections": 8,
+    "wait_total": 11
   },
   "2620:MATH 425": {
     "credits": "3",
+    "enrollment_capacity": 360,
+    "enrollment_total": 264,
+    "lecture_sections": 9,
     "offered": true,
     "open_sections": 6,
-    "sections": 11
+    "sections": 11,
+    "wait_total": 22
+  },
+  "2620:MATH 451": {
+    "credits": "3",
+    "enrollment_capacity": 120,
+    "enrollment_total": 53,
+    "lecture_sections": 6,
+    "offered": true,
+    "open_sections": 3,
+    "sections": 6,
+    "wait_total": 3
+  },
+  "2620:MATH 452": {
+    "credits": "3",
+    "enrollment_capacity": 20,
+    "enrollment_total": 14,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 1,
+    "sections": 2,
+    "wait_total": 1
+  },
+  "2620:MATH 465": {
+    "credits": "3",
+    "enrollment_capacity": 75,
+    "enrollment_total": 52,
+    "lecture_sections": 4,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 4,
+    "wait_total": 1
+  },
+  "2620:MATH 471": {
+    "credits": "3",
+    "enrollment_capacity": 40,
+    "enrollment_total": 39,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 1,
+    "sections": 1,
+    "wait_total": 0
+  },
+  "2620:MKT 300": {
+    "credits": "3",
+    "enrollment_capacity": 400,
+    "enrollment_total": 132,
+    "lecture_sections": 5,
+    "offered": true,
+    "open_sections": 5,
+    "sections": 5,
+    "wait_total": 0
   },
   "2620:PHYSICS 140": {
     "credits": "4",
+    "enrollment_capacity": 980,
+    "enrollment_total": 51,
+    "lecture_sections": 5,
     "offered": true,
     "open_sections": 14,
-    "sections": 14
+    "sections": 14,
+    "wait_total": 0
   },
   "2620:PHYSICS 141": {
     "credits": "1",
+    "enrollment_capacity": 854,
+    "enrollment_total": 42,
+    "lecture_sections": 39,
     "offered": true,
     "open_sections": 39,
-    "sections": 39
+    "sections": 39,
+    "wait_total": 0
   },
   "2620:PHYSICS 240": {
     "credits": "4",
+    "enrollment_capacity": 729,
+    "enrollment_total": 106,
+    "lecture_sections": 3,
     "offered": true,
     "open_sections": 7,
-    "sections": 7
+    "sections": 7,
+    "wait_total": 0
   },
   "2620:PHYSICS 241": {
     "credits": "1",
+    "enrollment_capacity": 704,
+    "enrollment_total": 128,
+    "lecture_sections": 32,
     "offered": true,
     "open_sections": 31,
-    "sections": 32
+    "sections": 32,
+    "wait_total": 0
+  },
+  "2620:SI 110": {
+    "credits": "4",
+    "enrollment_capacity": 200,
+    "enrollment_total": 37,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 10,
+    "sections": 11,
+    "wait_total": 0
+  },
+  "2620:SI 310": {
+    "credits": "3",
+    "enrollment_capacity": 35,
+    "enrollment_total": 35,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 1,
+    "wait_total": 17
+  },
+  "2620:SI 364": {
+    "credits": "1.5-3",
+    "enrollment_capacity": 55,
+    "enrollment_total": 23,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 2,
+    "sections": 2,
+    "wait_total": 0
+  },
+  "2620:SI 405": {
+    "credits": "4",
+    "enrollment_capacity": 30,
+    "enrollment_total": 30,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 1,
+    "wait_total": 64
+  },
+  "2620:STATS 250": {
+    "credits": "4",
+    "enrollment_capacity": 1906,
+    "enrollment_total": 402,
+    "lecture_sections": 4,
+    "offered": true,
+    "open_sections": 66,
+    "sections": 70,
+    "wait_total": 0
+  },
+  "2620:STATS 280": {
+    "credits": "4",
+    "enrollment_capacity": 90,
+    "enrollment_total": 7,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 3,
+    "sections": 3,
+    "wait_total": 0
   },
   "2620:STATS 412": {
     "credits": "3",
+    "enrollment_capacity": 200,
+    "enrollment_total": 58,
+    "lecture_sections": 2,
     "offered": true,
     "open_sections": 2,
-    "sections": 2
+    "sections": 2,
+    "wait_total": 0
+  },
+  "2620:STATS 413": {
+    "credits": "4",
+    "enrollment_capacity": 200,
+    "enrollment_total": 146,
+    "lecture_sections": 1,
+    "offered": true,
+    "open_sections": 5,
+    "sections": 6,
+    "wait_total": 0
+  },
+  "2620:STATS 426": {
+    "credits": "3",
+    "enrollment_capacity": 160,
+    "enrollment_total": 128,
+    "lecture_sections": 2,
+    "offered": true,
+    "open_sections": 1,
+    "sections": 2,
+    "wait_total": 2
+  },
+  "2620:STRATEGY 290": {
+    "credits": "1.5",
+    "enrollment_capacity": 0,
+    "enrollment_total": 597,
+    "lecture_sections": 8,
+    "offered": true,
+    "open_sections": 0,
+    "sections": 8,
+    "wait_total": 0
   },
   "2620:TCHNCLCM 300": {
     "credits": "1",
+    "enrollment_capacity": 324,
+    "enrollment_total": 161,
+    "lecture_sections": 16,
     "offered": true,
-    "open_sections": 15,
-    "sections": 16
+    "open_sections": 14,
+    "sections": 16,
+    "wait_total": 2
   },
   "2620:TCHNCLCM 496": {
     "credits": "2",
+    "enrollment_capacity": 236,
+    "enrollment_total": 182,
+    "lecture_sections": 15,
     "offered": true,
-    "open_sections": 8,
-    "sections": 15
+    "open_sections": 9,
+    "sections": 15,
+    "wait_total": 5
+  },
+  "2620:TCHNCLCM 497": {
+    "credits": "2",
+    "enrollment_capacity": 180,
+    "enrollment_total": 178,
+    "lecture_sections": 9,
+    "offered": true,
+    "open_sections": 1,
+    "sections": 9,
+    "wait_total": 10
+  },
+  "2620:TO 300": {
+    "credits": "1.5",
+    "enrollment_capacity": 480,
+    "enrollment_total": 187,
+    "lecture_sections": 6,
+    "offered": true,
+    "open_sections": 6,
+    "sections": 6,
+    "wait_total": 0
   }
 }

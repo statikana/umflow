@@ -240,6 +240,28 @@ class SOCClient:
             if str(sec.get("EnrollmentStatus", "")).lower() == "open":
                 open_count += 1
 
+        # Compute enrollment scale from primary sections only (avoid double-counting DIS/LAB)
+        lec_secs = [s for s in sections if str(s.get("SectionType", "")).upper() == "LEC"]
+        if lec_secs:
+            primary_secs = lec_secs
+        else:
+            sem_secs = [
+                s
+                for s in sections
+                if str(s.get("SectionType", "")).upper() in ("SEM", "REC", "IND")
+            ]
+            primary_secs = sem_secs if sem_secs else sections
+
+        def _safe_int(val: Any) -> int:
+            try:
+                return int(val)
+            except (TypeError, ValueError):
+                return 0
+
+        enrollment_capacity = sum(_safe_int(s.get("EnrollmentCapacity")) for s in primary_secs)
+        enrollment_total = sum(_safe_int(s.get("EnrollmentTotal")) for s in primary_secs)
+        wait_total = sum(_safe_int(s.get("WaitTotal")) for s in primary_secs)
+
         # Prefer non-zero lecture credits; if range, format cleanly
         credits = ""
         if len(credit_values) == 1:
@@ -256,6 +278,10 @@ class SOCClient:
             "credits": credits,
             "sections": len(sections),
             "open_sections": open_count,
+            "lecture_sections": len(primary_secs),
+            "enrollment_capacity": enrollment_capacity,
+            "enrollment_total": enrollment_total,
+            "wait_total": wait_total,
         }
         self.store.save_course_section_summary(term_code, norm, summary)
         return summary

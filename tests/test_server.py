@@ -225,3 +225,22 @@ def test_requirement_rules_and_course_notes_exported(tmp_path: Path):
     q_track = next(t for t in ce_prog["tracks"] if t["key"] == "quantum")
     assert "EECS 479" in q_track["course_notes"]
 
+
+def test_atlas_stats_merge_and_bundle_export(tmp_path: Path):
+    data_dir = tmp_path / "data"
+    store = _seed_store(data_dir)
+    store.merge_atlas_stats(
+        {
+            "eecs281": {
+                "median_grade": "B+",
+                "workload_pct": 89,
+                "major_take_pct": {"ce": 91},
+            }
+        }
+    )
+    programs = load_all_programs()
+    bundle = export_multi_program_bundle(programs, store)
+    assert bundle["courses"]["EECS 281"]["atlas_stats"]["median_grade"] == "B+"
+    assert bundle["courses"]["EECS 281"]["atlas_stats"]["major_take_pct"]["ce"] == 91
+
+

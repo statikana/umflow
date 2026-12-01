@@ -28,6 +28,7 @@ class DataStore:
         self._catalogs_path = self.data_dir / "soc_catalogs.json"
         self._sections_path = self.data_dir / "soc_sections.json"
         self._bulletin_path = self.data_dir / "bulletin_courses.json"
+        self._atlas_path = self.data_dir / "atlas_stats.json"
         self._meta_path = self.data_dir / "sync_meta.json"
 
     # --- Low-level atomic JSON helpers ---
@@ -156,6 +157,29 @@ class DataStore:
         }
         meta["bulletin_total_courses"] = len(existing)
         self._write_json(self._meta_path, meta)
+
+    # --- Atlas Course Statistics (user-imported from UMich Atlas) ---
+
+    def get_all_atlas_stats(self) -> dict[str, dict[str, Any]]:
+        raw = self._read_json(self._atlas_path, {})
+        return {
+            normalize_course_code(code): stats
+            for code, stats in raw.items()
+            if isinstance(stats, dict)
+        }
+
+    def merge_atlas_stats(self, incoming: dict[str, dict[str, Any]]) -> int:
+        existing = self.get_all_atlas_stats()
+        for code, stats in incoming.items():
+            if not isinstance(stats, dict):
+                continue
+            norm = normalize_course_code(code)
+            cur = dict(existing.get(norm, {}))
+            cur.update(stats)
+            existing[norm] = cur
+        self._write_json(self._atlas_path, existing)
+        self._touch_meta("atlas_stats", count=len(existing))
+        return len(existing)
 
     # --- Sync metadata ---
 

@@ -32,6 +32,8 @@ class CourseCatalog:
         self._soc_titles: dict[str, str] = {}
         self._offered_terms: dict[str, list[str]] = {}
         self._section_credits: dict[str, str] = {}
+        self._section_stats: dict[str, dict[str, int]] = {}
+        self._atlas_stats: dict[str, dict[str, object]] = store.get_all_atlas_stats()
         self._courses: dict[str, CourseRecord] = {}
 
         self._index_soc_data()
@@ -68,7 +70,7 @@ class CourseCatalog:
                 self._term_badge_by_code.get(tc, tc) for tc in ordered
             ]
 
-        # Credits from cached Sections summaries
+        # Credits & enrollment scale from cached Sections summaries (pick largest offered term)
         sections = self.store.get_all_section_summaries()
         for key, summary in sections.items():
             if ":" not in key:
@@ -78,6 +80,18 @@ class CourseCatalog:
             cred = str(summary.get("credits", "")).strip()
             if cred and norm not in self._section_credits:
                 self._section_credits[norm] = cred
+            cap = int(summary.get("enrollment_capacity", 0) or 0)
+            enr = int(summary.get("enrollment_total", 0) or 0)
+            wait = int(summary.get("wait_total", 0) or 0)
+            lsec = int(summary.get("lecture_sections", 0) or 0)
+            prev = self._section_stats.get(norm)
+            if prev is None or cap > prev["enrollment_capacity"]:
+                self._section_stats[norm] = {
+                    "enrollment_capacity": cap,
+                    "enrollment_total": enr,
+                    "wait_total": wait,
+                    "lecture_sections": lsec,
+                }
 
     def _build_records(self) -> None:
         all_codes: set[str] = set()
@@ -132,6 +146,7 @@ class CourseCatalog:
         elif cat is not None:
             style_class = cat.style_class
 
+        sec_stat = self._section_stats.get(norm, {})
         return CourseRecord(
             code=norm,
             title=title,
@@ -147,6 +162,11 @@ class CourseCatalog:
             advisory_expr=parsed_adv.expr,
             standing_note=parsed_enf.standing_note or parsed_adv.standing_note,
             offered_terms=list(self._offered_terms.get(norm, [])),
+            enrollment_capacity=sec_stat.get("enrollment_capacity", 0),
+            enrollment_total=sec_stat.get("enrollment_total", 0),
+            wait_total=sec_stat.get("wait_total", 0),
+            lecture_sections=sec_stat.get("lecture_sections", 0),
+            atlas_stats=self._atlas_stats.get(norm),
         )
 
     def has_course(self, code: str) -> bool:

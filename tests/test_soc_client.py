@@ -55,8 +55,12 @@ def test_soc_client_fetch_once_and_refresh(tmp_path: Path):
                     "getSOCSectionsResponse": {
                         "Section": {
                             "SectionNumber": "001",
+                            "SectionType": "LEC",
                             "CreditHours": 4,
                             "EnrollmentStatus": "Open",
+                            "EnrollmentCapacity": 240,
+                            "EnrollmentTotal": 225,
+                            "WaitTotal": 5,
                         }
                     }
                 },
@@ -79,7 +83,16 @@ def test_soc_client_fetch_once_and_refresh(tmp_path: Path):
         assert cat == [{"catalog_number": "370", "short_title": "Intro Computer Org"}]
 
         sec = client.get_course_section_summary("2610", "ENG", "EECS 370")
-        assert sec == {"offered": True, "credits": "4", "sections": 1, "open_sections": 1}
+        assert sec == {
+            "offered": True,
+            "credits": "4",
+            "sections": 1,
+            "open_sections": 1,
+            "lecture_sections": 1,
+            "enrollment_capacity": 240,
+            "enrollment_total": 225,
+            "wait_total": 5,
+        }
         assert client.api_calls_made == 3
 
     calls_after_first = len(calls)

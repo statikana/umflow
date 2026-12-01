@@ -265,6 +265,11 @@ class CourseRecord:
     advisory_expr: PrereqExpr | None = None
     standing_note: str = ""
     offered_terms: list[str] = field(default_factory=list)  # badges e.g. ["FA26", "WN27"]
+    enrollment_capacity: int = 0
+    enrollment_total: int = 0
+    wait_total: int = 0
+    lecture_sections: int = 0
+    atlas_stats: dict[str, Any] | None = None
 
 
 @dataclass

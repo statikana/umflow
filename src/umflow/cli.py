@@ -90,6 +90,11 @@ def sync(
     refresh_soc: bool = typer.Option(
         False, "--refresh-soc", help="Re-fetch UMScheduleOfClasses API data."
     ),
+    refresh_sections: bool = typer.Option(
+        False,
+        "--refresh-sections",
+        help="Re-fetch per-course Sections (credits, seat capacity, enrollment, waitlists).",
+    ),
     refresh_bulletin: bool = typer.Option(
         False, "--refresh-bulletin", help="Re-fetch CoE Bulletin HTML pages."
     ),
@@ -109,6 +114,7 @@ def sync(
     store = DataStore(data_dir)
 
     do_refresh_soc = refresh or refresh_soc
+    do_refresh_sections = do_refresh_soc or refresh_sections
     do_refresh_bul = refresh or refresh_bulletin
 
     # 1. Sync CoE Bulletin pages across all programs
@@ -177,7 +183,7 @@ def sync(
                         continue
                     school = soc_schools.get(code.split()[0], subject_school_for(primary_cfg, code))
                     client.get_course_section_summary(
-                        term.term_code, school, code, refresh=do_refresh_soc
+                        term.term_code, school, code, refresh=do_refresh_sections
                     )
 
         api_calls = client.api_calls_made
@@ -191,6 +197,26 @@ def sync(
             title="umflow sync",
         )
     )
+
+
+@app.command("import-atlas")
+def import_atlas(
+    json_path: Path = typer.Argument(..., help="Path to JSON mapping course codes to UMich Atlas statistics."),
+    data_dir: Path = typer.Option(DEFAULT_DATA_DIR, "--data-dir", help="Persistent store directory."),
+) -> None:
+    """Import UMich Atlas course statistics (median grade, workload %, major take %) into data/atlas_stats.json."""
+    import json
+
+    if not json_path.exists():
+        console.print(f"[red]File not found:[/red] {json_path}")
+        raise typer.Exit(code=1)
+    raw = json.loads(json_path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        console.print("[red]Expected a JSON object mapping course codes to stat objects.[/red]")
+        raise typer.Exit(code=1)
+    store = DataStore(data_dir)
+    total = store.merge_atlas_stats(raw)
+    console.print(f"[green]Imported Atlas stats[/green] ({len(raw)} entries merged; {total} total stored).")
 
 
 @app.command()
