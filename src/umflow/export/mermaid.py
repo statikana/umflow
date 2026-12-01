@@ -123,52 +123,11 @@ def export_mermaid(
         f"flowchart {dir_clean}",
     ]
 
-    # --- 1. Emit course nodes (grouped by category if requested) ---
-    if graph.group_by_category:
-        placed: set[str] = set()
-        for cat_key, cat_label in graph.categories_order:
-            cat_courses = [
-                c
-                for code, c in sorted(graph.courses.items())
-                if c.category_key == cat_key
-            ]
-            if not cat_courses:
-                continue
-            lines.append(f'    subgraph {cat_key}["{_escape_label(cat_label)}"]')
-            for course in cat_courses:
-                nid = sanitize_node_id(course.code)
-                prog = progress.get(course.code) if progress else None
-                lbl = _format_node_label(course, prog, graph.capstone_badge)
-                cls = _node_style_class(course, graph.target_courses, prog)
-                lines.append(f'        {nid}["{lbl}"]:::{cls}')
-                placed.add(course.code)
-            lines.append("    end")
-
-        remaining = [
-            c for code, c in sorted(graph.courses.items()) if code not in placed
-        ]
-        if remaining:
-            lines.append('    subgraph external["Additional / External Prerequisites"]')
-            for course in remaining:
-                nid = sanitize_node_id(course.code)
-                prog = progress.get(course.code) if progress else None
-                lbl = _format_node_label(course, prog, graph.capstone_badge)
-                cls = _node_style_class(course, graph.target_courses, prog)
-                lines.append(f'        {nid}["{lbl}"]:::{cls}')
-                placed.add(course.code)
-            lines.append("    end")
-    else:
-        for _code, course in sorted(graph.courses.items()):
-            nid = sanitize_node_id(course.code)
-            prog = progress.get(course.code) if progress else None
-            lbl = _format_node_label(course, prog, graph.capstone_badge)
-            cls = _node_style_class(course, graph.target_courses, prog)
-            lines.append(f'    {nid}["{lbl}"]:::{cls}')
-
-    # --- 2. Emit prerequisite edges & explicit OR/AND junction nodes ---
+    # --- 1. Materialize prerequisite edges & OR/AND junctions first ---
     junction_defs: dict[str, str] = {}
     edge_lines: list[str] = []
     seen_edges: set[str] = set()
+    edge_pairs: list[tuple[str, str]] = []
 
     def add_edge(src_id: str, dst_id: str, advisory: bool, coreq: bool) -> None:
         if advisory:
@@ -179,6 +138,7 @@ def export_mermaid(
         if edge not in seen_edges:
             seen_edges.add(edge)
             edge_lines.append(edge)
+            edge_pairs.append((src_id, dst_id))
 
     def expr_signature(expr: PrereqExpr) -> str:
         if isinstance(expr, CourseRef):
@@ -208,7 +168,7 @@ def export_mermaid(
                 digest = hashlib.sha1(sig.encode()).hexdigest()[:8]
                 and_id = f"AND_{digest}"
                 if and_id not in junction_defs:
-                    junction_defs[and_id] = f'    {and_id}(["AND"]):::andNode'
+                    junction_defs[and_id] = f'{and_id}(["AND"]):::andNode'
                     for child in expr.children:
                         materialize_expr(child, and_id, advisory=advisory, top_level=True)
                 add_edge(and_id, dst_id, advisory=advisory, coreq=False)
@@ -220,7 +180,7 @@ def export_mermaid(
             digest = hashlib.sha1(sig.encode()).hexdigest()[:8]
             or_id = f"OR_{digest}"
             if or_id not in junction_defs:
-                junction_defs[or_id] = f'    {or_id}{{{{"OR"}}}}:::orNode'
+                junction_defs[or_id] = f'{or_id}{{{{"OR"}}}}:::orNode'
                 for child in expr.children:
                     materialize_expr(child, or_id, advisory=advisory, top_level=False)
             add_edge(or_id, dst_id, advisory=advisory, coreq=False)
@@ -234,11 +194,112 @@ def export_mermaid(
         if adv is not None:
             materialize_expr(adv, dst_id, advisory=True, top_level=True)
 
-    if junction_defs:
+    # --- 2. Emit course nodes + region-placed OR/AND junctions ---
+    placed_junctions: set[str] = set()
+    if graph.group_by_category:
+        region_buckets: list[tuple[str, str, list[CourseRecord]]] = []
+        node_region: dict[str, str] = {}
+        placed: set[str] = set()
+        for cat_key, cat_label in graph.categories_order:
+            cat_courses = [
+                c
+                for _code, c in sorted(graph.courses.items())
+                if c.category_key == cat_key
+            ]
+            if not cat_courses:
+                continue
+            region_buckets.append((cat_key, cat_label, cat_courses))
+            for course in cat_courses:
+                placed.add(course.code)
+                node_region[sanitize_node_id(course.code)] = cat_key
+
+        remaining = [
+            c for code, c in sorted(graph.courses.items()) if code not in placed
+        ]
+        if remaining:
+            region_buckets.append(("external", "Additional / External Prerequisites", remaining))
+            for course in remaining:
+                node_region[sanitize_node_id(course.code)] = "external"
+
+        incoming_by_node: dict[str, list[str]] = {}
+        outgoing_by_node: dict[str, list[str]] = {}
+        for src_id, dst_id in edge_pairs:
+            incoming_by_node.setdefault(dst_id, []).append(src_id)
+            outgoing_by_node.setdefault(src_id, []).append(dst_id)
+
+        sorted_jids = sorted(junction_defs.keys())
+        for allow_majority in (False, False, False, True):
+            changed = False
+            for jid in sorted_jids:
+                if jid in node_region:
+                    continue
+                src_regs = {
+                    node_region[s]
+                    for s in incoming_by_node.get(jid, [])
+                    if s in node_region
+                }
+                dst_regs = {
+                    node_region[d]
+                    for d in outgoing_by_node.get(jid, [])
+                    if d in node_region
+                }
+                chosen: str | None = None
+                if len(src_regs) == 1 and len(dst_regs) == 1 and src_regs == dst_regs:
+                    chosen = next(iter(src_regs))
+                elif len(src_regs) == 1:
+                    chosen = next(iter(src_regs))
+                elif len(dst_regs) == 1:
+                    chosen = next(iter(dst_regs))
+                elif allow_majority:
+                    scores: dict[str, float] = {}
+                    for s in incoming_by_node.get(jid, []):
+                        r = node_region.get(s)
+                        if r:
+                            scores[r] = scores.get(r, 0.0) + 1.0
+                    for d in outgoing_by_node.get(jid, []):
+                        r = node_region.get(d)
+                        if r:
+                            scores[r] = scores.get(r, 0.0) + 1.1
+                    if scores:
+                        chosen = max(sorted(scores.keys()), key=lambda r: scores[r])
+                if chosen:
+                    node_region[jid] = chosen
+                    changed = True
+            if not changed and not allow_majority:
+                continue
+
+        junctions_by_region: dict[str, list[str]] = {}
+        for jid in sorted_jids:
+            reg = node_region.get(jid)
+            if reg:
+                junctions_by_region.setdefault(reg, []).append(jid)
+                placed_junctions.add(jid)
+
+        for reg_id, reg_label, reg_courses in region_buckets:
+            lines.append(f'    subgraph {reg_id}["{_escape_label(reg_label)}"]')
+            for course in reg_courses:
+                nid = sanitize_node_id(course.code)
+                prog = progress.get(course.code) if progress else None
+                lbl = _format_node_label(course, prog, graph.capstone_badge)
+                cls = _node_style_class(course, graph.target_courses, prog)
+                lines.append(f'        {nid}["{lbl}"]:::{cls}')
+            for jid in junctions_by_region.get(reg_id, []):
+                lines.append(f"        {junction_defs[jid]}")
+            lines.append("    end")
+    else:
+        for _code, course in sorted(graph.courses.items()):
+            nid = sanitize_node_id(course.code)
+            prog = progress.get(course.code) if progress else None
+            lbl = _format_node_label(course, prog, graph.capstone_badge)
+            cls = _node_style_class(course, graph.target_courses, prog)
+            lines.append(f'    {nid}["{lbl}"]:::{cls}')
+
+    unplaced_jids = [jid for jid in sorted(junction_defs.keys()) if jid not in placed_junctions]
+    if unplaced_jids:
         lines.append("")
         lines.append("    %% OR / AND choice junctions")
-        for jid in sorted(junction_defs.keys()):
-            lines.append(junction_defs[jid])
+        for jid in unplaced_jids:
+            lines.append(f"    {junction_defs[jid]}")
 
     if edge_lines:
         lines.append("")
