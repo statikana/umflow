@@ -50,6 +50,45 @@ def parse_soc_course_descr(raw_text: str) -> dict[str, str]:
     return {"title": "", "description": cleaned, "raw": cleaned}
 
 
+def extract_cross_listed_courses(
+    payload: dict[str, Any] | None,
+) -> tuple[str, list[str], list[int]]:
+    """Extract (combined_type, course_codes, class_numbers) from a CombinedSections response.
+
+    Only `CombinedType == 'CL'` (Cross-listing) represents true equivalent cross-listed courses;
+    `UG` (Undergrad/Grad bridge) and other combined types are returned with their type tag so
+    callers can exclude them from strict cross-listing equivalences.
+    """
+    if not isinstance(payload, dict):
+        return "", [], []
+    resp = payload.get("getSOCCombSctnsByNbrResponse")
+    if not isinstance(resp, dict):
+        return "", [], []
+    ctype = str(resp.get("CombinedType", "") or "").strip().upper()
+    cdescr = str(resp.get("CombinedTypeDescr", "") or "").strip().lower()
+    if not ctype and "cross-list" in cdescr:
+        ctype = "CL"
+
+    items = _ensure_list(resp.get("ClassCombined"))
+    codes: set[str] = set()
+    class_nums: list[int] = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        subj = str(item.get("SubjectCode", "") or "").strip()
+        cat = str(item.get("CatalogNumber", "") or "").strip()
+        if subj and cat:
+            codes.add(normalize_course_code(f"{subj} {cat}"))
+        cn = item.get("ClassNumber")
+        try:
+            cn_int = int(cn)
+            if cn_int not in class_nums:
+                class_nums.append(cn_int)
+        except (TypeError, ValueError):
+            pass
+    return ctype, sorted(codes), class_nums
+
+
 class SlidingWindowRateLimiter:
     """Thread-safe sliding-window rate limiter staying safely under API quota."""
 
@@ -311,6 +350,8 @@ class SOCClient:
         sections = _ensure_list(payload.get("getSOCSectionsResponse", {}).get("Section"))
         credit_values: list[str] = []
         open_count = 0
+        combined_class_numbers: list[int] = []
+        seen_comb_keys: set[tuple[str, str]] = set()
         for sec in sections:
             ch = sec.get("CreditHours")
             if ch not in (None, "", 0, "0"):
@@ -319,6 +360,25 @@ class SOCClient:
                     credit_values.append(ch_str)
             if str(sec.get("EnrollmentStatus", "")).lower() == "open":
                 open_count += 1
+            if str(sec.get("CombinedSectionID", "") or "").strip():
+                sec_type = str(sec.get("SectionType", "") or "").upper()
+                topic = str(sec.get("ClassTopic", "") or "").strip().lower()
+                # Skip secondary DIS/LAB duplicates when primary LEC/SEM already captured for same topic
+                if sec_type in ("DIS", "LAB") and (
+                    ("LEC", topic) in seen_comb_keys or ("SEM", topic) in seen_comb_keys
+                ):
+                    continue
+                comb_key = (sec_type, topic)
+                if comb_key in seen_comb_keys:
+                    continue
+                seen_comb_keys.add(comb_key)
+                cn = sec.get("ClassNumber")
+                try:
+                    cn_int = int(cn)
+                    if cn_int not in combined_class_numbers:
+                        combined_class_numbers.append(cn_int)
+                except (TypeError, ValueError):
+                    pass
 
         # Compute enrollment scale from primary sections only (avoid double-counting DIS/LAB)
         lec_secs = [s for s in sections if str(s.get("SectionType", "")).upper() == "LEC"]
@@ -362,9 +422,75 @@ class SOCClient:
             "enrollment_capacity": enrollment_capacity,
             "enrollment_total": enrollment_total,
             "wait_total": wait_total,
+            "combined_class_numbers": combined_class_numbers,
         }
         self.store.save_course_section_summary(term_code, norm, summary)
         return summary
+
+    def get_combined_sections(
+        self, term_code: str, class_number: int | str
+    ) -> dict[str, Any] | None:
+        """Fetch official combined/cross-listed section group for a specific ClassNumber."""
+        return self._get_json(f"/Terms/{term_code}/Classes/{class_number}/CombinedSections")
+
+    def discover_course_cross_listings(
+        self,
+        term_code: str,
+        school_code: str,
+        course_code: str,
+        seen_class_numbers: set[tuple[str, int]] | None = None,
+        seen_lock: threading.Lock | None = None,
+        refresh: bool = False,
+    ) -> list[str]:
+        """Discover official M-Pathways `CombinedType == 'CL'` cross-listings for a course."""
+        norm = normalize_course_code(course_code)
+        if not refresh and self.store.has_cross_listing_checked(norm):
+            return self.store.get_cross_listings(norm)
+
+        summary = self.store.get_course_section_summary(term_code, norm)
+        if summary is None or "combined_class_numbers" not in summary or refresh:
+            summary = self.get_course_section_summary(
+                term_code, school_code, norm, refresh=True
+            )
+
+        raw_cns = summary.get("combined_class_numbers") or []
+        peers: set[str] = set()
+        for cn in raw_cns:
+            try:
+                cn_int = int(cn)
+            except (TypeError, ValueError):
+                continue
+            key = (str(term_code), cn_int)
+            if seen_class_numbers is not None:
+                if seen_lock is not None:
+                    with seen_lock:
+                        if key in seen_class_numbers:
+                            continue
+                        seen_class_numbers.add(key)
+                else:
+                    if key in seen_class_numbers:
+                        continue
+                    seen_class_numbers.add(key)
+
+            payload = self.get_combined_sections(term_code, cn_int)
+            ctype, group_codes, group_cns = extract_cross_listed_courses(payload)
+            if seen_class_numbers is not None and group_cns:
+                if seen_lock is not None:
+                    with seen_lock:
+                        for gcn in group_cns:
+                            seen_class_numbers.add((str(term_code), gcn))
+                else:
+                    for gcn in group_cns:
+                        seen_class_numbers.add((str(term_code), gcn))
+
+            if ctype == "CL" and len(group_codes) >= 2:
+                self.store.merge_cross_listing_group(group_codes)
+                for gc in group_codes:
+                    if gc != norm:
+                        peers.add(gc)
+
+        self.store.save_cross_listing(norm, sorted(peers))
+        return self.store.get_cross_listings(norm)
 
     def get_course_description(
         self,

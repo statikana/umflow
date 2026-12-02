@@ -239,6 +239,7 @@ def export_catalog_bundle(catalog: CourseCatalog) -> dict[str, Any]:
             "is_mde": rec.is_mde,
             "school": rec.school,
             "offered_terms": rec.offered_terms,
+            **({"cross_listed": rec.cross_listed} if rec.cross_listed else {}),
             **(
                 {"historical_terms": rec.historical_terms}
                 if rec.historical_terms
@@ -367,6 +368,7 @@ def export_multi_program_bundle(
             "is_mde": rec.is_mde,
             "school": rec.school,
             "offered_terms": rec.offered_terms,
+            **({"cross_listed": rec.cross_listed} if rec.cross_listed else {}),
             **(
                 {"historical_terms": rec.historical_terms}
                 if rec.historical_terms

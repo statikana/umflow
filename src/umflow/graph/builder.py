@@ -35,12 +35,29 @@ class CourseCatalog:
         self._section_credits: dict[str, str] = {}
         self._section_stats: dict[str, dict[str, int]] = {}
         self._soc_descriptions: dict[str, dict[str, str]] = store.get_all_course_descriptions()
+        self._cross_listings: dict[str, list[str]] = self._build_symmetric_cross_listings(
+            store.get_all_cross_listings()
+        )
         self._ro_schedule: dict[str, dict[str, object]] = store.get_all_ro_schedule()
         self._atlas_stats: dict[str, dict[str, object]] = store.get_all_atlas_stats()
         self._courses: dict[str, CourseRecord] = {}
 
         self._index_soc_data()
         self._build_records()
+
+    @staticmethod
+    def _build_symmetric_cross_listings(
+        raw: dict[str, list[str]],
+    ) -> dict[str, list[str]]:
+        sym: dict[str, set[str]] = {}
+        for code, peers in raw.items():
+            norm = normalize_course_code(code)
+            for p in peers:
+                np = normalize_course_code(p)
+                if np and np != norm:
+                    sym.setdefault(norm, set()).add(np)
+                    sym.setdefault(np, set()).add(norm)
+        return {k: sorted(v) for k, v in sym.items()}
 
     def _index_soc_data(self) -> None:
         term_order = [t.term_code for t in self.terms]
@@ -208,6 +225,7 @@ class CourseCatalog:
             standing_note=parsed_enf.standing_note or parsed_adv.standing_note,
             school=school,
             offered_terms=list(self._offered_terms.get(norm, [])),
+            cross_listed=list(self._cross_listings.get(norm, [])),
             historical_terms=historical_terms,
             offering_cadence=offering_cadence,
             prereq_flag=prereq_flag,

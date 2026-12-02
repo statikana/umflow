@@ -31,6 +31,7 @@ class DataStore:
         self._catalogs_path = self.data_dir / "soc_catalogs.json"
         self._sections_path = self.data_dir / "soc_sections.json"
         self._descriptions_path = self.data_dir / "soc_descriptions.json"
+        self._cross_listings_path = self.data_dir / "soc_cross_listings.json"
         self._ro_schedule_path = self.data_dir / "ro_schedule.json"
         self._bulletin_path = self.data_dir / "bulletin_courses.json"
         self._atlas_path = self.data_dir / "atlas_stats.json"
@@ -43,9 +44,11 @@ class DataStore:
         self._catalogs_cache: dict[str, list[dict[str, Any]]] | None = None
         self._sections_cache: dict[str, dict[str, Any]] | None = None
         self._descriptions_cache: dict[str, dict[str, Any]] | None = None
+        self._cross_listings_cache: dict[str, list[str]] | None = None
         self._dirty_catalogs: int = 0
         self._dirty_sections: int = 0
         self._dirty_descriptions: int = 0
+        self._dirty_cross_listings: int = 0
 
     def begin_batch(self) -> None:
         with self._lock:
@@ -56,6 +59,8 @@ class DataStore:
                 self._sections_cache = self._read_json(self._sections_path, {})
             if self._descriptions_cache is None:
                 self._descriptions_cache = self._read_json(self._descriptions_path, {})
+            if self._cross_listings_cache is None:
+                self._cross_listings_cache = self._read_json(self._cross_listings_path, {})
 
     def flush(self) -> None:
         with self._lock:
@@ -74,6 +79,11 @@ class DataStore:
             self._write_json(self._descriptions_path, self._descriptions_cache)
             self._touch_meta("soc_descriptions", count=len(self._descriptions_cache))
             self._dirty_descriptions = 0
+        if self._dirty_cross_listings > 0 and self._cross_listings_cache is not None:
+            self._write_json(self._cross_listings_path, self._cross_listings_cache)
+            paired = sum(1 for peers in self._cross_listings_cache.values() if peers)
+            self._touch_meta("soc_cross_listings", count=paired)
+            self._dirty_cross_listings = 0
 
     def end_batch(self) -> None:
         with self._lock:
@@ -82,6 +92,7 @@ class DataStore:
             self._catalogs_cache = None
             self._sections_cache = None
             self._descriptions_cache = None
+            self._cross_listings_cache = None
 
     # --- Low-level atomic JSON helpers ---
 
@@ -220,32 +231,44 @@ class DataStore:
         return self._read_json(self._sections_path, {})
 
     def has_course_section_summary(self, term_code: str, course_code: str) -> bool:
-        data = self._sections_data()
-        return self._section_key(term_code, course_code) in data
+        key = self._section_key(term_code, course_code)
+        with self._lock:
+            if self._batch_mode and self._sections_cache is not None:
+                return key in self._sections_cache
+        return key in self._read_json(self._sections_path, {})
 
     def get_course_section_summary(
         self, term_code: str, course_code: str
     ) -> dict[str, Any] | None:
-        data = self._sections_data()
-        return data.get(self._section_key(term_code, course_code))
+        key = self._section_key(term_code, course_code)
+        with self._lock:
+            if self._batch_mode and self._sections_cache is not None:
+                val = self._sections_cache.get(key)
+                return dict(val) if isinstance(val, dict) else None
+        val = self._read_json(self._sections_path, {}).get(key)
+        return dict(val) if isinstance(val, dict) else None
 
     def get_all_section_summaries(self) -> dict[str, dict[str, Any]]:
-        return dict(self._sections_data())
+        with self._lock:
+            if self._batch_mode and self._sections_cache is not None:
+                return dict(self._sections_cache)
+        return self._read_json(self._sections_path, {})
 
     def save_course_section_summary(
         self, term_code: str, course_code: str, summary: dict[str, Any]
     ) -> None:
         key = self._section_key(term_code, course_code)
-        if self._batch_mode and self._sections_cache is not None:
-            self._sections_cache[key] = summary
-            self._dirty_sections += 1
-            if self._dirty_sections >= 50:
-                self.flush()
-            return
-        data = self._read_json(self._sections_path, {})
-        data[key] = summary
-        self._write_json(self._sections_path, data)
-        self._touch_meta("soc_sections", count=len(data))
+        with self._lock:
+            if self._batch_mode and self._sections_cache is not None:
+                self._sections_cache[key] = summary
+                self._dirty_sections += 1
+                if self._dirty_sections >= 50:
+                    self._flush_locked()
+                return
+            data = self._read_json(self._sections_path, {})
+            data[key] = summary
+            self._write_json(self._sections_path, data)
+            self._touch_meta("soc_sections", count=len(data))
 
     # --- CoE Bulletin Courses ---
 
@@ -323,6 +346,76 @@ class DataStore:
             data[norm] = entry
             self._write_json(self._descriptions_path, data)
             self._touch_meta("soc_descriptions", count=len(data))
+
+    # --- SOC Official Cross-Listings (CombinedSections CombinedType == "CL") ---
+
+    def has_cross_listing_checked(self, course_code: str) -> bool:
+        norm = normalize_course_code(course_code)
+        with self._lock:
+            if self._cross_listings_cache is not None:
+                return norm in self._cross_listings_cache
+        return norm in self._read_json(self._cross_listings_path, {})
+
+    def get_cross_listings(self, course_code: str) -> list[str]:
+        norm = normalize_course_code(course_code)
+        with self._lock:
+            if self._cross_listings_cache is not None:
+                return list(self._cross_listings_cache.get(norm, []))
+        return list(self._read_json(self._cross_listings_path, {}).get(norm, []))
+
+    def get_all_cross_listings(self) -> dict[str, list[str]]:
+        with self._lock:
+            if self._cross_listings_cache is not None:
+                return {k: list(v) for k, v in self._cross_listings_cache.items()}
+        raw = self._read_json(self._cross_listings_path, {})
+        return {
+            normalize_course_code(code): [normalize_course_code(p) for p in peers if p]
+            for code, peers in raw.items()
+            if isinstance(peers, list)
+        }
+
+    def save_cross_listing(self, course_code: str, peers: list[str]) -> None:
+        norm = normalize_course_code(course_code)
+        clean_peers = sorted({normalize_course_code(p) for p in peers if p and normalize_course_code(p) != norm})
+        with self._lock:
+            if self._batch_mode and self._cross_listings_cache is not None:
+                existing = set(self._cross_listings_cache.get(norm, []))
+                merged = sorted(existing | set(clean_peers))
+                self._cross_listings_cache[norm] = merged
+                self._dirty_cross_listings += 1
+                if self._dirty_cross_listings >= 50:
+                    self._flush_locked()
+                return
+            data = self._read_json(self._cross_listings_path, {})
+            existing = set(data.get(norm, []))
+            data[norm] = sorted(existing | set(clean_peers))
+            self._write_json(self._cross_listings_path, data)
+            paired = sum(1 for v in data.values() if v)
+            self._touch_meta("soc_cross_listings", count=paired)
+
+    def merge_cross_listing_group(self, group_codes: list[str]) -> None:
+        """Symmetrically record that all courses in `group_codes` are cross-listed with each other."""
+        cleaned = sorted({normalize_course_code(c) for c in group_codes if c})
+        if len(cleaned) < 2:
+            return
+        with self._lock:
+            if self._batch_mode and self._cross_listings_cache is not None:
+                for code in cleaned:
+                    peers = [c for c in cleaned if c != code]
+                    existing = set(self._cross_listings_cache.get(code, []))
+                    self._cross_listings_cache[code] = sorted(existing | set(peers))
+                self._dirty_cross_listings += len(cleaned)
+                if self._dirty_cross_listings >= 50:
+                    self._flush_locked()
+                return
+            data = self._read_json(self._cross_listings_path, {})
+            for code in cleaned:
+                peers = [c for c in cleaned if c != code]
+                existing = set(data.get(code, []))
+                data[code] = sorted(existing | set(peers))
+            self._write_json(self._cross_listings_path, data)
+            paired = sum(1 for v in data.values() if v)
+            self._touch_meta("soc_cross_listings", count=paired)
 
     # --- Registrar Schedule CSV Metadata (multi-year cadence + PREREQ flag) ---
 

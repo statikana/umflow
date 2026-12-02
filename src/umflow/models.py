@@ -266,6 +266,7 @@ class CourseRecord:
     standing_note: str = ""
     school: str = ""
     offered_terms: list[str] = field(default_factory=list)  # badges e.g. ["FA26", "WN27"]
+    cross_listed: list[str] = field(default_factory=list)  # official CL cross-listed peer codes
     historical_terms: list[str] = field(default_factory=list)
     offering_cadence: str = ""
     prereq_flag: str = ""  # "enforced" | "advisory" | "both" | "none" | ""

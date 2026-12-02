@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import threading
 from typing import Optional
 
 from dotenv import load_dotenv
@@ -127,12 +128,22 @@ def sync(
         "--refresh-descriptions",
         help="Re-fetch cached getSOCCourseDescr titles & descriptions.",
     ),
+    cross_listings_all: bool = typer.Option(
+        False,
+        "--cross-listings-all",
+        help="Discover official M-Pathways cross-listed equivalents (CombinedType == CL) for all offered courses.",
+    ),
+    refresh_cross_listings: bool = typer.Option(
+        False,
+        "--refresh-cross-listings",
+        help="Re-check cross-listings even for courses already checked.",
+    ),
     workers: int = typer.Option(
         4,
         "--workers",
         min=1,
         max=8,
-        help="Concurrent HTTP workers for --descriptions-all (rate-limited at 450 req/min).",
+        help="Concurrent HTTP workers for --descriptions-all / --cross-listings-all (rate-limited at 450 req/min).",
     ),
     config: Path = typer.Option(DEFAULT_CONFIG_PATH, "--config", help="Path to CE YAML config."),
     data_dir: Path = typer.Option(DEFAULT_DATA_DIR, "--data-dir", help="Persistent store directory."),
@@ -144,6 +155,7 @@ def sync(
     do_refresh_soc = refresh or refresh_soc
     do_refresh_sections = do_refresh_soc or refresh_sections
     do_refresh_descr = refresh or refresh_descriptions
+    do_refresh_cl = refresh or refresh_cross_listings
     do_refresh_bul = refresh or refresh_bulletin
 
     # 1. Sync CoE Bulletin pages across all programs
@@ -336,6 +348,68 @@ def sync(
                 else:
                     console.print("  • Descriptions already synced (0 missing).")
 
+            # Optional: discover official M-Pathways cross-listed equivalents (CombinedType == CL)
+            if cross_listings_all:
+                unique_cl_targets: dict[str, tuple[str, str]] = {}
+                for term in selected_terms:
+                    for school, subj in term_pairs[term.term_code]:
+                        items = store.get_subject_catalog(term.term_code, school, subj) or []
+                        for item in items:
+                            num = str(item.get("catalog_number", "")).strip()
+                            if num:
+                                code = normalize_course_code(f"{subj} {num}")
+                                unique_cl_targets[code] = (term.term_code, school)
+
+                cl_targets: list[tuple[str, str, str]] = []
+                for code, (tc, school) in sorted(unique_cl_targets.items()):
+                    if not do_refresh_cl and store.has_cross_listing_checked(code):
+                        continue
+                    cl_targets.append((tc, school, code))
+
+                if cl_targets:
+                    console.print(
+                        f"  • Discovering official cross-listings (CombinedSections) for {len(cl_targets)} courses ({workers} workers)..."
+                    )
+                    seen_cns: set[tuple[str, int]] = set()
+                    seen_lock = threading.Lock()
+                    failed_cl = 0
+                    done_cl = 0
+
+                    def _fetch_one_cl(item: tuple[str, str, str]) -> str | None:
+                        tc, sc, ccode = item
+                        try:
+                            client.discover_course_cross_listings(
+                                tc,
+                                sc,
+                                ccode,
+                                seen_class_numbers=seen_cns,
+                                seen_lock=seen_lock,
+                                refresh=do_refresh_cl,
+                            )
+                            return None
+                        except Exception as exc:
+                            return f"{tc} {ccode}: {exc}"
+
+                    with ThreadPoolExecutor(max_workers=workers) as pool:
+                        futures = [pool.submit(_fetch_one_cl, t) for t in cl_targets]
+                        for fut in as_completed(futures):
+                            done_cl += 1
+                            err = fut.result()
+                            if err is not None:
+                                failed_cl += 1
+                                if failed_cl <= 15:
+                                    console.print(f"  [yellow]⚠ Skipped {err}[/yellow]")
+                            if done_cl % 250 == 0 or done_cl == len(cl_targets):
+                                paired_now = sum(
+                                    1 for v in store.get_all_cross_listings().values() if v
+                                )
+                                console.print(
+                                    f"  • Cross-listings progress: {done_cl}/{len(cl_targets)} "
+                                    f"({paired_now} cross-listed courses found, {client.api_calls_made} API calls, {failed_cl} skipped)"
+                                )
+                else:
+                    console.print("  • Cross-listings already synced (0 missing).")
+
             api_calls = client.api_calls_made
     finally:
         store.end_batch()
@@ -514,6 +588,7 @@ def status(
     catalogs = store.get_all_subject_catalogs()
     sections = store.get_all_section_summaries()
     descriptions = store.get_all_course_descriptions()
+    cross_listings = store.get_all_cross_listings()
     ro_schedule = store.get_all_ro_schedule()
 
     table = Table(title=f"Local Store Status ({store.data_dir})")
@@ -540,6 +615,11 @@ def status(
         "SOC Full Descriptions",
         str(len(descriptions)),
         str(meta.get("soc_descriptions", {}).get("fetched_at", "not synced")),
+    )
+    table.add_row(
+        "SOC Cross-Listed Courses",
+        f"{sum(1 for v in cross_listings.values() if v)} ({len(cross_listings)} checked)",
+        str(meta.get("soc_cross_listings", {}).get("fetched_at", "not synced")),
     )
     table.add_row(
         "Registrar CSV History",
@@ -699,6 +779,7 @@ def inspect(
         + "\n"
         f"Credits:        {rec.credits or 'unknown'}\n"
         f"Offered Terms:  {', '.join(rec.offered_terms) or 'not listed in synced terms'}\n"
+        + (f"Cross-Listed:   {', '.join(rec.cross_listed)}\n" if rec.cross_listed else "")
         + (f"Cadence:        {rec.offering_cadence}\n" if rec.offering_cadence else "")
         + (f"Registrar Flag: {rec.prereq_flag}\n" if rec.prereq_flag else "")
         + f"Standing Note:  {rec.standing_note or 'None'}\n\n"

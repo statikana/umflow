@@ -92,6 +92,7 @@ def test_soc_client_fetch_once_and_refresh(tmp_path: Path):
             "enrollment_capacity": 240,
             "enrollment_total": 225,
             "wait_total": 5,
+            "combined_class_numbers": [],
         }
         assert client.api_calls_made == 3
 

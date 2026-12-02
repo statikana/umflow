@@ -439,6 +439,121 @@ def test_compare_atlas_prereqs(tmp_path: Path):
     assert [n["code"] for n in report["newly_enriched"]] == ["PSYCH 240"]
 
 
+def test_cross_listings_discovery_filters_cl_only_and_exports(tmp_path: Path):
+    import json
+    import httpx
+    from umflow.api.soc_client import SOCClient
+    from umflow.export.json_export import export_sharded_catalog
+
+    data_dir = tmp_path / "data"
+    store = _seed_store(data_dir)
+    store.save_subject_catalog(
+        "2610", "LSA", "MATH", [{"catalog_number": "425", "short_title": "Intro Probability"}]
+    )
+    store.save_subject_catalog(
+        "2610", "LSA", "STATS", [{"catalog_number": "425", "short_title": "Intro Probability"}]
+    )
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        p = request.url.path
+        if p.endswith("/oauth2/token"):
+            return httpx.Response(200, json={"access_token": "tok", "expires_in": 3600})
+        if p.endswith("/Subjects/MATH/CatalogNbrs/425/Sections"):
+            return httpx.Response(
+                200,
+                json={
+                    "getSOCSectionsResponse": {
+                        "Section": [
+                            {
+                                "SectionNumber": "001",
+                                "SectionType": "LEC",
+                                "ClassNumber": 11380,
+                                "CreditHours": 3,
+                                "CombinedSectionID": "C",
+                                "EnrollmentCapacity": 100,
+                                "EnrollmentTotal": 90,
+                            },
+                            {
+                                "SectionNumber": "002",
+                                "SectionType": "LEC",
+                                "ClassNumber": 11381,
+                                "CreditHours": 3,
+                                "CombinedSectionID": "C",
+                                "EnrollmentCapacity": 100,
+                                "EnrollmentTotal": 85,
+                            },
+                        ]
+                    }
+                },
+            )
+        if p.endswith("/Classes/11380/CombinedSections"):
+            return httpx.Response(
+                200,
+                json={
+                    "getSOCCombSctnsByNbrResponse": {
+                        "CombinedType": "CL",
+                        "CombinedTypeDescr": "Cross-listing",
+                        "ClassCombined": [
+                            {"ClassNumber": 11380, "SubjectCode": "MATH", "CatalogNumber": 425},
+                            {"ClassNumber": 11588, "SubjectCode": "STATS", "CatalogNumber": 425},
+                        ],
+                    }
+                },
+            )
+        if p.endswith("/Subjects/EECS/CatalogNbrs/281/Sections"):
+            return httpx.Response(
+                200,
+                json={
+                    "getSOCSectionsResponse": {
+                        "Section": [
+                            {
+                                "SectionNumber": "004",
+                                "SectionType": "LEC",
+                                "ClassNumber": 29679,
+                                "CreditHours": 4,
+                                "CombinedSectionID": "C",
+                                "EnrollmentCapacity": 50,
+                                "EnrollmentTotal": 40,
+                            }
+                        ]
+                    }
+                },
+            )
+        if p.endswith("/Classes/29679/CombinedSections"):
+            return httpx.Response(
+                200,
+                json={
+                    "getSOCCombSctnsByNbrResponse": {
+                        "CombinedType": "UG",
+                        "CombinedTypeDescr": "Undergrad/Grad",
+                        "ClassCombined": [
+                            {"ClassNumber": 29679, "SubjectCode": "EECS", "CatalogNumber": 281},
+                            {"ClassNumber": 30594, "SubjectCode": "EECS", "CatalogNumber": 403},
+                        ],
+                    }
+                },
+            )
+        return httpx.Response(404)
+
+    http_client = httpx.Client(transport=httpx.MockTransport(handler))
+    with SOCClient(store, api_key="k", api_secret="s", http_client=http_client) as client:
+        cl_math = client.discover_course_cross_listings("2610", "LSA", "MATH 425")
+        assert cl_math == ["STATS 425"]
+        # UG bridge must NOT be treated as a strict cross-listing
+        cl_281 = client.discover_course_cross_listings("2610", "ENG", "EECS 281")
+        assert cl_281 == []
+
+    out_dir = tmp_path / "sharded"
+    export_sharded_catalog(load_all_programs(), store, out_dir)
+    math_shard = json.loads((out_dir / "subjects" / "MATH.json").read_text(encoding="utf-8"))
+    stats_shard = json.loads((out_dir / "subjects" / "STATS.json").read_text(encoding="utf-8"))
+    eecs_shard = json.loads((out_dir / "subjects" / "EECS.json").read_text(encoding="utf-8"))
+    assert math_shard["MATH 425"]["cross_listed"] == ["STATS 425"]
+    assert stats_shard["STATS 425"]["cross_listed"] == ["MATH 425"]
+    assert "cross_listed" not in eecs_shard["EECS 281"]
+
+
+
 
 
 

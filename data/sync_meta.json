@@ -66,6 +66,10 @@
     "count": 617,
     "fetched_at": "2026-12-01T20:46:10+00:00"
   },
+  "soc_cross_listings": {
+    "count": 1672,
+    "fetched_at": "2026-12-02T02:24:00+00:00"
+  },
   "soc_descriptions": {
     "count": 7975,
     "fetched_at": "2026-12-02T01:00:19+00:00"
@@ -76,7 +80,7 @@
   },
   "soc_sections": {
     "count": 11304,
-    "fetched_at": "2026-12-01T23:23:14+00:00"
+    "fetched_at": "2026-12-02T02:23:45+00:00"
   },
   "soc_subjects": {
     "count": 46,
