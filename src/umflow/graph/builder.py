@@ -34,6 +34,8 @@ class CourseCatalog:
         self._offered_terms: dict[str, list[str]] = {}
         self._section_credits: dict[str, str] = {}
         self._section_stats: dict[str, dict[str, int]] = {}
+        self._soc_descriptions: dict[str, dict[str, str]] = store.get_all_course_descriptions()
+        self._ro_schedule: dict[str, dict[str, object]] = store.get_all_ro_schedule()
         self._atlas_stats: dict[str, dict[str, object]] = store.get_all_atlas_stats()
         self._courses: dict[str, CourseRecord] = {}
 
@@ -114,7 +116,12 @@ class CourseCatalog:
         is_mde = norm in self.config.mde_courses
 
         atlas = self._atlas_stats.get(norm)
-        # Title priority: Bulletin > Supplemental > Atlas > SOC short title
+        soc_descr = self._soc_descriptions.get(norm) or {}
+        ro_entry = self._ro_schedule.get(norm) or {}
+        # Title priority: Bulletin > Supplemental > Atlas > MPathways full SoC title > RO CSV title > 20-char SoC short title
+        soc_full_title = str(soc_descr.get("title", "") or "").strip()
+        ro_title = str(ro_entry.get("ro_title", "") or "").strip()
+        short_title = self._soc_titles.get(norm, "")
         title = ""
         if bul and bul.title:
             title = bul.title
@@ -122,8 +129,12 @@ class CourseCatalog:
             title = supp.title
         elif atlas and atlas.get("title"):
             title = str(atlas["title"])
-        elif norm in self._soc_titles:
-            title = self._soc_titles[norm]
+        elif soc_full_title:
+            title = soc_full_title
+        elif ro_title and len(ro_title) >= len(short_title):
+            title = ro_title
+        elif short_title:
+            title = short_title
 
         # Credits priority: live SOC sections > Bulletin > Supplemental > Atlas
         credits = (
@@ -159,15 +170,28 @@ class CourseCatalog:
         sec_stat = self._section_stats.get(norm, {})
         subj = norm.split()[0] if " " in norm else ""
         school = self._soc_schools.get(norm) or self.config.soc_schools.get(subj, "")
+        soc_full_descr = str(soc_descr.get("description", "") or "").strip()
         description = (
             bul.description
             if bul and bul.description
             else (
                 supp.description
                 if supp and supp.description
-                else (str(atlas.get("description", "")) if atlas else "")
+                else (
+                    str(atlas.get("description", ""))
+                    if atlas and atlas.get("description")
+                    else soc_full_descr
+                )
             )
         )
+        raw_hist = ro_entry.get("historical_terms")
+        historical_terms = (
+            [str(t) for t in raw_hist if t]
+            if isinstance(raw_hist, list)
+            else []
+        )
+        offering_cadence = str(ro_entry.get("offering_cadence", "") or "")
+        prereq_flag = str(ro_entry.get("prereq_flag", "") or "")
         return CourseRecord(
             code=norm,
             title=title,
@@ -184,6 +208,9 @@ class CourseCatalog:
             standing_note=parsed_enf.standing_note or parsed_adv.standing_note,
             school=school,
             offered_terms=list(self._offered_terms.get(norm, [])),
+            historical_terms=historical_terms,
+            offering_cadence=offering_cadence,
+            prereq_flag=prereq_flag,
             enrollment_capacity=sec_stat.get("enrollment_capacity", 0),
             enrollment_total=sec_stat.get("enrollment_total", 0),
             wait_total=sec_stat.get("wait_total", 0),

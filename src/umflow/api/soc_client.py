@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 from collections import deque
 import os
+import threading
 import time
 from typing import Any
 
@@ -28,30 +29,53 @@ def _ensure_list(value: Any) -> list[Any]:
     return [value]
 
 
+def parse_soc_course_descr(raw_text: str) -> dict[str, str]:
+    """Split a `getSOCCourseDescr` string into full official title and paragraph description.
+
+    UMich MPathways formats `CourseDescr` as:
+        "Full Official Title --- Full catalog paragraph description..."
+    """
+    cleaned = " ".join((raw_text or "").split()).strip()
+    if not cleaned:
+        return {"title": "", "description": "", "raw": ""}
+    if " --- " in cleaned:
+        title, descr = cleaned.split(" --- ", 1)
+        return {"title": title.strip(), "description": descr.strip(), "raw": cleaned}
+    if "---" in cleaned:
+        title, descr = cleaned.split("---", 1)
+        return {"title": title.strip(), "description": descr.strip(), "raw": cleaned}
+    # Some seminar/independent-study entries contain only the full title or only a paragraph
+    if len(cleaned) <= 100 and "." not in cleaned[:-1]:
+        return {"title": cleaned, "description": "", "raw": cleaned}
+    return {"title": "", "description": cleaned, "raw": cleaned}
+
+
 class SlidingWindowRateLimiter:
-    """Thread-safe-ish sliding-window rate limiter staying safely under API quota."""
+    """Thread-safe sliding-window rate limiter staying safely under API quota."""
 
     def __init__(self, max_requests: int = 400, window_seconds: float = 60.0) -> None:
         self.max_requests = max_requests
         self.window_seconds = window_seconds
         self._timestamps: deque[float] = deque()
+        self._lock = threading.Lock()
 
     def acquire(self) -> None:
-        now = time.monotonic()
-        cutoff = now - self.window_seconds
-        while self._timestamps and self._timestamps[0] <= cutoff:
-            self._timestamps.popleft()
-
-        if len(self._timestamps) >= self.max_requests:
-            sleep_for = (self._timestamps[0] + self.window_seconds) - now + 0.05
-            if sleep_for > 0:
-                time.sleep(sleep_for)
+        with self._lock:
             now = time.monotonic()
             cutoff = now - self.window_seconds
             while self._timestamps and self._timestamps[0] <= cutoff:
                 self._timestamps.popleft()
 
-        self._timestamps.append(now)
+            if len(self._timestamps) >= self.max_requests:
+                sleep_for = (self._timestamps[0] + self.window_seconds) - now + 0.05
+                if sleep_for > 0:
+                    time.sleep(sleep_for)
+                now = time.monotonic()
+                cutoff = now - self.window_seconds
+                while self._timestamps and self._timestamps[0] <= cutoff:
+                    self._timestamps.popleft()
+
+            self._timestamps.append(now)
 
 
 class SOCClient:
@@ -74,10 +98,15 @@ class SOCClient:
         self.rate_limiter = SlidingWindowRateLimiter(
             max_requests=max_requests_per_min, window_seconds=60.0
         )
-        self._client = http_client or httpx.Client(timeout=30.0)
+        self._client = http_client or httpx.Client(
+            timeout=30.0,
+            limits=httpx.Limits(max_connections=12, max_keepalive_connections=8),
+        )
         self._owns_client = http_client is None
         self._access_token: str | None = None
         self._token_expires_at: float = 0.0
+        self._token_lock = threading.Lock()
+        self._stats_lock = threading.Lock()
         self.api_calls_made: int = 0
 
     def close(self) -> None:
@@ -93,31 +122,32 @@ class SOCClient:
     # --- OAuth 2.0 ---
 
     def _get_access_token(self) -> str:
-        now = time.monotonic()
-        if self._access_token and now < self._token_expires_at - 60:
-            return self._access_token
+        with self._token_lock:
+            now = time.monotonic()
+            if self._access_token and now < self._token_expires_at - 60:
+                return self._access_token
 
-        if not self.api_key or not self.api_secret:
-            raise RuntimeError(
-                "Missing UMICH_API_KEY or UMICH_API_SECRET in environment / .env"
+            if not self.api_key or not self.api_secret:
+                raise RuntimeError(
+                    "Missing UMICH_API_KEY or UMICH_API_SECRET in environment / .env"
+                )
+
+            basic = base64.b64encode(f"{self.api_key}:{self.api_secret}".encode()).decode()
+            resp = self._client.post(
+                TOKEN_URL,
+                data={"grant_type": "client_credentials", "scope": SOC_SCOPE},
+                headers={
+                    "Authorization": f"Basic {basic}",
+                    "Content-Type": "application/x-www-form-urlencoded",
+                    "Accept": "application/json",
+                },
             )
-
-        basic = base64.b64encode(f"{self.api_key}:{self.api_secret}".encode()).decode()
-        resp = self._client.post(
-            TOKEN_URL,
-            data={"grant_type": "client_credentials", "scope": SOC_SCOPE},
-            headers={
-                "Authorization": f"Basic {basic}",
-                "Content-Type": "application/x-www-form-urlencoded",
-                "Accept": "application/json",
-            },
-        )
-        resp.raise_for_status()
-        payload = resp.json()
-        self._access_token = payload["access_token"]
-        expires_in = float(payload.get("expires_in", 3600))
-        self._token_expires_at = now + expires_in
-        return self._access_token
+            resp.raise_for_status()
+            payload = resp.json()
+            self._access_token = payload["access_token"]
+            expires_in = float(payload.get("expires_in", 3600))
+            self._token_expires_at = now + expires_in
+            return self._access_token
 
     def _get_json(self, path: str, max_retries: int = 4) -> dict[str, Any] | None:
         """Perform a rate-limited GET against SOC API, returning None on 404."""
@@ -126,7 +156,8 @@ class SOCClient:
         for attempt in range(max_retries):
             self.rate_limiter.acquire()
             token = self._get_access_token()
-            self.api_calls_made += 1
+            with self._stats_lock:
+                self.api_calls_made += 1
             try:
                 resp = self._client.get(
                     url,
@@ -144,7 +175,8 @@ class SOCClient:
             if resp.status_code == 404:
                 return None
             if resp.status_code == 401 and attempt < max_retries - 1:
-                self._access_token = None
+                with self._token_lock:
+                    self._access_token = None
                 continue
             if resp.status_code in (429, 500, 502, 503, 504) and attempt < max_retries - 1:
                 retry_after = resp.headers.get("Retry-After")
@@ -333,3 +365,34 @@ class SOCClient:
         }
         self.store.save_course_section_summary(term_code, norm, summary)
         return summary
+
+    def get_course_description(
+        self,
+        term_code: str,
+        school_code: str,
+        course_code: str,
+        refresh: bool = False,
+    ) -> dict[str, str]:
+        """Fetch official full MPathways title & paragraph description via `getSOCCourseDescr`."""
+        norm = normalize_course_code(course_code)
+        if not refresh and self.store.has_course_description(norm):
+            cached = self.store.get_course_description(norm)
+            return cached if cached is not None else {"title": "", "description": "", "raw": ""}
+
+        subject, catalog_nbr = split_course_code(norm)
+        path = (
+            f"/Terms/{term_code}/Schools/{school_code.upper()}"
+            f"/Subjects/{subject}/CatalogNbrs/{catalog_nbr}"
+        )
+        payload = self._get_json(path)
+        raw_descr = ""
+        if isinstance(payload, dict):
+            resp_obj = payload.get("getSOCCourseDescrResponse")
+            if isinstance(resp_obj, dict):
+                raw_descr = str(resp_obj.get("CourseDescr", "") or "")
+            elif "CourseDescr" in payload:
+                raw_descr = str(payload.get("CourseDescr", "") or "")
+
+        parsed = parse_soc_course_descr(raw_descr)
+        self.store.save_course_description(norm, parsed)
+        return parsed

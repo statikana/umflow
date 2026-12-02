@@ -302,5 +302,143 @@ def test_export_sharded_catalog(tmp_path: Path):
     assert eecs_shard["EECS 370"]["school"] == "ENG"
 
 
+def test_soc_course_description_parsing_and_hydration(tmp_path: Path):
+    import json
+    import httpx
+    from umflow.api.soc_client import SOCClient, parse_soc_course_descr
+    from umflow.export.json_export import export_sharded_catalog
+
+    parsed = parse_soc_course_descr(
+        "Introduction to Cognitive Psychology --- This is a general introduction to cognitive psychology."
+    )
+    assert parsed["title"] == "Introduction to Cognitive Psychology"
+    assert parsed["description"] == "This is a general introduction to cognitive psychology."
+
+    data_dir = tmp_path / "data"
+    store = _seed_store(data_dir)
+    store.save_subject_catalog(
+        "2610",
+        "LSA",
+        "PSYCH",
+        [{"catalog_number": "240", "short_title": "Intro to Cog Psych"}],
+    )
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/oauth2/token"):
+            return httpx.Response(200, json={"access_token": "tok", "expires_in": 3600})
+        if request.url.path.endswith("/Terms/2610/Schools/LSA/Subjects/PSYCH/CatalogNbrs/240"):
+            return httpx.Response(
+                200,
+                json={
+                    "getSOCCourseDescrResponse": {
+                        "CourseDescr": "Introduction to Cognitive Psychology --- Study of perception, memory, and reasoning."
+                    }
+                },
+            )
+        return httpx.Response(404)
+
+    http_client = httpx.Client(transport=httpx.MockTransport(handler))
+    with SOCClient(store, api_key="k", api_secret="s", http_client=http_client) as client:
+        res = client.get_course_description("2610", "LSA", "PSYCH 240")
+        assert res["title"] == "Introduction to Cognitive Psychology"
+        assert "perception" in res["description"]
+        assert client.api_calls_made == 1
+        # Second call must be served from cache (0 extra API calls)
+        res2 = client.get_course_description("2610", "LSA", "PSYCH 240")
+        assert res2 == res
+        assert client.api_calls_made == 1
+
+    out_dir = tmp_path / "sharded"
+    export_sharded_catalog(load_all_programs(), store, out_dir)
+    psych_shard = json.loads((out_dir / "subjects" / "PSYCH.json").read_text(encoding="utf-8"))
+    assert psych_shard["PSYCH 240"]["title"] == "Introduction to Cognitive Psychology"
+    assert "perception, memory" in psych_shard["PSYCH 240"]["description"]
+
+
+def test_ro_csv_parser_and_export_hydration(tmp_path: Path):
+    import json
+    from umflow.export.json_export import export_sharded_catalog
+    from umflow.parser.ro_csv_parser import parse_ro_csv_files
+
+    fa24 = tmp_path / "FA2024.csv"
+    wn25 = tmp_path / "WN2025.csv"
+    fa25 = tmp_path / "FA2025.csv"
+    wn26 = tmp_path / "WN2026.csv"
+
+    header = "Term,Subject,Catalog Nbr,Course Title,Prereq\n"
+    fa24.write_text(
+        header
+        + "Fall 2024,PSYCH,240,Introduction to Cognitive Psychology,Enforced\n"
+        + "Fall 2024,EECS,473,Advanced Embedded Systems,Enforced\n",
+        encoding="utf-8",
+    )
+    wn25.write_text(
+        header + "Winter 2025,PSYCH,240,Introduction to Cognitive Psychology,Enforced\n",
+        encoding="utf-8",
+    )
+    fa25.write_text(
+        header
+        + "Fall 2025,PSYCH,240,Introduction to Cognitive Psychology,Advisory\n"
+        + "Fall 2025,EECS,473,Advanced Embedded Systems,Enforced\n",
+        encoding="utf-8",
+    )
+    wn26.write_text(
+        header + "Winter 2026,PSYCH,240,Introduction to Cognitive Psychology,Enforced\n",
+        encoding="utf-8",
+    )
+
+    parsed = parse_ro_csv_files([fa24, wn25, fa25, wn26])
+    assert parsed["PSYCH 240"]["offering_cadence"] == "Every Fall & Winter"
+    assert parsed["PSYCH 240"]["prereq_flag"] == "both"
+    assert parsed["PSYCH 240"]["historical_terms"] == ["FA24", "WN25", "FA25", "WN26"]
+    assert parsed["EECS 473"]["offering_cadence"] == "Usually Fall only"
+    assert parsed["EECS 473"]["prereq_flag"] == "enforced"
+
+    data_dir = tmp_path / "data"
+    store = _seed_store(data_dir)
+    store.save_subject_catalog(
+        "2610", "LSA", "PSYCH", [{"catalog_number": "240", "short_title": "Intro Cog Psych"}]
+    )
+    store.save_ro_schedule(parsed)
+
+    out_dir = tmp_path / "sharded"
+    export_sharded_catalog(load_all_programs(), store, out_dir)
+    psych_shard = json.loads((out_dir / "subjects" / "PSYCH.json").read_text(encoding="utf-8"))
+    assert psych_shard["PSYCH 240"]["offering_cadence"] == "Every Fall & Winter"
+    assert psych_shard["PSYCH 240"]["prereq_flag"] == "both"
+    assert psych_shard["PSYCH 240"]["historical_terms"] == ["FA24", "WN25", "FA25", "WN26"]
+
+
+def test_compare_atlas_prereqs(tmp_path: Path):
+    from umflow.graph.builder import CourseCatalog
+    from umflow.parser.atlas_parser import compare_atlas_prereqs
+
+    data_dir = tmp_path / "data"
+    store = _seed_store(data_dir)
+    store.save_subject_catalog(
+        "2610", "LSA", "PSYCH", [{"catalog_number": "240", "short_title": "Intro Cog Psych"}]
+    )
+    catalog = CourseCatalog(load_all_programs()["ce"], store)
+
+    atlas_payload = {
+        "EECS 370": {
+            "enforced_raw": "(EECS 203 or EECS 270) and EECS 280"
+        },
+        "EECS 281": {
+            "enforced_raw": "EECS 280 and EECS 203 and EECS 270"
+        },
+        "PSYCH 240": {
+            "enforced_raw": "PSYCH 111 or PSYCH 112"
+        },
+    }
+    report = compare_atlas_prereqs(catalog.all_courses(), atlas_payload)
+    assert report["checked"] == 3
+    assert [m["code"] for m in report["matches"]] == ["EECS 370"]
+    assert [d["code"] for d in report["discrepancies"]] == ["EECS 281"]
+    assert report["discrepancies"][0]["only_in_atlas"] == ["EECS 270"]
+    assert [n["code"] for n in report["newly_enriched"]] == ["PSYCH 240"]
+
+
+
 
 

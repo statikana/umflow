@@ -10,6 +10,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import threading
 from typing import Any
 
 from umflow.models import RawBulletinCourse, TermInfo, normalize_course_code
@@ -29,25 +30,38 @@ class DataStore:
         self._subjects_path = self.data_dir / "soc_subjects.json"
         self._catalogs_path = self.data_dir / "soc_catalogs.json"
         self._sections_path = self.data_dir / "soc_sections.json"
+        self._descriptions_path = self.data_dir / "soc_descriptions.json"
+        self._ro_schedule_path = self.data_dir / "ro_schedule.json"
         self._bulletin_path = self.data_dir / "bulletin_courses.json"
         self._atlas_path = self.data_dir / "atlas_stats.json"
         self._meta_path = self.data_dir / "sync_meta.json"
+
+        self._lock = threading.Lock()
 
         # Optional batch buffering for high-volume syncs (avoids O(N^2) JSON rewrites)
         self._batch_mode: bool = False
         self._catalogs_cache: dict[str, list[dict[str, Any]]] | None = None
         self._sections_cache: dict[str, dict[str, Any]] | None = None
+        self._descriptions_cache: dict[str, dict[str, Any]] | None = None
         self._dirty_catalogs: int = 0
         self._dirty_sections: int = 0
+        self._dirty_descriptions: int = 0
 
     def begin_batch(self) -> None:
-        self._batch_mode = True
-        if self._catalogs_cache is None:
-            self._catalogs_cache = self._read_json(self._catalogs_path, {})
-        if self._sections_cache is None:
-            self._sections_cache = self._read_json(self._sections_path, {})
+        with self._lock:
+            self._batch_mode = True
+            if self._catalogs_cache is None:
+                self._catalogs_cache = self._read_json(self._catalogs_path, {})
+            if self._sections_cache is None:
+                self._sections_cache = self._read_json(self._sections_path, {})
+            if self._descriptions_cache is None:
+                self._descriptions_cache = self._read_json(self._descriptions_path, {})
 
     def flush(self) -> None:
+        with self._lock:
+            self._flush_locked()
+
+    def _flush_locked(self) -> None:
         if self._dirty_catalogs > 0 and self._catalogs_cache is not None:
             self._write_json(self._catalogs_path, self._catalogs_cache)
             self._touch_meta("soc_catalogs", count=len(self._catalogs_cache))
@@ -56,12 +70,18 @@ class DataStore:
             self._write_json(self._sections_path, self._sections_cache)
             self._touch_meta("soc_sections", count=len(self._sections_cache))
             self._dirty_sections = 0
+        if self._dirty_descriptions > 0 and self._descriptions_cache is not None:
+            self._write_json(self._descriptions_path, self._descriptions_cache)
+            self._touch_meta("soc_descriptions", count=len(self._descriptions_cache))
+            self._dirty_descriptions = 0
 
     def end_batch(self) -> None:
-        self.flush()
-        self._batch_mode = False
-        self._catalogs_cache = None
-        self._sections_cache = None
+        with self._lock:
+            self._flush_locked()
+            self._batch_mode = False
+            self._catalogs_cache = None
+            self._sections_cache = None
+            self._descriptions_cache = None
 
     # --- Low-level atomic JSON helpers ---
 
@@ -263,6 +283,66 @@ class DataStore:
         }
         meta["bulletin_total_courses"] = len(existing)
         self._write_json(self._meta_path, meta)
+
+    # --- SOC Full Course Descriptions (getSOCCourseDescr, once per course) ---
+
+    def has_course_description(self, course_code: str) -> bool:
+        norm = normalize_course_code(course_code)
+        with self._lock:
+            if self._descriptions_cache is not None:
+                return norm in self._descriptions_cache
+        data = self._read_json(self._descriptions_path, {})
+        return norm in data
+
+    def get_course_description(self, course_code: str) -> dict[str, str] | None:
+        norm = normalize_course_code(course_code)
+        with self._lock:
+            if self._descriptions_cache is not None:
+                val = self._descriptions_cache.get(norm)
+                return dict(val) if isinstance(val, dict) else None
+        data = self._read_json(self._descriptions_path, {})
+        val = data.get(norm)
+        return dict(val) if isinstance(val, dict) else None
+
+    def get_all_course_descriptions(self) -> dict[str, dict[str, str]]:
+        with self._lock:
+            if self._descriptions_cache is not None:
+                return dict(self._descriptions_cache)
+        return self._read_json(self._descriptions_path, {})
+
+    def save_course_description(self, course_code: str, entry: dict[str, str]) -> None:
+        norm = normalize_course_code(course_code)
+        with self._lock:
+            if self._batch_mode and self._descriptions_cache is not None:
+                self._descriptions_cache[norm] = entry
+                self._dirty_descriptions += 1
+                if self._dirty_descriptions >= 50:
+                    self._flush_locked()
+                return
+            data = self._read_json(self._descriptions_path, {})
+            data[norm] = entry
+            self._write_json(self._descriptions_path, data)
+            self._touch_meta("soc_descriptions", count=len(data))
+
+    # --- Registrar Schedule CSV Metadata (multi-year cadence + PREREQ flag) ---
+
+    def get_all_ro_schedule(self) -> dict[str, dict[str, Any]]:
+        raw = self._read_json(self._ro_schedule_path, {})
+        return {
+            normalize_course_code(code): item
+            for code, item in raw.items()
+            if isinstance(item, dict)
+        }
+
+    def save_ro_schedule(self, entries: dict[str, dict[str, Any]]) -> int:
+        normalized = {
+            normalize_course_code(code): item
+            for code, item in entries.items()
+            if isinstance(item, dict)
+        }
+        self._write_json(self._ro_schedule_path, normalized)
+        self._touch_meta("ro_schedule", count=len(normalized))
+        return len(normalized)
 
     # --- Atlas Course Statistics (user-imported from UMich Atlas) ---
 

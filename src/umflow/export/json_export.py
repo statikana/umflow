@@ -239,6 +239,17 @@ def export_catalog_bundle(catalog: CourseCatalog) -> dict[str, Any]:
             "is_mde": rec.is_mde,
             "school": rec.school,
             "offered_terms": rec.offered_terms,
+            **(
+                {"historical_terms": rec.historical_terms}
+                if rec.historical_terms
+                else {}
+            ),
+            **(
+                {"offering_cadence": rec.offering_cadence}
+                if rec.offering_cadence
+                else {}
+            ),
+            **({"prereq_flag": rec.prereq_flag} if rec.prereq_flag else {}),
             "standing_note": rec.standing_note,
             "enrollment_capacity": rec.enrollment_capacity,
             "enrollment_total": rec.enrollment_total,
@@ -356,6 +367,17 @@ def export_multi_program_bundle(
             "is_mde": rec.is_mde,
             "school": rec.school,
             "offered_terms": rec.offered_terms,
+            **(
+                {"historical_terms": rec.historical_terms}
+                if rec.historical_terms
+                else {}
+            ),
+            **(
+                {"offering_cadence": rec.offering_cadence}
+                if rec.offering_cadence
+                else {}
+            ),
+            **({"prereq_flag": rec.prereq_flag} if rec.prereq_flag else {}),
             "standing_note": rec.standing_note,
             "enrollment_capacity": rec.enrollment_capacity,
             "enrollment_total": rec.enrollment_total,

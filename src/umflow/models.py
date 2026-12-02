@@ -266,6 +266,9 @@ class CourseRecord:
     standing_note: str = ""
     school: str = ""
     offered_terms: list[str] = field(default_factory=list)  # badges e.g. ["FA26", "WN27"]
+    historical_terms: list[str] = field(default_factory=list)
+    offering_cadence: str = ""
+    prereq_flag: str = ""  # "enforced" | "advisory" | "both" | "none" | ""
     enrollment_capacity: int = 0
     enrollment_total: int = 0
     wait_total: int = 0

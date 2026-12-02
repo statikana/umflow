@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import json
 import os
@@ -116,6 +117,23 @@ def sync(
         "--sections-all",
         help="Fetch per-course Sections (credits, seats, enrollment, waitlists) for ALL offered courses.",
     ),
+    descriptions_all: bool = typer.Option(
+        False,
+        "--descriptions-all",
+        help="Fetch official full MPathways titles & descriptions (getSOCCourseDescr) for all non-Bulletin offered courses.",
+    ),
+    refresh_descriptions: bool = typer.Option(
+        False,
+        "--refresh-descriptions",
+        help="Re-fetch cached getSOCCourseDescr titles & descriptions.",
+    ),
+    workers: int = typer.Option(
+        4,
+        "--workers",
+        min=1,
+        max=8,
+        help="Concurrent HTTP workers for --descriptions-all (rate-limited at 450 req/min).",
+    ),
     config: Path = typer.Option(DEFAULT_CONFIG_PATH, "--config", help="Path to CE YAML config."),
     data_dir: Path = typer.Option(DEFAULT_DATA_DIR, "--data-dir", help="Persistent store directory."),
 ) -> None:
@@ -125,6 +143,7 @@ def sync(
 
     do_refresh_soc = refresh or refresh_soc
     do_refresh_sections = do_refresh_soc or refresh_sections
+    do_refresh_descr = refresh or refresh_descriptions
     do_refresh_bul = refresh or refresh_bulletin
 
     # 1. Sync CoE Bulletin pages across all programs
@@ -260,6 +279,63 @@ def sync(
                             f"  • Sections progress: {idx}/{len(section_targets)} ({client.api_calls_made} API calls, {failed_sections} skipped)"
                         )
 
+            # Optional: fetch full official MPathways titles & descriptions (once per unique course)
+            if descriptions_all:
+                bulletin_courses = store.get_bulletin_courses()
+                # Prefer the newest term for each unique course
+                unique_targets: dict[str, tuple[str, str]] = {}
+                for term in selected_terms:
+                    for school, subj in term_pairs[term.term_code]:
+                        items = store.get_subject_catalog(term.term_code, school, subj) or []
+                        for item in items:
+                            num = str(item.get("catalog_number", "")).strip()
+                            if num:
+                                code = normalize_course_code(f"{subj} {num}")
+                                unique_targets[code] = (term.term_code, school)
+
+                descr_targets: list[tuple[str, str, str]] = []
+                for code, (tc, school) in sorted(unique_targets.items()):
+                    bul = bulletin_courses.get(code)
+                    if not do_refresh_descr and bul and bul.description:
+                        continue
+                    if not do_refresh_descr and store.has_course_description(code):
+                        continue
+                    descr_targets.append((tc, school, code))
+
+                if descr_targets:
+                    console.print(
+                        f"  • Syncing full MPathways titles & descriptions for {len(descr_targets)} courses ({workers} workers)..."
+                    )
+                    failed_descr = 0
+                    done_descr = 0
+
+                    def _fetch_one_descr(item: tuple[str, str, str]) -> str | None:
+                        tc, sc, ccode = item
+                        try:
+                            client.get_course_description(
+                                tc, sc, ccode, refresh=do_refresh_descr
+                            )
+                            return None
+                        except Exception as exc:
+                            return f"{tc} {ccode}: {exc}"
+
+                    with ThreadPoolExecutor(max_workers=workers) as pool:
+                        futures = [pool.submit(_fetch_one_descr, t) for t in descr_targets]
+                        for fut in as_completed(futures):
+                            done_descr += 1
+                            err = fut.result()
+                            if err is not None:
+                                failed_descr += 1
+                                if failed_descr <= 15:
+                                    console.print(f"  [yellow]⚠ Skipped {err}[/yellow]")
+                            if done_descr % 250 == 0 or done_descr == len(descr_targets):
+                                console.print(
+                                    f"  • Descriptions progress: {done_descr}/{len(descr_targets)} "
+                                    f"({client.api_calls_made} API calls, {failed_descr} skipped)"
+                                )
+                else:
+                    console.print("  • Descriptions already synced (0 missing).")
+
             api_calls = client.api_calls_made
     finally:
         store.end_batch()
@@ -293,6 +369,93 @@ def import_atlas(
     store = DataStore(data_dir)
     total = store.merge_atlas_stats(raw)
     console.print(f"[green]Imported Atlas stats[/green] ({len(raw)} entries merged; {total} total stored).")
+
+
+@app.command("import-ro-csv")
+def import_ro_csv_cmd(
+    csv_files: list[Path] = typer.Argument(
+        ...,
+        help="One or more UMich Office of the Registrar Schedule of Classes CSV files (e.g. FA2024.csv WN2025.csv).",
+    ),
+    data_dir: Path = typer.Option(DEFAULT_DATA_DIR, "--data-dir", help="Persistent store directory."),
+) -> None:
+    """Import UMich Registrar Schedule CSVs for multi-year offering cadence & PREREQ flags."""
+    from umflow.parser.ro_csv_parser import parse_ro_csv_files
+
+    existing_files = [p for p in csv_files if p.exists()]
+    missing_files = [p for p in csv_files if not p.exists()]
+    for mp in missing_files:
+        console.print(f"[yellow]Skipping missing file:[/yellow] {mp}")
+    if not existing_files:
+        console.print("[red]No readable CSV files provided.[/red]")
+        raise typer.Exit(code=1)
+
+    parsed = parse_ro_csv_files(existing_files)
+    store = DataStore(data_dir)
+    total = store.save_ro_schedule(parsed)
+    with_prereq = sum(
+        1 for item in parsed.values() if item.get("prereq_flag") in ("enforced", "both")
+    )
+    console.print(
+        f"[green]Imported Registrar Schedule CSVs[/green] ({len(existing_files)} files → "
+        f"{total} courses, {with_prereq} flagged with enforced prerequisites)."
+    )
+
+
+@app.command("verify-atlas")
+def verify_atlas_cmd(
+    json_path: Path = typer.Argument(
+        ...,
+        help="Path to Atlas JSON export (or data/atlas_stats.json) containing enforced_raw / advisory_raw.",
+    ),
+    limit: int = typer.Option(40, "--limit", help="Maximum discrepancy rows to display."),
+    config: Path = typer.Option(DEFAULT_CONFIG_PATH, "--config"),
+    data_dir: Path = typer.Option(DEFAULT_DATA_DIR, "--data-dir"),
+) -> None:
+    """Cross-check UMich Atlas (MPathways) prerequisites against CoE Bulletin & curated catalog rules."""
+    from umflow.parser.atlas_parser import compare_atlas_prereqs
+
+    if not json_path.exists():
+        console.print(f"[red]File not found:[/red] {json_path}")
+        raise typer.Exit(code=1)
+    raw = json.loads(json_path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        console.print("[red]Expected a JSON object mapping course codes to Atlas stat objects.[/red]")
+        raise typer.Exit(code=1)
+
+    catalog, _ = _load_catalog(config, data_dir)
+    report = compare_atlas_prereqs(catalog.all_courses(), raw)
+
+    console.print(
+        Panel.fit(
+            f"Checked with Atlas prereqs: [bold]{report['checked']}[/bold]\n"
+            f"Exact course-set matches:   [bold green]{len(report['matches'])}[/bold green]\n"
+            f"Discrepancies found:        [bold yellow]{len(report['discrepancies'])}[/bold yellow]\n"
+            f"Newly enriched (non-CoE):   [bold cyan]{len(report['newly_enriched'])}[/bold cyan]\n"
+            f"Skipped (no Atlas prereqs): {report['skipped_no_atlas_prereqs']}",
+            title="Atlas vs. Bulletin Cross-Check",
+        )
+    )
+
+    if report["discrepancies"]:
+        tbl = Table(title=f"Prerequisite Discrepancies (showing up to {limit})")
+        tbl.add_column("Course", style="cyan bold")
+        tbl.add_column("Bulletin / Catalog")
+        tbl.add_column("Atlas / MPathways")
+        tbl.add_column("Diff", style="yellow")
+        for row in report["discrepancies"][:limit]:
+            diff_parts = []
+            if row["only_in_bulletin"]:
+                diff_parts.append("Bulletin only: " + ", ".join(row["only_in_bulletin"]))
+            if row["only_in_atlas"]:
+                diff_parts.append("Atlas only: " + ", ".join(row["only_in_atlas"]))
+            tbl.add_row(
+                row["code"],
+                row["bulletin_parsed"],
+                row["atlas_parsed"],
+                " | ".join(diff_parts) or "Structure differs",
+            )
+        console.print(tbl)
 
 
 @app.command("parse-atlas-html")
@@ -350,6 +513,8 @@ def status(
     bulletin = store.get_bulletin_courses()
     catalogs = store.get_all_subject_catalogs()
     sections = store.get_all_section_summaries()
+    descriptions = store.get_all_course_descriptions()
+    ro_schedule = store.get_all_ro_schedule()
 
     table = Table(title=f"Local Store Status ({store.data_dir})")
     table.add_column("Dataset", style="cyan")
@@ -370,6 +535,16 @@ def status(
         "SOC Course Section Summaries",
         str(len(sections)),
         str(meta.get("soc_sections", {}).get("fetched_at", "not synced")),
+    )
+    table.add_row(
+        "SOC Full Descriptions",
+        str(len(descriptions)),
+        str(meta.get("soc_descriptions", {}).get("fetched_at", "not synced")),
+    )
+    table.add_row(
+        "Registrar CSV History",
+        str(len(ro_schedule)),
+        str(meta.get("ro_schedule", {}).get("fetched_at", "not imported")),
     )
     table.add_row(
         "CoE Bulletin Courses",
@@ -524,7 +699,9 @@ def inspect(
         + "\n"
         f"Credits:        {rec.credits or 'unknown'}\n"
         f"Offered Terms:  {', '.join(rec.offered_terms) or 'not listed in synced terms'}\n"
-        f"Standing Note:  {rec.standing_note or 'None'}\n\n"
+        + (f"Cadence:        {rec.offering_cadence}\n" if rec.offering_cadence else "")
+        + (f"Registrar Flag: {rec.prereq_flag}\n" if rec.prereq_flag else "")
+        + f"Standing Note:  {rec.standing_note or 'None'}\n\n"
         f"[bold]Enforced (raw):[/bold]      {rec.enforced_raw or 'None'}\n"
         f"[bold]Enforced (parsed):[/bold]   {rec.enforced_expr.format_human() if rec.enforced_expr else 'None'}\n"
         f"[bold]Enforced (diagram):[/bold]  {enf_s.format_human() if enf_s else 'None'}\n\n"

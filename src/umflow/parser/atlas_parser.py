@@ -181,3 +181,83 @@ def _extract_major_courses_from_blob(
     for v in node.values():
         if isinstance(v, (dict, list)):
             _extract_major_courses_from_blob(v, major_key, out)
+
+
+def compare_atlas_prereqs(
+    catalog_courses: dict[str, Any],
+    atlas_entries: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Cross-check UMich Atlas `#course-props-data` prerequisites against stored catalog records.
+
+    Compares parsed enforced prerequisite course sets between Atlas (MPathways live) and
+    Bulletin/supplemental records in `catalog_courses`.
+    """
+    from umflow.parser.prereq_parser import parse_prerequisite
+
+    matches: list[dict[str, Any]] = []
+    discrepancies: list[dict[str, Any]] = []
+    newly_enriched: list[dict[str, Any]] = []
+    skipped_no_atlas_prereqs = 0
+
+    for raw_code, stats in sorted(atlas_entries.items()):
+        if not isinstance(stats, dict):
+            continue
+        code = normalize_course_code(raw_code)
+        atlas_enf_raw = str(stats.get("enforced_raw", "") or "").strip()
+        atlas_adv_raw = str(stats.get("advisory_raw", "") or "").strip()
+        if not atlas_enf_raw and not atlas_adv_raw:
+            skipped_no_atlas_prereqs += 1
+            continue
+
+        rec = catalog_courses.get(code)
+        bul_enf_raw = str(getattr(rec, "enforced_raw", "") or "").strip() if rec else ""
+        atlas_parsed = parse_prerequisite(atlas_enf_raw)
+        bul_parsed = parse_prerequisite(bul_enf_raw)
+
+        atlas_codes = atlas_parsed.expr.referenced_courses() if atlas_parsed.expr else set()
+        bul_codes = bul_parsed.expr.referenced_courses() if bul_parsed.expr else set()
+
+        # Drop self-references (e.g. "EECS 280 (C or better)" sometimes self-mentions)
+        atlas_codes.discard(code)
+        bul_codes.discard(code)
+
+        if not bul_enf_raw and atlas_enf_raw:
+            newly_enriched.append(
+                {
+                    "code": code,
+                    "atlas_raw": atlas_enf_raw,
+                    "atlas_parsed": atlas_parsed.expr.format_human() if atlas_parsed.expr else "",
+                    "atlas_courses": sorted(atlas_codes),
+                }
+            )
+            continue
+
+        if atlas_codes == bul_codes:
+            matches.append(
+                {
+                    "code": code,
+                    "bulletin_raw": bul_enf_raw,
+                    "atlas_raw": atlas_enf_raw,
+                    "courses": sorted(atlas_codes),
+                }
+            )
+        else:
+            discrepancies.append(
+                {
+                    "code": code,
+                    "bulletin_raw": bul_enf_raw,
+                    "atlas_raw": atlas_enf_raw,
+                    "bulletin_parsed": bul_parsed.expr.format_human() if bul_parsed.expr else "None",
+                    "atlas_parsed": atlas_parsed.expr.format_human() if atlas_parsed.expr else "None",
+                    "only_in_bulletin": sorted(bul_codes - atlas_codes),
+                    "only_in_atlas": sorted(atlas_codes - bul_codes),
+                }
+            )
+
+    return {
+        "checked": len(matches) + len(discrepancies) + len(newly_enriched),
+        "skipped_no_atlas_prereqs": skipped_no_atlas_prereqs,
+        "matches": matches,
+        "discrepancies": discrepancies,
+        "newly_enriched": newly_enriched,
+    }

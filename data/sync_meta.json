@@ -66,6 +66,10 @@
     "count": 617,
     "fetched_at": "2026-12-01T20:46:10+00:00"
   },
+  "soc_descriptions": {
+    "count": 7975,
+    "fetched_at": "2026-12-02T01:00:19+00:00"
+  },
   "soc_schools": {
     "count": 46,
     "fetched_at": "2026-12-01T20:43:26+00:00"
